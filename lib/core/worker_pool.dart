@@ -3,11 +3,12 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:math';
 
+import 'cancel_flag.dart';
 import 'jobs.dart';
 import '../l10n/l10n.dart';
 
 /// Vários isolates fazendo o mesmo trabalho, um item por vez cada um. [close] encerra todos na hora, mesmo no meio
-/// de um arquivo grande.
+/// de um arquivo grande, se o trabalho consultar [checkCancelled] a cada bloco: assim ele fecha o arquivo antes.
 class WorkerPool<I, O> {
   /// [work] precisa ser de nível superior (vai para os isolates).
   WorkerPool(this._work, {int? size}) : _size = size ?? max(1, min(Platform.numberOfProcessors - 1, 4));
@@ -15,6 +16,7 @@ class WorkerPool<I, O> {
   final O Function(I item) _work;
   final int _size;
   final _inbox = ReceivePort();
+  final _flag = CancelFlag();
   final _isolates = <Isolate>[];
   final _idle = <SendPort>[];
   var _closed = false, _started = false;
@@ -41,7 +43,7 @@ class WorkerPool<I, O> {
         unawaited(
           Isolate.spawn(
             _worker<I, O>,
-            (_inbox.sendPort, _work),
+            (_inbox.sendPort, _work, _flag.address),
             onError: _inbox.sendPort,
             onExit: _inbox.sendPort,
           ).then((iso) {
@@ -95,16 +97,18 @@ class WorkerPool<I, O> {
     if (_closed) return;
     _closed = true;
     _inbox.close();
+    _flag.set();
     for (final i in _isolates) {
-      i.kill(priority: Isolate.immediate);
+      i.kill(priority: Isolate.beforeNextEvent); // não no meio da leitura: o arquivo ficaria aberto
     }
     final done = _done;
     if (done != null && !done.isCompleted) done.completeError(const JobCancelled());
   }
 }
 
-void _worker<I, O>((SendPort, O Function(I)) init) {
-  final (out, work) = init;
+void _worker<I, O>((SendPort, O Function(I), int) init) {
+  final (out, work, flag) = init;
+  isolateCancelFlag = CancelFlag.at(flag);
   final inbox = ReceivePort();
   out.send(inbox.sendPort);
   inbox.listen((msg) {

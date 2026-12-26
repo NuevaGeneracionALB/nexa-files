@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 
+import 'cancel_flag.dart';
+import 'jobs.dart';
+
 class _Last implements Sink<Digest> {
   Digest? value;
   @override
@@ -16,6 +19,7 @@ Future<Map<String, String>> fileChecksums(String path) async {
   final outs = {for (final k in algos.keys) k: _Last()};
   final sinks = [for (final e in algos.entries) e.value.startChunkedConversion(outs[e.key]!)];
   await for (final chunk in File(path).openRead()) {
+    checkCancelled();
     for (final s in sinks) {
       s.add(chunk);
     }
@@ -35,3 +39,5 @@ String? matchChecksum(Map<String, String> sums, String pasted) {
   }
   return null;
 }
+
+Job<Map<String, String>> checksumJob(String path) => Job.start((_) => fileChecksums(path), graceful: true);

@@ -8,8 +8,6 @@ import 'common.dart';
 import 'error_text.dart';
 import 'line_icon.dart';
 
-Job<Map<String, String>> _checksumJob(String path) => Job.start((_) => fileChecksums(path));
-
 /// Bloco "Verificar integridade" nos detalhes do arquivo: calcula hashes e confere com um colado.
 class ChecksumSection extends StatefulWidget {
   const ChecksumSection({super.key, required this.path});
@@ -31,7 +29,7 @@ class _ChecksumSectionState extends State<ChecksumSection> {
   }
 
   Future<void> _compute() async {
-    final job = _checksumJob(widget.path);
+    final job = checksumJob(widget.path);
     setState(() => _job = job);
     try {
       final sums = await job.result;

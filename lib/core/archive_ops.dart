@@ -1,7 +1,9 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:archive/archive_io.dart';
 
+import 'cancel_flag.dart';
 import 'fs.dart';
 import 'jobs.dart';
 import '../l10n/l10n.dart';
@@ -109,6 +111,49 @@ List<ZipEntryInfo> listZip(String zipPath, {String? password}) {
   }
 }
 
+/// Arquivo que para de ler quando o trabalho é cancelado; quem lê fecha tudo na saída.
+class _CancellableFile extends FileHandle {
+  _CancellableFile(super.path);
+
+  // A biblioteca reabre sozinha um arquivo já fechado se alguém pedir para ler.
+  @override
+  bool open({FileAccess mode = FileAccess.read}) {
+    checkCancelled();
+    return super.open(mode: mode);
+  }
+
+  @override
+  int readInto(Uint8List buffer, [int? length]) {
+    checkCancelled();
+    return super.readInto(buffer, length);
+  }
+}
+
+InputFileStream _openCancellable(String path) {
+  final file = _CancellableFile(path);
+  try {
+    return InputFileStream.withFileHandle(file); // já lê o começo: pode ser cancelado aqui
+  } catch (_) {
+    file.closeSync();
+    rethrow;
+  }
+}
+
+/// Como o addFileSync da biblioteca, mas dá para cancelar no meio do arquivo.
+void _addToZip(ZipFileEncoder encoder, File file, String name) {
+  final input = _openCancellable(file.path);
+  try {
+    final stat = file.statSync();
+    encoder.addArchiveFile(
+      ArchiveFile.stream(name, input)
+        ..lastModTime = stat.modified.millisecondsSinceEpoch ~/ 1000
+        ..mode = stat.mode,
+    );
+  } finally {
+    input.closeSync();
+  }
+}
+
 /// Compacta [sources] em [zipPath]. Pastas entram com o próprio nome na raiz do ZIP.
 /// Com [password], usa AES (padrão WinZip; abre no 7-Zip, WinRAR e no próprio Nexa Files).
 /// [level]: deflate 1 (rápida) a 9 (máxima); 6 é o padrão do ZIP.
@@ -119,9 +164,23 @@ String createZip(List<String> sources, String zipPath, Report report, {String? p
   try {
     for (final s in sources) {
       if (FileSystemEntity.isDirectorySync(s)) {
-        encoder.addDirectorySync(Directory(s), followLinks: false);
+        for (final e in Directory(s).listSync(recursive: true, followLinks: false)) {
+          checkCancelled();
+          final rel = e.path.substring(s.length + 1);
+          final name = '${baseName(s)}/${Platform.isWindows ? rel.replaceAll(r'\', '/') : rel}';
+          if (e is File) {
+            _addToZip(encoder, e, name);
+          } else if (e is Directory) {
+            final stat = e.statSync();
+            encoder.addArchiveFile(
+              ArchiveFile.directory(name)
+                ..lastModTime = stat.modified.millisecondsSinceEpoch ~/ 1000
+                ..mode = stat.mode,
+            );
+          }
+        }
       } else {
-        encoder.addFileSync(File(s), baseName(s));
+        _addToZip(encoder, File(s), baseName(s));
       }
       report(++n);
     }
@@ -135,7 +194,7 @@ String createZip(List<String> sources, String zipPath, Report report, {String? p
 /// [maxBytes] limita o total extraído (contra "bombas" que explodem para dezenas de GB).
 /// [only]: extrai só essas entradas (e o que houver dentro das pastas escolhidas).
 String extractZip(String zipPath, String destDir, {String? password, int? maxBytes, Set<String>? only}) {
-  final input = InputFileStream(zipPath);
+  final input = _openCancellable(zipPath);
   final existed = Directory(destDir).existsSync();
   try {
     final all = ZipDecoder().decodeStream(input, password: password);

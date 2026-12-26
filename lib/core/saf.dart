@@ -19,6 +19,8 @@ final _restricted = RegExp(
 /// Id de documento do armazenamento externo para [path] ("primary:Android/data/pacote"), ou null se [path] não
 /// estiver em Android/data ou Android/obb.
 String? safDocId(String path) {
+  // Só nos testes: no Windows, o Dart junta os caminhos do Android de mentira com "\".
+  if (_forceAndroid) path = path.replaceAll(r'\', '/');
   final m = _restricted.firstMatch(path);
   if (m == null) return null;
   return '${m[1] ?? 'primary'}:${m[2]}${m[3]}';

@@ -2,6 +2,8 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'cancel_flag.dart';
+
 /// Impressão digital do conteúdo, para achar cópias. São as rodadas do XXH64 em quatro trilhas de 64 bits, guardadas
 /// inteiras: dezenas de vezes mais rápida que SHA-256 em Dart. Não é criptográfica: acha candidatos a
 /// cópia, mas quem apaga confirma antes com [sameBytes]. Não serve para conferir downloads.
@@ -119,6 +121,7 @@ String _read(String path, String Function(RandomAccessFile raf) work) {
 void _feed(ContentHash hash, RandomAccessFile raf, int bytes) {
   var left = bytes;
   while (left > 0) {
+    checkCancelled();
     final want = min(_buffer.length, left);
     _fill(raf, _buffer, want);
     hash.add(_buffer, want);

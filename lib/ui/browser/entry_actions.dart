@@ -538,7 +538,7 @@ Future<void> extractFlow(BuildContext context, String zipPath, {String? destDir}
       if (context.mounted) showSnack(context, context.l10n.browserExtractedTo(AppState.instance.friendlyPath(dest)));
       return;
     }
-    // Cancelar mata o isolate no meio: a pasta nova (nome único, só desta extração) sai junto.
+    // Cancelou ou falhou: a pasta nova (nome único, só desta extração) sai junto.
     await deletePermanently(dest).catchError((_) {});
     if (failure == null || !isPasswordError(failure!) || !context.mounted) {
       if (failure != null && context.mounted) showSnack(context, context.l10n.browserCannotExtract('$failure'));

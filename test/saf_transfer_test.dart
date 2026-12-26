@@ -81,9 +81,9 @@ void main() {
     await expectLater(createTextFile(app, 'a.txt'), throwsA(isA<FileSystemException>()));
     await expectLater(createFolder(app, 'a.txt'), throwsA(isA<FileSystemException>()));
     await expectLater(renameEntry('$app/b.txt', 'a.txt'), throwsA(isA<FileSystemException>()));
-    expect(await createFolder(app, 'nova'), '$app/nova');
+    expect(await createFolder(app, 'nova'), joinPath(app, 'nova'));
     expect(Directory(inSaf('nova')).existsSync(), isTrue);
-    expect(await renameEntry('$app/b.txt', 'c.txt'), '$app/c.txt');
+    expect(await renameEntry('$app/b.txt', 'c.txt'), joinPath(app, 'c.txt'));
     expect(File(inSaf('c.txt')).readAsStringSync(), '2');
   });
 
