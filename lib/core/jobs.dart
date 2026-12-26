@@ -3,6 +3,7 @@ import 'dart:isolate';
 import 'dart:ui' show Locale;
 
 import '../l10n/l10n.dart';
+import 'cancel_flag.dart';
 
 typedef Report = void Function(int scanned);
 
@@ -39,20 +40,32 @@ class Job<T> {
     });
   }
 
-  static Job<T> start<T>(FutureOr<T> Function(Report report) work, {void Function(int)? onProgress}) {
+  /// [graceful]: ao cancelar, espera [work] parar sozinho (ele consulta [checkCancelled]) e fechar os arquivos; só
+  /// então conclui com [JobCancelled]. Se ele não parar em [_grace], é encerrado como os outros.
+  static Job<T> start<T>(
+    FutureOr<T> Function(Report report) work, {
+    void Function(int)? onProgress,
+    bool graceful = false,
+  }) {
     final completer = Completer<T>();
     final port = ReceivePort();
     Isolate? isolate;
     var cancelled = false;
+    final flag = graceful ? CancelFlag() : null;
+    Timer? deadline;
 
     void finish() {
+      deadline?.cancel();
       port.close();
       isolate?.kill(priority: Isolate.immediate);
     }
 
     port.listen((msg) {
       if (msg is int) {
-        onProgress?.call(msg);
+        if (!cancelled) onProgress?.call(msg);
+      } else if (cancelled) {
+        finish(); // parou, por bem ou por mal: o que ele entregou não vale mais
+        if (!completer.isCompleted) completer.completeError(const JobCancelled());
       } else if (msg is _Done) {
         finish();
         if (!completer.isCompleted) completer.complete(msg.value as T);
@@ -69,10 +82,15 @@ class Job<T> {
     });
 
     // Entrada de nível superior: uma closure local levaria junto a ReceivePort (não enviável).
-    Isolate.spawn(_entry<T>, (port.sendPort, work, appLocale), onError: port.sendPort, onExit: port.sendPort).then(
+    Isolate.spawn(
+      _entry<T>,
+      (port.sendPort, work, appLocale, flag?.address),
+      onError: port.sendPort,
+      onExit: port.sendPort,
+    ).then(
       (iso) {
         isolate = iso;
-        if (cancelled) iso.kill(priority: Isolate.immediate);
+        if (cancelled && flag == null) iso.kill(priority: Isolate.immediate);
       },
       onError: (Object e) {
         port.close();
@@ -81,15 +99,25 @@ class Job<T> {
     );
 
     return Job._(completer.future, () {
+      if (cancelled || completer.isCompleted) return;
       cancelled = true;
-      finish();
-      if (!completer.isCompleted) completer.completeError(const JobCancelled());
+      void stop() {
+        finish();
+        if (!completer.isCompleted) completer.completeError(const JobCancelled());
+      }
+
+      if (flag == null) return stop();
+      flag.set();
+      deadline = Timer(_grace, stop);
     });
   }
 }
 
-Future<void> _entry<T>((SendPort, FutureOr<T> Function(Report), Locale) msg) async {
-  final (port, work, locale) = msg;
+const _grace = Duration(seconds: 5);
+
+Future<void> _entry<T>((SendPort, FutureOr<T> Function(Report), Locale, int?) msg) async {
+  final (port, work, locale, flag) = msg;
+  if (flag != null) isolateCancelFlag = CancelFlag.at(flag);
   appLocale = locale; // as globais recomeçam no isolate: sem isto, os erros sairiam sempre em português
   var last = DateTime.now();
   void report(int n) {

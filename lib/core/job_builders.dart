@@ -20,8 +20,8 @@ Job<String> packJob(
   String? password,
   PackLevel level = PackLevel.normal,
 }) => format == PackFormat.zip
-    ? Job.start((r) => createZip(sources, outPath, r, password: password, level: level.deflate))
-    : Job.start((r) => createMulti(sources, outPath, format, r, password: password));
+    ? Job.start((r) => createZip(sources, outPath, r, password: password, level: level.deflate), graceful: true)
+    : Job.start((r) => createMulti(sources, outPath, format, r, password: password), graceful: true);
 
 Job<String> zipJob(List<String> sources, String zipPath, {String? password}) =>
     packJob(sources, zipPath, PackFormat.zip, password: password);
@@ -30,8 +30,11 @@ Job<String> zipJob(List<String> sources, String zipPath, {String? password}) =>
 /// [only]: só essas entradas (caminhos dentro do compactado; pastas levam o conteúdo).
 Job<String> unzipJob(String path, String destDir, {String? password, int? maxBytes, Set<String>? only}) =>
     isZipPath(path)
-    ? Job.start((_) => extractZip(path, destDir, password: password, maxBytes: maxBytes, only: only))
-    : Job.start((r) => extractMulti(path, destDir, r, password: password, maxBytes: maxBytes, only: only));
+    ? Job.start((_) => extractZip(path, destDir, password: password, maxBytes: maxBytes, only: only), graceful: true)
+    : Job.start(
+        (r) => extractMulti(path, destDir, r, password: password, maxBytes: maxBytes, only: only),
+        graceful: true,
+      );
 
 Job<List<ZipEntryInfo>> listZipJob(String path, {String? password}) => isZipPath(path)
     ? Job.start((_) => listZip(path, password: password))

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:koni_archive/io.dart';
 
 import 'archive_ops.dart' show ZipEntryInfo, isEntrySelected;
+import 'cancel_flag.dart';
 import 'file_kinds.dart';
 import 'fs.dart';
 import 'jobs.dart';
@@ -60,6 +61,34 @@ Future<List<ZipEntryInfo>> listMulti(String path, {String? password}) async {
   }
 }
 
+/// Fonte que para de ler quando o trabalho é cancelado; quem lê fecha tudo na saída.
+class _CancellableSource implements ByteSource {
+  _CancellableSource(this._file);
+  final FileByteSource _file;
+
+  @override
+  String? get name => _file.name;
+  @override
+  int get length => _file.length;
+  @override
+  Future<void> close() => _file.close();
+  @override
+  Future<Uint8List> read(int offset, int length) async {
+    checkCancelled();
+    return _file.read(offset, length);
+  }
+}
+
+Future<Archive> _openCancellable(String path, String? password) async {
+  final source = _CancellableSource(await FileByteSource.open(path));
+  try {
+    return await Archive.open(source, options: ArchiveReadOptions(password: password));
+  } catch (_) {
+    await source.close();
+    rethrow;
+  }
+}
+
 /// Extrai em [destDir]. Entradas que tentam sair do destino ("../") ou links são ignoradas.
 /// Em erro (senha errada, corrompido, cancelado), apaga a pasta criada e o arquivo pela metade.
 /// Teto de itens por arquivo compactado (milhões de entradas vazias também travam o aparelho).
@@ -77,7 +106,7 @@ Future<String> extractMulti(
   int maxEntries = maxArchiveEntries,
 }) async {
   final existed = Directory(destDir).existsSync();
-  final archive = await openArchiveFile(path, options: ArchiveReadOptions(password: password));
+  final archive = await _openCancellable(path, password);
   try {
     Directory(destDir).createSync(recursive: true);
     var n = 0, written = 0, total = 0;
@@ -96,6 +125,7 @@ Future<String> extractMulti(
       try {
         await out.addStream(
           archive.openRead(e).map((chunk) {
+            checkCancelled();
             total += chunk.length;
             if (maxBytes != null && total > maxBytes) {
               throw FileSystemException(currentL10n.coreArchiveNoSpace);
@@ -167,8 +197,9 @@ Future<String> createMulti(
   Report report, {
   String? password,
 }) async {
-  final writer = await createArchiveFile(
-    outPath,
+  final sink = await FileByteSink.create(outPath);
+  final writer = Archive.create(
+    sink,
     format: format == PackFormat.sevenZ ? const SevenZWriteFormat() : const TarWriteFormat(),
     options: ArchiveWriteOptions(password: password == null || password.isEmpty ? null : password),
   );
@@ -182,7 +213,10 @@ Future<String> createMulti(
         modified: f.lastModifiedSync().toUtc(),
         compression: format == PackFormat.sevenZ && _alreadyCompressed.contains(ext) ? ArchiveCompression.stored : null,
       ),
-      f.openRead().map((c) => c is Uint8List ? c : Uint8List.fromList(c)),
+      f.openRead().map((c) {
+        checkCancelled();
+        return c is Uint8List ? c : Uint8List.fromList(c);
+      }),
       size: size,
     );
     report(++n);
@@ -206,11 +240,12 @@ Future<String> createMulti(
         await addFile(File(s), root);
       }
     }
+    await writer.close();
+    await sink.close();
   } catch (_) {
-    await writer.close().catchError((_) {});
+    await sink.close().catchError((_) {}); // sem terminar o writer: comprimiria o resto à toa
     await File(outPath).delete().catchError((_) => File(outPath)); // falhou/cancelou: sem arquivo quebrado
     rethrow;
   }
-  await writer.close();
   return outPath;
 }
