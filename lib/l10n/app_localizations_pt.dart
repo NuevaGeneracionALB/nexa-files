@@ -7985,4 +7985,111 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get pdfSignedGo => 'Continuar';
+
+  @override
+  String get shrinkTool => 'Reduzir tamanho';
+
+  @override
+  String get shrinkPdfTool => 'Reduzir PDF';
+
+  @override
+  String get shrinkPhotosTool => 'Reduzir fotos';
+
+  @override
+  String get shrinkLight => 'Leve';
+
+  @override
+  String get shrinkMedium => 'Média';
+
+  @override
+  String get shrinkStrong => 'Forte';
+
+  @override
+  String get shrinkLightHint => 'Quase não se nota a diferença.';
+
+  @override
+  String get shrinkMediumHint => 'Boa para ler na tela e imprimir.';
+
+  @override
+  String get shrinkStrongHint => 'Para enviar rápido; perde detalhes ao ampliar.';
+
+  @override
+  String get shrinkCompare => 'Comparar antes e depois';
+
+  @override
+  String get shrinkBefore => 'Antes';
+
+  @override
+  String get shrinkAfter => 'Depois';
+
+  @override
+  String get shrinkAmount => 'Redução';
+
+  @override
+  String get shrinkFit => 'Ou caber em';
+
+  @override
+  String get shrinkFitLabel => 'Tamanho em MB';
+
+  @override
+  String get shrinkFitInvalid => 'Digite um tamanho em MB, como 3 ou 1,5.';
+
+  @override
+  String get shrinkFitOther => 'Outro tamanho';
+
+  @override
+  String shrinkFits(String size) {
+    return 'Cabe em $size';
+  }
+
+  @override
+  String shrinkSmallest(String size) {
+    return 'Não chega a $size. Este é o menor possível.';
+  }
+
+  @override
+  String shrinkPercent(int n) {
+    return '$n% menor';
+  }
+
+  @override
+  String get shrinkSmall => 'Este PDF já está pequeno. Não vale a pena reduzir.';
+
+  @override
+  String get shrinkSmallPhotos => 'Já estão pequenas. Não vale a pena reduzir.';
+
+  @override
+  String get shrinkLocked => 'PDF com senha';
+
+  @override
+  String get shrinkLockedHint => 'Reduzir tiraria a senha do arquivo. Por isso o Nexa não reduz PDFs protegidos.';
+
+  @override
+  String shrinkFileName(String name) {
+    return '$name (reduzido)';
+  }
+
+  @override
+  String shrinkPhotoCount(int n) {
+    return '$n fotos';
+  }
+
+  @override
+  String get shrinkAsIs => 'Já pequena';
+
+  @override
+  String shrinkSaved(int n, String place) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fotos salvas em $place',
+      one: '1 foto salva em $place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shrinkFailed(String error) {
+    return 'Não foi possível reduzir: $error';
+  }
 }

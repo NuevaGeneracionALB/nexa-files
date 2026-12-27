@@ -5,9 +5,11 @@ import 'package:share_plus/share_plus.dart';
 import '../../core/fs.dart';
 import '../../l10n/l10n.dart';
 import '../pdf/pdf_pages_page.dart';
+import '../shrink/shrink_pdf_page.dart';
 import '../sign/sign_page.dart';
 import '../sign/sign_sheets.dart' show restoredPdf;
 import '../tools/pdf_flows.dart';
+import '../vault/vault_open.dart';
 import '../widgets/common.dart';
 import '../widgets/line_icon.dart';
 
@@ -187,6 +189,9 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
           'night' => setState(() => _night = !_night),
           'goto' => _goTo(),
           'organize' => _organize(),
+          'shrink' => Navigator.of(
+            context,
+          ).push(MaterialPageRoute<void>(builder: (_) => ShrinkPdfPage(path: widget.path))),
           'extract' => extractPagesFlow(context, widget.path, _pages),
           'share' => SharePlus.instance.share(ShareParams(files: [XFile(widget.path)])),
           _ => null,
@@ -196,6 +201,11 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
             PopupMenuItem(
               value: 'organize',
               child: ListTile(leading: const LineIcon(Icons.grid_view_rounded), title: Text(context.l10n.pdfPagesTool)),
+            ),
+          if (_pages > 0 && !VaultOpen.contains(widget.path)) // a cópia sairia do cofre
+            PopupMenuItem(
+              value: 'shrink',
+              child: ListTile(leading: const LineIcon(Icons.compress_rounded), title: Text(context.l10n.shrinkTool)),
             ),
           PopupMenuItem(
             value: 'night',

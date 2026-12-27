@@ -192,7 +192,12 @@ class _PdfPagesPageState extends State<PdfPagesPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_scroll.hasClients) return;
       final end = _scroll.position.maxScrollExtent, last = _pages.sheets.length - 1;
-      _scroll.animateTo(end * at / max(1, last), duration: const Duration(milliseconds: 350), curve: Curves.easeOut);
+      _scroll
+          .animateTo(end * at / max(1, last), duration: const Duration(milliseconds: 350), curve: Curves.easeOut)
+          .then((_) {
+            // Entrou no fim: a última linha aparece inteira.
+            if (mounted && at + 3 > last) _scroll.jumpTo(_scroll.position.maxScrollExtent);
+          });
     });
   }
 

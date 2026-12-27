@@ -12664,6 +12664,180 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Continuar'**
   String get pdfSignedGo;
+
+  /// No description provided for @shrinkTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reduzir tamanho'**
+  String get shrinkTool;
+
+  /// No description provided for @shrinkPdfTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reduzir PDF'**
+  String get shrinkPdfTool;
+
+  /// No description provided for @shrinkPhotosTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reduzir fotos'**
+  String get shrinkPhotosTool;
+
+  /// No description provided for @shrinkLight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leve'**
+  String get shrinkLight;
+
+  /// No description provided for @shrinkMedium.
+  ///
+  /// In pt, this message translates to:
+  /// **'Média'**
+  String get shrinkMedium;
+
+  /// No description provided for @shrinkStrong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Forte'**
+  String get shrinkStrong;
+
+  /// No description provided for @shrinkLightHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quase não se nota a diferença.'**
+  String get shrinkLightHint;
+
+  /// No description provided for @shrinkMediumHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Boa para ler na tela e imprimir.'**
+  String get shrinkMediumHint;
+
+  /// No description provided for @shrinkStrongHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para enviar rápido; perde detalhes ao ampliar.'**
+  String get shrinkStrongHint;
+
+  /// No description provided for @shrinkCompare.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comparar antes e depois'**
+  String get shrinkCompare;
+
+  /// No description provided for @shrinkBefore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Antes'**
+  String get shrinkBefore;
+
+  /// No description provided for @shrinkAfter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Depois'**
+  String get shrinkAfter;
+
+  /// No description provided for @shrinkAmount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Redução'**
+  String get shrinkAmount;
+
+  /// No description provided for @shrinkFit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ou caber em'**
+  String get shrinkFit;
+
+  /// No description provided for @shrinkFitLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tamanho em MB'**
+  String get shrinkFitLabel;
+
+  /// No description provided for @shrinkFitInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite um tamanho em MB, como 3 ou 1,5.'**
+  String get shrinkFitInvalid;
+
+  /// No description provided for @shrinkFitOther.
+  ///
+  /// In pt, this message translates to:
+  /// **'Outro tamanho'**
+  String get shrinkFitOther;
+
+  /// No description provided for @shrinkFits.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cabe em {size}'**
+  String shrinkFits(String size);
+
+  /// No description provided for @shrinkSmallest.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não chega a {size}. Este é o menor possível.'**
+  String shrinkSmallest(String size);
+
+  /// No description provided for @shrinkPercent.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n}% menor'**
+  String shrinkPercent(int n);
+
+  /// No description provided for @shrinkSmall.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este PDF já está pequeno. Não vale a pena reduzir.'**
+  String get shrinkSmall;
+
+  /// No description provided for @shrinkSmallPhotos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já estão pequenas. Não vale a pena reduzir.'**
+  String get shrinkSmallPhotos;
+
+  /// No description provided for @shrinkLocked.
+  ///
+  /// In pt, this message translates to:
+  /// **'PDF com senha'**
+  String get shrinkLocked;
+
+  /// No description provided for @shrinkLockedHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reduzir tiraria a senha do arquivo. Por isso o Nexa não reduz PDFs protegidos.'**
+  String get shrinkLockedHint;
+
+  /// No description provided for @shrinkFileName.
+  ///
+  /// In pt, this message translates to:
+  /// **'{name} (reduzido)'**
+  String shrinkFileName(String name);
+
+  /// No description provided for @shrinkPhotoCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n} fotos'**
+  String shrinkPhotoCount(int n);
+
+  /// No description provided for @shrinkAsIs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já pequena'**
+  String get shrinkAsIs;
+
+  /// No description provided for @shrinkSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{1 foto salva em {place}} other{{n} fotos salvas em {place}}}'**
+  String shrinkSaved(int n, String place);
+
+  /// No description provided for @shrinkFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível reduzir: {error}'**
+  String shrinkFailed(String error);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
