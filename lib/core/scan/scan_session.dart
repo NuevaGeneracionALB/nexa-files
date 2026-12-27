@@ -48,6 +48,12 @@ typedef _Photo = ({Uint8List rgba, int width, int height});
 
 /// Páginas de um documento sendo escaneado, em arquivos temporários do app.
 class ScanSession extends ChangeNotifier {
+  /// As páginas vão para um PDF que está aberto: em vez de "Salvar", "Inserir".
+  bool inserting = false;
+
+  /// "Inserir" foi tocado.
+  bool accepted = false;
+
   ScanSession._(this._dir);
 
   final Directory _dir;

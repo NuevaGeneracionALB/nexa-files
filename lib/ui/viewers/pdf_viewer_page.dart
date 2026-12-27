@@ -4,6 +4,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/fs.dart';
 import '../../l10n/l10n.dart';
+import '../pdf/pdf_pages_page.dart';
 import '../sign/sign_page.dart';
 import '../sign/sign_sheets.dart' show restoredPdf;
 import '../tools/pdf_flows.dart';
@@ -15,6 +16,13 @@ Future<void> signAndOpenPdf(BuildContext context, String path) async {
   final nav = Navigator.of(context);
   final signed = await signPdfFlow(context, path);
   if (signed != null) await nav.push(MaterialPageRoute<void>(builder: (_) => PdfViewerPage(path: signed)));
+}
+
+/// Organiza as páginas do PDF e mostra o resultado.
+Future<void> organizeAndOpenPdf(BuildContext context, String path) async {
+  final nav = Navigator.of(context);
+  final saved = await organizePdfFlow(context, path);
+  if (saved != null) await nav.push(MaterialPageRoute<void>(builder: (_) => PdfViewerPage(path: saved)));
 }
 
 /// Leitor de PDF: rolagem contínua, pinça para zoom, busca de texto com destaque, modo noturno,
@@ -53,12 +61,15 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
     if (restoredPdf.value?.$1 == widget.path) setState(() => _version++);
   }
 
-  Future<void> _sign() async {
-    final nav = Navigator.of(context);
-    final signed = await signPdfFlow(context, widget.path, password: _password);
-    if (signed == null || !mounted) return;
-    if (signed == widget.path) return setState(() => _version++);
-    await nav.pushReplacement(MaterialPageRoute<void>(builder: (_) => PdfViewerPage(path: signed)));
+  Future<void> _sign() async => _show(await signPdfFlow(context, widget.path, password: _password));
+
+  Future<void> _organize() async =>
+      _show(await organizePdfFlow(context, widget.path, password: _password, viewerOpen: true));
+
+  void _show(String? saved) {
+    if (saved == null || !mounted) return;
+    if (saved == widget.path) return setState(() => _version++);
+    Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => PdfViewerPage(path: saved)));
   }
 
   @override
@@ -175,11 +186,17 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
         onSelected: (v) => switch (v) {
           'night' => setState(() => _night = !_night),
           'goto' => _goTo(),
+          'organize' => _organize(),
           'extract' => extractPagesFlow(context, widget.path, _pages),
           'share' => SharePlus.instance.share(ShareParams(files: [XFile(widget.path)])),
           _ => null,
         },
         itemBuilder: (_) => [
+          if (_pages > 0)
+            PopupMenuItem(
+              value: 'organize',
+              child: ListTile(leading: const LineIcon(Icons.grid_view_rounded), title: Text(context.l10n.pdfPagesTool)),
+            ),
           PopupMenuItem(
             value: 'night',
             child: ListTile(

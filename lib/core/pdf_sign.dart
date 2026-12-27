@@ -89,7 +89,7 @@ typedef _Job = ({Uint8List pdf, List<PdfMark> marks, String? password});
     }
     // Acrescentar ao fim preserva o original byte a byte; se um arquivo torto não reabrir assim, grava inteiro.
     for (final flags in const [1, 2]) {
-      final out = _save(lib, arena, doc, flags);
+      final out = savePdfium(lib, arena, doc, flags);
       if (out != null && _reopens(lib, out, password, count, expected)) return (bytes: out, error: 0);
     }
     return (bytes: null, error: FPDF_ERR_FILE);
@@ -98,7 +98,8 @@ typedef _Job = ({Uint8List pdf, List<PdfMark> marks, String? password});
   }
 });
 
-Uint8List? _save(PDFium lib, Arena arena, FPDF_DOCUMENT doc, int flags) {
+/// [doc] gravado com as [flags] do PDFium (1 = acrescenta ao fim, 2 = regrava), ou null se falhar.
+Uint8List? savePdfium(PDFium lib, Arena arena, FPDF_DOCUMENT doc, int flags) {
   final out = BytesBuilder();
   int write(Pointer<FPDF_FILEWRITE> _, Pointer<Void> data, int size) {
     out.add(data.cast<Uint8>().asTypedList(size));

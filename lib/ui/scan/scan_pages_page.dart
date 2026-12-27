@@ -55,6 +55,10 @@ class _ScanPagesPageState extends State<ScanPagesPage> {
   void _remove(ScanPage page) => removeScanPage(context, _session, page);
 
   Future<void> _save() async {
+    if (_session.inserting) {
+      _session.accepted = true;
+      return Navigator.pop(context, true);
+    }
     if (await showScanSaveSheet(context, _session, widget.dir) && mounted) Navigator.pop(context, true);
   }
 
@@ -137,7 +141,7 @@ class _ScanPagesPageState extends State<ScanPagesPage> {
                           onPressed: pages.isEmpty ? null : _readText,
                         ),
                         ReaderButton(
-                          label: l.save,
+                          label: _session.inserting ? l.pdfInsertCount(pages.length) : l.save,
                           icon: Icons.check_rounded,
                           main: true,
                           onPressed: pages.isEmpty ? null : _save,
@@ -260,7 +264,7 @@ class _AddTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return CustomPaint(
-      painter: _DashedBorder(scheme.outline),
+      painter: DashedBorder(scheme.outline),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: onTap,
@@ -283,8 +287,8 @@ class _AddTile extends StatelessWidget {
   }
 }
 
-class _DashedBorder extends CustomPainter {
-  const _DashedBorder(this.color);
+class DashedBorder extends CustomPainter {
+  const DashedBorder(this.color);
   final Color color;
 
   @override
@@ -303,5 +307,5 @@ class _DashedBorder extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DashedBorder old) => old.color != color;
+  bool shouldRepaint(DashedBorder old) => old.color != color;
 }
