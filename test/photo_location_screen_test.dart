@@ -129,9 +129,9 @@ void main() {
     expect(clean(praia.path), isFalse);
     await t.tap(find.text('Remover'));
     await until(t, () => find.text('Dados removidos.').evaluate().isNotEmpty);
-    await t.pump();
     expect(clean(praia.path), isTrue);
-    expect(find.text('Remover a localização'), findsNothing);
+    await until(t, () => find.text('Remover a localização').evaluate().isEmpty);
     expect(find.text('Remover todos os dados'), findsOneWidget);
+    await t.pump(const Duration(seconds: 30)); // o índice espera um pouco antes de se atualizar
   });
 }
