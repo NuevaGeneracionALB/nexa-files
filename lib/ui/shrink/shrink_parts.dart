@@ -194,10 +194,11 @@ class ShrinkLevels extends StatelessWidget {
             if (v.isNotEmpty) onChanged(v.first);
           },
         ),
-        if (value case final v?) ...[
-          const SizedBox(height: 9),
-          Text(v.hint(l), style: TextStyle(fontSize: 12.5, color: Theme.of(context).colorScheme.onSurfaceVariant)),
-        ],
+        const SizedBox(height: 9),
+        Text(
+          value?.hint(l) ?? l.shrinkFitHint, // sempre uma linha: sem ela, o que está embaixo pularia
+          style: TextStyle(fontSize: 12.5, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
       ],
     );
   }

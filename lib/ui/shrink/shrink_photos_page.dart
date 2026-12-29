@@ -96,7 +96,7 @@ class _ShrinkPhotosPageState extends State<ShrinkPhotosPage> {
 
   String _nameOf(_Photo p) {
     final name = baseName(p.path), dot = name.lastIndexOf('.');
-    return '${context.l10n.shrinkFileName(dot > 0 ? name.substring(0, dot) : name)}.jpg';
+    return '${context.l10n.shrinkPhotoName(dot > 0 ? name.substring(0, dot) : name)}.jpg';
   }
 
   Future<void> _finish(Future<void> Function() work) async {

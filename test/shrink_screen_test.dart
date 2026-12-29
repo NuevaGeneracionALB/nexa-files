@@ -107,12 +107,12 @@ void main() {
     expect(find.text('Já pequena'), findsOneWidget);
     expect(after(t), lessThan(a.lengthSync()));
     await t.runAsync(() async => save(t)!());
-    final copy = File('${dir.path}/praia (reduzido).jpg');
+    final copy = File('${dir.path}/praia (reduzida).jpg');
     await until(t, copy.existsSync);
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
     expect(copy.lengthSync(), lessThan(a.lengthSync()));
     expect(copy.lastModifiedSync(), when);
-    expect(File('${dir.path}/icone (reduzido).jpg').existsSync(), isFalse);
+    expect(File('${dir.path}/icone (reduzida).jpg').existsSync(), isFalse);
     expect(a.existsSync() && b.existsSync(), isTrue);
     await leave(t);
   });

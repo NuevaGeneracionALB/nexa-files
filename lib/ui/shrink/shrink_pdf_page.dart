@@ -19,6 +19,9 @@ import 'shrink_parts.dart';
 
 const _mb = 1024 * 1024;
 
+/// "5 MB", como no botão, e não "5,0 MB".
+String _limitText(int bytes) => bytes % _mb == 0 ? '${bytes ~/ _mb} MB' : formatBytes(bytes);
+
 /// Reduz um PDF, por nível ou para caber num limite. Sempre salva uma cópia.
 class ShrinkPdfPage extends StatefulWidget {
   const ShrinkPdfPage({super.key, required this.path});
@@ -225,9 +228,9 @@ class _ShrinkPdfPageState extends State<ShrinkPdfPage> {
                 : !r.worthIt
                 ? l.shrinkSmall
                 : fits
-                ? l.shrinkFits(formatBytes(limit))
+                ? l.shrinkFits(_limitText(limit))
                 : limit != null
-                ? l.shrinkSmallest(formatBytes(limit))
+                ? l.shrinkSmallest(_limitText(limit))
                 : l.shrinkPercent(r.percent),
           ),
           BeforeAfter(before: _page(before), after: _after == null || r == null ? null : _page(_after!)),
@@ -253,7 +256,7 @@ class _ShrinkPdfPageState extends State<ShrinkPdfPage> {
                     showCheckmark: false,
                     tooltip: l.shrinkFitOther,
                     label: Text(
-                      limit == null || const [1, 2, 5, 10].any((n) => limit == n * _mb) ? '…' : formatBytes(limit),
+                      limit == null || const [1, 2, 5, 10].any((n) => limit == n * _mb) ? '…' : _limitText(limit),
                     ),
                     selected: limit != null && !const [1, 2, 5, 10].any((n) => limit == n * _mb),
                     onSelected: (_) => _otherLimit(),

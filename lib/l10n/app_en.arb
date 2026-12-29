@@ -2235,5 +2235,7 @@
   "shrinkPhotoCount": "{n} photos",
   "shrinkAsIs": "Already small",
   "shrinkSaved": "{n, plural, =1{1 photo saved to {place}} other{{n} photos saved to {place}}}",
-  "shrinkFailed": "Couldn't reduce: {error}"
+  "shrinkFailed": "Couldn't reduce: {error}",
+  "shrinkFitHint": "The best quality that fits the limit.",
+  "shrinkPhotoName": "{name} (reduced)"
 }

@@ -4659,5 +4659,8 @@
   "shrinkSaved": "{n, plural, =1{1 foto salva em {place}} other{{n} fotos salvas em {place}}}",
   "@shrinkSaved": {"placeholders":{"n":{"type":"int"},"place":{"type":"String"}}},
   "shrinkFailed": "Não foi possível reduzir: {error}",
-  "@shrinkFailed": {"placeholders":{"error":{"type":"String"}}}
+  "@shrinkFailed": {"placeholders":{"error":{"type":"String"}}},
+  "shrinkFitHint": "A melhor qualidade que couber no limite.",
+  "shrinkPhotoName": "{name} (reduzida)",
+  "@shrinkPhotoName": {"placeholders":{"name":{"type":"String"}}}
 }

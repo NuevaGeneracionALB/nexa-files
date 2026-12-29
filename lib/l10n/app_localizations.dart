@@ -12838,6 +12838,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não foi possível reduzir: {error}'**
   String shrinkFailed(String error);
+
+  /// No description provided for @shrinkFitHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A melhor qualidade que couber no limite.'**
+  String get shrinkFitHint;
+
+  /// No description provided for @shrinkPhotoName.
+  ///
+  /// In pt, this message translates to:
+  /// **'{name} (reduzida)'**
+  String shrinkPhotoName(String name);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

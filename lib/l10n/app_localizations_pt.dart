@@ -8092,4 +8092,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String shrinkFailed(String error) {
     return 'Não foi possível reduzir: $error';
   }
+
+  @override
+  String get shrinkFitHint => 'A melhor qualidade que couber no limite.';
+
+  @override
+  String shrinkPhotoName(String name) {
+    return '$name (reduzida)';
+  }
 }
