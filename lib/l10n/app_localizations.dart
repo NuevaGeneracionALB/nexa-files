@@ -12850,6 +12850,150 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{name} (reduzida)'**
   String shrinkPhotoName(String name);
+
+  /// No description provided for @locationTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Localização nas fotos'**
+  String get locationTitle;
+
+  /// No description provided for @locationRowHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar o lugar da foto ao enviar'**
+  String get locationRowHint;
+
+  /// No description provided for @locationAskTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{Esta foto mostra onde foi tirada} other{{n} fotos mostram onde foram tiradas}}'**
+  String locationAskTitle(int n);
+
+  /// No description provided for @locationAskBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quem receber o arquivo pode ver o lugar exato no mapa.'**
+  String get locationAskBody;
+
+  /// No description provided for @locationSendWithout.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar sem localização'**
+  String get locationSendWithout;
+
+  /// No description provided for @locationSendAsIs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar como está'**
+  String get locationSendAsIs;
+
+  /// No description provided for @locationRemember.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não perguntar de novo'**
+  String get locationRemember;
+
+  /// No description provided for @locationFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível tirar a localização. Nada foi enviado. {error}'**
+  String locationFailed(String error);
+
+  /// No description provided for @locationIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao enviar uma foto que mostra onde foi tirada:'**
+  String get locationIntro;
+
+  /// No description provided for @locationAsk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perguntar'**
+  String get locationAsk;
+
+  /// No description provided for @locationAskHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você decide em cada envio'**
+  String get locationAskHint;
+
+  /// No description provided for @locationRemove.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sempre tirar a localização'**
+  String get locationRemove;
+
+  /// No description provided for @locationRemoveHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Envia uma cópia sem o lugar, sem perguntar'**
+  String get locationRemoveHint;
+
+  /// No description provided for @locationKeep.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar como está'**
+  String get locationKeep;
+
+  /// No description provided for @locationKeepHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não avisa nem muda nada'**
+  String get locationKeepHint;
+
+  /// No description provided for @locationBackupNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vale para fotos escolhidas uma a uma, ao compartilhar, enviar por código ou para outro aparelho. Pastas, vídeos, backup e sincronização vão completos.'**
+  String get locationBackupNote;
+
+  /// No description provided for @locationClean.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover a localização'**
+  String get locationClean;
+
+  /// No description provided for @locationCleanAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover todos os dados'**
+  String get locationCleanAll;
+
+  /// No description provided for @locationCleanTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover a localização desta foto?'**
+  String get locationCleanTitle;
+
+  /// No description provided for @locationCleanBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'A imagem não muda. O lugar não volta depois.'**
+  String get locationCleanBody;
+
+  /// No description provided for @locationCleanAllTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover todos os dados desta foto?'**
+  String get locationCleanAllTitle;
+
+  /// No description provided for @locationCleanAllBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Saem o lugar, a data em que foi tirada, a câmera e o vídeo da foto com movimento. Fotos em HDR passam a normais. Não dá para desfazer.'**
+  String get locationCleanAllBody;
+
+  /// No description provided for @locationCleanOk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover'**
+  String get locationCleanOk;
+
+  /// No description provided for @locationCleaned.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados removidos.'**
+  String get locationCleaned;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

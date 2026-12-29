@@ -20,6 +20,7 @@ import '../editors/image_editor_page.dart';
 import '../editors/photo_ai_page.dart';
 import '../text_reader/photo_text_page.dart';
 import '../vault/vault_open.dart';
+import '../photo_location_ui.dart' show withoutLocation;
 import '../shrink/shrink_photos_page.dart';
 import '../widgets/common.dart';
 import '../widgets/error_text.dart';
@@ -228,7 +229,10 @@ class _ImageViewerState extends State<ImageViewer> {
                 IconButton(
                   tooltip: context.l10n.share,
                   icon: const LineIcon(Icons.share_rounded),
-                  onPressed: () => SharePlus.instance.share(ShareParams(files: [XFile(path)])),
+                  onPressed: () async {
+                    final ready = await withoutLocation(context, [path]);
+                    if (ready != null) await SharePlus.instance.share(ShareParams(files: [XFile(ready.first)]));
+                  },
                 ),
                 if (editableImageExts.contains(ext))
                   IconButton(

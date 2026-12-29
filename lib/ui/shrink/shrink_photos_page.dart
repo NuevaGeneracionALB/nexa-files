@@ -11,6 +11,7 @@ import '../../core/platform_bridge.dart';
 import '../../core/shrink.dart';
 import '../../l10n/l10n.dart';
 import '../pdf/pdf_save_sheet.dart' show announceChange, savePlaceFor;
+import '../photo_location_ui.dart' show withoutLocation;
 import '../widgets/common.dart';
 import '../widgets/error_text.dart';
 import 'shrink_parts.dart';
@@ -141,7 +142,9 @@ class _ShrinkPhotosPageState extends State<ShrinkPhotosPage> {
       final own = await Directory(joinPath(dir.path, '$i')).create(); // nomes iguais de pastas diferentes
       files.add(XFile((await File(file).copy(joinPath(own.path, name))).path));
     }
-    await SharePlus.instance.share(ShareParams(files: files));
+    if (!mounted) return;
+    final ready = await withoutLocation(context, [for (final f in files) f.path]);
+    if (ready != null) await SharePlus.instance.share(ShareParams(files: [for (final f in ready) XFile(f)]));
   });
 
   Widget _picture(String path) => LayoutBuilder(

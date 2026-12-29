@@ -17,6 +17,7 @@ import '../../network/transfer_history.dart';
 import '../../network/wormhole.dart';
 import '../../network/wormhole_job.dart';
 import '../shell.dart';
+import '../photo_location_ui.dart' show withoutLocation;
 import '../widgets/common.dart';
 import 'nearby_page.dart' show nearbySaveDir;
 import '../widgets/line_icon.dart';
@@ -118,7 +119,9 @@ class _WormholePageState extends State<WormholePage> {
 
   /// O protocolo leva um arquivo por código: pasta ou vários arquivos vão num zip, aberto do outro lado.
   Future<(String, WormholeOffer)> _pack(AppLocalizations l10n) async {
-    final paths = widget.paths, first = paths.first;
+    final paths = await withoutLocation(context, widget.paths);
+    if (paths == null) throw const JobCancelled();
+    final first = paths.first;
     final folder = paths.length == 1 && await FileSystemEntity.isDirectory(first);
     if (paths.length == 1 && !folder) return (first, WormholeOffer(baseName(first), await File(first).length()));
     _show(l10n.netPreparing);

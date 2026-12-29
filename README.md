@@ -93,6 +93,7 @@ Toque em cada seção para abrir.
 
 - Fotos agrupadas por mês, pinça para mudar as colunas, data ao rolar e favoritos ❤️
 - Editor de imagem: cortar, girar, ajustes, filtros, desenho, texto e emojis
+- Enviar a foto sem o lugar onde foi tirada, com aviso antes; e apagar esse dado da própria foto, sem mudar a imagem
 - Foto com IA no próprio aparelho: tirar o fundo e apagar objetos (modelo opcional)
 
 </details>

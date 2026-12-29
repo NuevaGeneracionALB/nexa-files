@@ -9,12 +9,15 @@ import '../../core/format.dart';
 import '../../core/fs.dart';
 import '../../core/job_builders.dart';
 import '../../core/jobs.dart';
+import '../../core/photo_location.dart';
 import '../../l10n/l10n.dart';
 import '../../network/dlna.dart' show formatHms;
 import '../analysis/folder_sizes_page.dart';
 import '../home/hub_tools.dart';
+import '../pdf/pdf_save_sheet.dart' show announceChange;
 import '../widgets/checksum_section.dart';
 import '../widgets/common.dart';
+import '../widgets/error_text.dart';
 import 'entry_more_actions.dart';
 import '../widgets/line_icon.dart';
 
@@ -237,20 +240,69 @@ class _StatRows extends StatelessWidget {
   );
 }
 
-class _ImageRows extends StatelessWidget {
+class _ImageRows extends StatefulWidget {
   const _ImageRows(this.e);
   final FsEntry e;
 
   @override
+  State<_ImageRows> createState() => _ImageRowsState();
+}
+
+class _ImageRowsState extends State<_ImageRows> {
+  FsEntry get e => widget.e;
+  late Future<List<Object?>> _info = _read();
+  String? _note; // o que aconteceu: a folha cobriria um aviso embaixo
+  bool _busy = false;
+
+  bool get _jpeg => e.ext == 'jpg' || e.ext == 'jpeg';
+
+  Future<List<Object?>> _read() => Future.wait<Object?>([
+    imageSize(e.path),
+    if (_jpeg) readExif(e.path).catchError((_) => null) else Future.value(),
+    photosWithLocation([e.path]),
+  ]);
+
+  Future<void> _clean({required bool everything}) async {
+    final l = context.l10n;
+    final sure = await confirm(
+      context,
+      everything ? l.locationCleanAllTitle : l.locationCleanTitle,
+      everything ? l.locationCleanAllBody : l.locationCleanBody,
+      ok: l.locationCleanOk,
+      destructive: true,
+    );
+    if (!sure || !mounted) return;
+    setState(() => _busy = true);
+    String note;
+    try {
+      await cleanPhoto(e.path, everything: everything);
+      announceChange(e.path);
+      note = l.locationCleaned;
+    } on Object catch (error) {
+      note = describeError(error);
+    }
+    final info = _read();
+    await info; // relida antes de redesenhar: o botão não fica na tela por um instante
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _note = note;
+      _info = info;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final jpeg = e.ext == 'jpg' || e.ext == 'jpeg';
+    final jpeg = _jpeg;
     return FutureBuilder(
-      future: Future.wait<Object?>([imageSize(e.path), if (jpeg) readExif(e.path).catchError((_) => null)]),
+      future: _info,
       builder: (ctx, snap) {
         if (!snap.hasData) return const SizedBox.shrink();
         final size = snap.data![0] as (int, int)?;
         final exif = jpeg ? snap.data![1] as ExifSummary? : null;
-        if (size == null && exif == null) return const SizedBox.shrink();
+        final located = (snap.data![2]! as Set<String>).isNotEmpty;
+        if (size == null && exif == null && !located) return const SizedBox.shrink();
+        final hasData = located || exif != null;
         final scheme = Theme.of(ctx).colorScheme;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -279,6 +331,32 @@ class _ImageRows extends StatelessWidget {
                 ],
               ),
             ],
+            if (located || hasData && canCleanEverything(e.path))
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
+                  children: [
+                    if (located)
+                      FilledButton.icon(
+                        onPressed: _busy ? null : () => _clean(everything: false),
+                        icon: const LineIcon(Icons.location_on_rounded, size: 18),
+                        label: Text(ctx.l10n.locationClean),
+                      ),
+                    if (hasData && canCleanEverything(e.path))
+                      OutlinedButton(
+                        onPressed: _busy ? null : () => _clean(everything: true),
+                        child: Text(ctx.l10n.locationCleanAll),
+                      ),
+                  ],
+                ),
+              ),
+            if (_note case final note?)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(note, style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant)),
+              ),
           ],
         );
       },
