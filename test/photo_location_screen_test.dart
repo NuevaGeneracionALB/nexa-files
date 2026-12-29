@@ -129,6 +129,7 @@ void main() {
     expect(clean(praia.path), isFalse);
     await t.tap(find.text('Remover'));
     await until(t, () => find.text('Dados removidos.').evaluate().isNotEmpty);
+    await t.pump();
     expect(clean(praia.path), isTrue);
     expect(find.text('Remover a localização'), findsNothing);
     expect(find.text('Remover todos os dados'), findsOneWidget);
