@@ -952,7 +952,10 @@ class _ItemsPageState extends State<ItemsPage> {
               IconButton(
                 tooltip: context.l10n.share,
                 icon: const LineIcon(Icons.share_rounded),
-                onPressed: () => shareEntries(items!.where((i) => _selected.contains(i.path)).map(_entry).toList()),
+                onPressed: () => shareEntries(
+                  items!.where((i) => _selected.contains(i.path)).map(_entry).toList(),
+                  context: context,
+                ),
               ),
           ],
         ),

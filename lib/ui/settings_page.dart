@@ -18,6 +18,7 @@ import 'app_lock.dart';
 import 'update_prompt.dart';
 import 'settings_sections.dart';
 import 'home/hub_tools.dart';
+import 'photo_location_ui.dart' show PhotoLocationPage;
 import 'widgets/file_picker_page.dart';
 import 'widgets/common.dart';
 import 'widgets/line_icon.dart';
@@ -90,8 +91,19 @@ class _SettingsPageState extends State<SettingsPage> {
                   trailing: LineIcon(Icons.chevron_right_rounded, size: 18, stroke: 2, color: muted),
                   onTap: () =>
                       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PhotoIndexPage())),
+                ),
+              if (_query == null || _plain(l.locationTitle).contains(_plain(_query!.trim())))
+                LineRow(
+                  height: 56,
+                  icon: const IconBadge(Icons.location_on_rounded, Color(0xFFF43F5E), size: 40),
+                  title: l.locationTitle,
+                  subtitle: l.locationRowHint,
+                  trailing: LineIcon(Icons.chevron_right_rounded, size: 18, stroke: 2, color: muted),
+                  onTap: () =>
+                      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PhotoLocationPage())),
                 )
-              else if (topics.isEmpty)
+              else if (topics.isEmpty &&
+                  !(Platform.isAndroid && _plain(l.photoIndexTitle).contains(_plain(_query!.trim()))))
                 Padding(
                   padding: const EdgeInsets.all(24),
                   child: Text(

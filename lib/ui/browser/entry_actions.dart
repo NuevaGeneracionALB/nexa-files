@@ -29,6 +29,7 @@ import '../editors/video_editor_page.dart';
 import '../viewers/image_viewer.dart';
 import '../viewers/media_player.dart';
 import '../viewers/music_actions.dart';
+import '../photo_location_ui.dart' show withoutLocation;
 import '../shrink/shrink_pdf_page.dart';
 import '../shrink/shrink_photos_page.dart';
 import '../viewers/pdf_viewer_page.dart';
@@ -141,7 +142,7 @@ const shareFileLimit = 100;
 Future<void> shareEntries(List<FsEntry> entries, {BuildContext? context}) async {
   void warn(String Function(AppLocalizations) text) =>
       context != null && context.mounted ? showSnack(context, text(context.l10n)) : null;
-  final List<String> files;
+  List<String> files;
   try {
     files = await _filesForShare(entries);
   } on FileSystemException catch (e) {
@@ -150,6 +151,11 @@ Future<void> shareEntries(List<FsEntry> entries, {BuildContext? context}) async 
   if (files.isEmpty) return warn((l) => l.browserNothingToShare);
   if (files.length > shareFileLimit) {
     return warn((l) => l.browserTooManyToShare(shareFileLimit));
+  }
+  if (context != null && context.mounted) {
+    final ready = await withoutLocation(context, files);
+    if (ready == null) return;
+    files = ready;
   }
   await SharePlus.instance.share(ShareParams(files: [for (final f in files) XFile(f)]));
 }

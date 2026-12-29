@@ -5,6 +5,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../core/fs.dart';
 import '../../core/job_builders.dart';
+import '../../core/photo_location.dart' show locationTempDir;
 import '../../core/platform_bridge.dart';
 
 /// Arquivo do cofre aberto em um visualizador ou editor: uma cópia decifrada na pasta temporária do app. O que a
@@ -72,6 +73,9 @@ class VaultOpen {
       _dir ??= joinPath((await appTempDir()).path, 'vault_open');
       final d = Directory(_dir!);
       if (await d.exists()) await d.delete(recursive: true);
+      // Cópias sem localização de fotos do cofre que foram enviadas.
+      final sent = await locationTempDir(private: true);
+      if (await sent.exists()) await sent.delete(recursive: true).catchError((_) => sent);
       if (saveError case final e?) throw e;
     });
     _last = run.catchError((_) {});

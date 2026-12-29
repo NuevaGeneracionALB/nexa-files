@@ -16,6 +16,7 @@ import '../../network/net_util.dart' show networkErrorText;
 import '../../network/transfer_history.dart';
 import '../home/hub_tools.dart';
 import '../shell.dart';
+import '../photo_location_ui.dart' show withoutLocation;
 import '../widgets/common.dart';
 import '../widgets/file_picker_page.dart';
 import 'transfer_history_page.dart';
@@ -150,6 +151,8 @@ class _SendTabState extends State<_SendTab> with AutomaticKeepAliveClientMixin {
 
   Future<void> _send(NearbyPeer peer) async {
     final l10n = context.l10n;
+    final files = await withoutLocation(context, _paths);
+    if (files == null || !mounted) return;
     setState(() {
       _progress = 0;
       _status = l10n.netWaitingAccept(peer.name);
@@ -160,7 +163,7 @@ class _SendTabState extends State<_SendTab> with AutomaticKeepAliveClientMixin {
     try {
       final sent = await sendToPeer(
         peer,
-        _paths,
+        files,
         senderName: await AppState.instance.shownName(),
         confirmCode: (code) async {
           if (!mounted) return false;

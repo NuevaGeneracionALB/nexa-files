@@ -8100,4 +8100,88 @@ class AppLocalizationsPt extends AppLocalizations {
   String shrinkPhotoName(String name) {
     return '$name (reduzida)';
   }
+
+  @override
+  String get locationTitle => 'Localização nas fotos';
+
+  @override
+  String get locationRowHint => 'Tirar o lugar da foto ao enviar';
+
+  @override
+  String locationAskTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fotos mostram onde foram tiradas',
+      one: 'Esta foto mostra onde foi tirada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get locationAskBody => 'Quem receber o arquivo pode ver o lugar exato no mapa.';
+
+  @override
+  String get locationSendWithout => 'Enviar sem localização';
+
+  @override
+  String get locationSendAsIs => 'Enviar como está';
+
+  @override
+  String get locationRemember => 'Não perguntar de novo';
+
+  @override
+  String locationFailed(String error) {
+    return 'Não foi possível tirar a localização. Nada foi enviado. $error';
+  }
+
+  @override
+  String get locationIntro => 'Ao enviar uma foto que mostra onde foi tirada:';
+
+  @override
+  String get locationAsk => 'Perguntar';
+
+  @override
+  String get locationAskHint => 'Você decide em cada envio';
+
+  @override
+  String get locationRemove => 'Sempre tirar a localização';
+
+  @override
+  String get locationRemoveHint => 'Envia uma cópia sem o lugar, sem perguntar';
+
+  @override
+  String get locationKeep => 'Enviar como está';
+
+  @override
+  String get locationKeepHint => 'Não avisa nem muda nada';
+
+  @override
+  String get locationBackupNote =>
+      'Vale para fotos escolhidas uma a uma, ao compartilhar, enviar por código ou para outro aparelho. Pastas, vídeos, backup e sincronização vão completos.';
+
+  @override
+  String get locationClean => 'Remover a localização';
+
+  @override
+  String get locationCleanAll => 'Remover todos os dados';
+
+  @override
+  String get locationCleanTitle => 'Remover a localização desta foto?';
+
+  @override
+  String get locationCleanBody => 'A imagem não muda. O lugar não volta depois.';
+
+  @override
+  String get locationCleanAllTitle => 'Remover todos os dados desta foto?';
+
+  @override
+  String get locationCleanAllBody =>
+      'Saem o lugar, a data em que foi tirada, a câmera e o vídeo da foto com movimento. Fotos em HDR passam a normais. Não dá para desfazer.';
+
+  @override
+  String get locationCleanOk => 'Remover';
+
+  @override
+  String get locationCleaned => 'Dados removidos.';
 }

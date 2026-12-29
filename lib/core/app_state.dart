@@ -28,6 +28,9 @@ enum IconShape { square, circle, outline }
 
 enum FolderTint { blue, yellow, accent }
 
+/// Ao enviar uma foto que diz onde foi tirada: perguntar, sempre tirar o lugar ou enviar como está.
+enum PhotoLocation { ask, remove, keep }
+
 enum ViewMode {
   list('list'),
   compact('compact'),
@@ -73,6 +76,7 @@ class Settings {
     this.oled = false,
     this.iconShape = IconShape.square,
     this.folderTint = FolderTint.blue,
+    this.photoLocation = PhotoLocation.ask,
     this.fixedBar = false,
     this.autoCleanDays = 0,
     this.subtitleScale = 1,
@@ -131,6 +135,7 @@ class Settings {
   final bool useTrash;
   final IconShape iconShape;
   final FolderTint folderTint;
+  final PhotoLocation photoLocation;
   final bool fixedBar; // barra de baixo colada na borda, em vez de flutuante
   final bool oled; // tema escuro em preto puro (economiza bateria em telas OLED/AMOLED)
   final int autoCleanDays; // 0 = desligada
@@ -193,6 +198,7 @@ class Settings {
     bool? oled,
     IconShape? iconShape,
     FolderTint? folderTint,
+    PhotoLocation? photoLocation,
     bool? fixedBar,
     int? autoCleanDays,
     double? subtitleScale,
@@ -251,6 +257,7 @@ class Settings {
     oled: oled ?? this.oled,
     iconShape: iconShape ?? this.iconShape,
     folderTint: folderTint ?? this.folderTint,
+    photoLocation: photoLocation ?? this.photoLocation,
     fixedBar: fixedBar ?? this.fixedBar,
     autoCleanDays: autoCleanDays ?? this.autoCleanDays,
     subtitleScale: subtitleScale ?? this.subtitleScale,
@@ -311,6 +318,7 @@ class Settings {
     'oled': oled,
     'iconShape': iconShape.name,
     'folderTint': folderTint.name,
+    'photoLocation': photoLocation.name,
     'fixedBar': fixedBar,
     'autoCleanDays': autoCleanDays,
     'subtitleScale': subtitleScale,
@@ -377,6 +385,7 @@ class Settings {
       oled: oldLook ? d.oled : j['oled'] as bool? ?? d.oled,
       iconShape: pick(IconShape.values, j['iconShape'], d.iconShape),
       folderTint: pick(FolderTint.values, j['folderTint'], d.folderTint),
+      photoLocation: pick(PhotoLocation.values, j['photoLocation'], d.photoLocation),
       fixedBar: j['fixedBar'] as bool? ?? d.fixedBar,
       autoCleanDays: (j['autoCleanDays'] as num?)?.toInt() ?? d.autoCleanDays,
       subtitleScale: (j['subtitleScale'] as num?)?.toDouble() ?? d.subtitleScale,

@@ -8095,4 +8095,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String shrinkPhotoName(String name) {
     return '$name (reduced)';
   }
+
+  @override
+  String get locationTitle => 'Location in photos';
+
+  @override
+  String get locationRowHint => 'Remove where a photo was taken when sending it';
+
+  @override
+  String locationAskTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n photos show where they were taken',
+      one: 'This photo shows where it was taken',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get locationAskBody => 'Whoever gets the file can see the exact place on a map.';
+
+  @override
+  String get locationSendWithout => 'Send without location';
+
+  @override
+  String get locationSendAsIs => 'Send as is';
+
+  @override
+  String get locationRemember => 'Don\'t ask again';
+
+  @override
+  String locationFailed(String error) {
+    return 'Couldn\'t remove the location. Nothing was sent. $error';
+  }
+
+  @override
+  String get locationIntro => 'When sending a photo that shows where it was taken:';
+
+  @override
+  String get locationAsk => 'Ask';
+
+  @override
+  String get locationAskHint => 'You decide each time';
+
+  @override
+  String get locationRemove => 'Always remove the location';
+
+  @override
+  String get locationRemoveHint => 'Sends a copy without the place, without asking';
+
+  @override
+  String get locationKeep => 'Send as is';
+
+  @override
+  String get locationKeepHint => 'Doesn\'t warn or change anything';
+
+  @override
+  String get locationBackupNote =>
+      'Applies to photos you pick one by one when sharing, sending by code or to another device. Folders, videos, backup and sync are sent complete.';
+
+  @override
+  String get locationClean => 'Remove location';
+
+  @override
+  String get locationCleanAll => 'Remove all data';
+
+  @override
+  String get locationCleanTitle => 'Remove this photo\'s location?';
+
+  @override
+  String get locationCleanBody => 'The image doesn\'t change. The place can\'t be recovered.';
+
+  @override
+  String get locationCleanAllTitle => 'Remove all data from this photo?';
+
+  @override
+  String get locationCleanAllBody =>
+      'This removes the place, the date it was taken, the camera and the motion photo\'s video. HDR photos become regular ones. This can\'t be undone.';
+
+  @override
+  String get locationCleanOk => 'Remove';
+
+  @override
+  String get locationCleaned => 'Data removed.';
 }
