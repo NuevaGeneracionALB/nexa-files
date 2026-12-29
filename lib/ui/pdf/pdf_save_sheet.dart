@@ -20,6 +20,20 @@ import '../widgets/error_text.dart';
 import '../widgets/folder_picker_page.dart';
 import '../widgets/line_icon.dart';
 
+/// O arquivo é da pessoa, e não uma cópia temporária vinda de outro app nem de uma pasta protegida.
+bool isOwnPlace(String path) =>
+    !Platform.isAndroid || AppState.instance.volumes.any((v) => isWithin(v.path, path)) && safDocId(path) == null;
+
+/// Onde salvar algo feito a partir de [path]: ao lado dele, ou em Documentos se ali não der.
+String savePlaceFor(String path) => isOwnPlace(path) ? parentOf(path) : joinPath(primaryRoot(), 'Documents');
+
+/// Avisa a lista, o índice e a galeria que [path] mudou.
+void announceChange(String path) {
+  BrowserController.instance.refresh();
+  StorageIndexService.instance.markDirty([path]);
+  unawaited(scanMedia([path]));
+}
+
 /// Salva ou compartilha o PDF que [build] monta a partir de [path]. Devolve o caminho salvo.
 /// [canReplace]: oferece trocar o original, que vai para a lixeira.
 Future<String?> showSavePdfSheet(
@@ -49,11 +63,8 @@ class _SavePdfSheetState extends State<_SavePdfSheet> {
   bool _replace = false, _busy = false;
   String? _error;
 
-  /// O arquivo veio de outro app (cópia temporária) ou de uma pasta protegida: salva em Documentos.
-  late final bool _ownPlace =
-      !Platform.isAndroid ||
-      AppState.instance.volumes.any((v) => isWithin(v.path, widget.path)) && safDocId(widget.path) == null;
-  late String _dir = _ownPlace ? parentOf(widget.path) : joinPath(primaryRoot(), 'Documents');
+  late final bool _ownPlace = isOwnPlace(widget.path);
+  late String _dir = savePlaceFor(widget.path);
 
   @override
   void dispose() {
@@ -94,7 +105,7 @@ class _SavePdfSheetState extends State<_SavePdfSheet> {
         out = await uniquePath(_dir, '$_stem.pdf');
         await writeAtomic(out, bytes);
       }
-      _changed(out);
+      announceChange(out);
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(
@@ -130,14 +141,8 @@ class _SavePdfSheetState extends State<_SavePdfSheet> {
   static Future<void> _putBack(TrashItem old, String path) async {
     await File(path).delete();
     await AppState.instance.trash.restore(old);
-    _changed(path);
+    announceChange(path);
     restoredPdf.value = (path, DateTime.now());
-  }
-
-  static void _changed(String path) {
-    BrowserController.instance.refresh();
-    StorageIndexService.instance.markDirty([path]);
-    unawaited(scanMedia([path]));
   }
 
   @override

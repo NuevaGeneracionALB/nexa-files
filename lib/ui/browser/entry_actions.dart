@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/shrink.dart' show shrinkableExts;
 import '../../core/storage_index_service.dart';
 import '../../core/app_state.dart';
 import '../../core/file_kinds.dart';
@@ -28,6 +29,8 @@ import '../editors/video_editor_page.dart';
 import '../viewers/image_viewer.dart';
 import '../viewers/media_player.dart';
 import '../viewers/music_actions.dart';
+import '../shrink/shrink_pdf_page.dart';
+import '../shrink/shrink_photos_page.dart';
 import '../viewers/pdf_viewer_page.dart';
 import '../viewers/text_editor.dart';
 import '../viewers/video_page.dart';
@@ -399,6 +402,14 @@ Future<bool> transferFlow(
   }
   return true;
 }
+
+/// Reduz um PDF ou uma ou mais fotos.
+Future<void> shrinkFlow(BuildContext context, List<String> paths) => Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (_) =>
+        extensionOf(paths.first) == 'pdf' ? ShrinkPdfPage(path: paths.first) : ShrinkPhotosPage(paths: paths),
+  ),
+);
 
 Future<void> compressFlow(BuildContext context, List<FsEntry> entries, String dir) async {
   if (entries.isEmpty) return;
@@ -786,6 +797,15 @@ Future<void> showEntryMenu(BuildContext context, FsEntry e) async {
                 onTap: () {
                   close();
                   organizeAndOpenPdf(context, e.path);
+                },
+              ),
+            if (!e.isDir && (e.ext == 'pdf' || shrinkableExts.contains(e.ext)))
+              ListTile(
+                leading: const LineIcon(Icons.compress_rounded),
+                title: Text(context.l10n.shrinkTool),
+                onTap: () {
+                  close();
+                  shrinkFlow(context, [e.path]);
                 },
               ),
             if (e.kind == FileKind.image && editableImageExts.contains(e.ext))

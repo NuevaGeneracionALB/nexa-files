@@ -8,6 +8,7 @@ import '../../core/file_kinds.dart';
 import '../../core/format.dart';
 import '../../core/fs.dart';
 import '../../core/platform_bridge.dart';
+import '../../core/shrink.dart' show shrinkableExts;
 import '../../core/storage_index.dart';
 import '../../core/storage_index_service.dart';
 import '../../l10n/l10n.dart';
@@ -361,6 +362,16 @@ class SelectionActions extends StatelessWidget {
                   if (await showTagSheet(outer, paths)) controller.clearSelection();
                 },
               ),
+              if (entries.every((e) => !e.isDir && shrinkableExts.contains(e.ext)))
+                ListTile(
+                  leading: const LineIcon(Icons.compress_rounded),
+                  title: Text(context.l10n.shrinkPhotosTool),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    controller.clearSelection();
+                    shrinkFlow(outer, paths);
+                  },
+                ),
               ListTile(
                 leading: const LineIcon(Icons.share_rounded),
                 title: Text(context.l10n.browserSend),

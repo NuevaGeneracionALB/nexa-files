@@ -68,6 +68,7 @@ Toque em cada seção para abrir.
 - Seleção arrastando o dedo; cópias com pausa, continuação e fila
 - Widget da tela inicial com o espaço livre e atalhos (Android)
 - Organizar as páginas do PDF: mudar a ordem, girar, apagar, duplicar, extrair e inserir de outro PDF, foto ou scanner
+- Reduzir PDF e fotos, vendo o tamanho e a imagem antes de salvar, ou para caber num limite (o texto do PDF não muda)
 - Assinar PDF com o dedo: assinatura, rubrica em todas as páginas, data e texto, gravados como traço nítido
 - Copiar o texto de uma foto ou das páginas escaneadas, sem internet, com atalho para telefone, link e código de boleto
 - Busca no texto das fotos: ache um recibo ou um print pelo que está escrito nele (opcional, tudo no aparelho)

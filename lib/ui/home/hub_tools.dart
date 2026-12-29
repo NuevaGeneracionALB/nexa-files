@@ -5,11 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_state.dart';
 import '../../core/file_kinds.dart';
 import '../../core/fs.dart';
+import '../../core/shrink.dart' show shrinkableExts;
 import '../analysis/cleaner_page.dart';
 import '../analysis/items_page.dart';
 import '../analysis/analysis_page.dart';
 import '../analysis/folder_sizes_page.dart';
 import '../apps/apps_page.dart';
+import '../browser/entry_actions.dart' show shrinkFlow;
 import '../browser/windows_page.dart';
 import '../editors/image_editor_page.dart';
 import '../editors/photo_ai_page.dart';
@@ -373,6 +375,22 @@ List<HubTool> hubTools() {
         exts: const {'pdf'},
         title: l.pdfPagesTool,
       ),
+    ),
+    HubTool(
+      'shrinkpdf',
+      Icons.compress_rounded,
+      l.shrinkPdfTool,
+      const Color(0xFFEA580C),
+      ToolCategory.media,
+      _withFiles(FileKind.document, shrinkFlow, exts: const {'pdf'}, title: l.shrinkPdfTool),
+    ),
+    HubTool(
+      'shrinkphotos',
+      Icons.compress_rounded,
+      l.shrinkPhotosTool,
+      const Color(0xFFF59E0B),
+      ToolCategory.media,
+      _withFiles(FileKind.image, shrinkFlow, multiple: true, exts: shrinkableExts, title: l.shrinkPhotosTool),
     ),
     HubTool(
       'pdfmerge',
