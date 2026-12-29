@@ -84,6 +84,8 @@ class BeforeAfter extends StatefulWidget {
 }
 
 class _BeforeAfterState extends State<BeforeAfter> {
+  /// A linha é branca, e a maioria dos documentos também.
+  static const _shade = [BoxShadow(color: Color(0x99000000), blurRadius: 4)];
   double _at = .5;
 
   @override
@@ -135,15 +137,20 @@ class _BeforeAfterState extends State<BeforeAfter> {
                           top: 0,
                           bottom: 0,
                           width: 2,
-                          child: const ColoredBox(color: Colors.white),
+                          child: const DecoratedBox(
+                            decoration: BoxDecoration(color: Colors.white, boxShadow: _shade),
+                          ),
                         ),
                         Positioned(
                           left: (_at * box.maxWidth - 17).clamp(2.0, box.maxWidth - 36),
                           top: box.maxHeight / 2 - 17,
-                          child: const CircleAvatar(
-                            radius: 17,
-                            backgroundColor: Colors.white,
-                            child: LineIcon(Icons.swap_horiz_rounded, size: 18, color: Color(0xFF111111)),
+                          child: const DecoratedBox(
+                            decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: _shade),
+                            child: CircleAvatar(
+                              radius: 17,
+                              backgroundColor: Colors.white,
+                              child: LineIcon(Icons.swap_horiz_rounded, size: 18, color: Color(0xFF111111)),
+                            ),
                           ),
                         ),
                         Positioned(left: 10, top: 10, child: tag(l.shrinkBefore)),
