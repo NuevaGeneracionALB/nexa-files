@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_state.dart';
 import '../../core/file_kinds.dart';
 import '../../core/fs.dart';
+import '../../core/pdf_tools.dart' show PreparedImage;
 import '../../core/scan/scan_session.dart';
 import '../../l10n/l10n.dart';
 import '../home/hub_tools.dart' show primaryRoot;
@@ -40,6 +41,26 @@ Future<void> scanFlow(BuildContext context, {String? dir}) async {
         ),
       );
     }
+  } finally {
+    opened?.close();
+    _open--;
+  }
+}
+
+/// Escaneia com a câmera e devolve as páginas prontas, sem salvar arquivo. null se desistiu.
+Future<List<PreparedImage>?> scanForPages(BuildContext context) async {
+  final nav = Navigator.of(context);
+  _open++;
+  ScanSession? opened;
+  try {
+    final session = opened = await ScanSession.open()
+      ..inserting = true;
+    await nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => ScanCameraPage(session: session, dir: ''),
+      ),
+    );
+    return session.accepted ? await session.export(ScanQuality.high) : null;
   } finally {
     opened?.close();
     _open--;

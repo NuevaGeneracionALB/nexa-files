@@ -7883,4 +7883,106 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get photoIndexTip => 'Dá para buscar também no que está escrito nas fotos. Ligue em Configurações.';
+
+  @override
+  String get pdfPagesTool => 'Organizar páginas';
+
+  @override
+  String get pdfPagesHint => 'Segure uma página e arraste para mudar a ordem.';
+
+  @override
+  String pdfSelected(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n selecionadas', one: '1 selecionada');
+    return '$_temp0';
+  }
+
+  @override
+  String get pdfSelectAll => 'Todas';
+
+  @override
+  String get pdfRotate => 'Girar';
+
+  @override
+  String get pdfExtract => 'Extrair';
+
+  @override
+  String get pdfDuplicate => 'Duplicar';
+
+  @override
+  String get pdfRemove => 'Apagar';
+
+  @override
+  String get pdfKeepOne => 'O PDF precisa de pelo menos uma página.';
+
+  @override
+  String get pdfInsert => 'Inserir páginas';
+
+  @override
+  String get pdfFromPdf => 'De outro PDF';
+
+  @override
+  String get pdfFromPdfHint => 'Escolha todas ou só algumas';
+
+  @override
+  String get pdfFromPhotos => 'Fotos';
+
+  @override
+  String get pdfFromPhotosHint => 'Cada foto vira uma página';
+
+  @override
+  String get pdfFromScan => 'Escanear agora';
+
+  @override
+  String get pdfFromScanHint => 'Com a câmera';
+
+  @override
+  String get pdfBlank => 'Página em branco';
+
+  @override
+  String get pdfPickPages => 'Quais páginas?';
+
+  @override
+  String pdfInsertCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Inserir $n páginas', one: 'Inserir 1 página');
+    return '$_temp0';
+  }
+
+  @override
+  String pdfOrganizedName(String name) {
+    return '$name (organizado)';
+  }
+
+  @override
+  String get pdfSaveNew => 'Como um novo PDF';
+
+  @override
+  String get pdfSaveNewHint => 'O original não muda';
+
+  @override
+  String get pdfSaveReplace => 'No lugar do original';
+
+  @override
+  String get pdfSaveReplaceHint => 'O antigo vai para a lixeira';
+
+  @override
+  String get pdfReplaced => 'PDF trocado. O antigo está na lixeira.';
+
+  @override
+  String get pdfDiscardTitle => 'Sair sem salvar?';
+
+  @override
+  String get pdfDiscardMessage => 'As mudanças nas páginas serão perdidas.';
+
+  @override
+  String get pdfDiscard => 'Sair sem salvar';
+
+  @override
+  String get pdfSignedTitle => 'PDF com assinatura digital';
+
+  @override
+  String get pdfSignedMessage =>
+      'Mudar as páginas invalida a assinatura com certificado. O original só muda se você escolher trocá-lo ao salvar.';
+
+  @override
+  String get pdfSignedGo => 'Continuar';
 }

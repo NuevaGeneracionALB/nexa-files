@@ -779,6 +779,15 @@ Future<void> showEntryMenu(BuildContext context, FsEntry e) async {
                 webSearch(e);
               },
             ),
+            if (!e.isDir && e.ext == 'pdf')
+              ListTile(
+                leading: const LineIcon(Icons.grid_view_rounded),
+                title: Text(context.l10n.pdfPagesTool),
+                onTap: () {
+                  close();
+                  organizeAndOpenPdf(context, e.path);
+                },
+              ),
             if (e.kind == FileKind.image && editableImageExts.contains(e.ext))
               ListTile(
                 leading: const LineIcon(Icons.auto_fix_high_rounded),

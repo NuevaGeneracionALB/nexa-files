@@ -127,7 +127,9 @@ void main() {
       await tester.tap(find.text('Mais'));
       await tester.pumpAndSettle();
       await tester.tap(find.text(label));
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(seconds: 2)),
+      ); // relê a pasta; com o PC ocupado demora
       await tester.pumpAndSettle();
     }
 

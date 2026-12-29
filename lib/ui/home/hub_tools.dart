@@ -362,6 +362,19 @@ List<HubTool> hubTools() {
       _withFiles(FileKind.document, (c, p) => signAndOpenPdf(c, p.first), exts: const {'pdf'}, title: l.signTool),
     ),
     HubTool(
+      'pdfpages',
+      Icons.grid_view_rounded,
+      l.pdfPagesTool,
+      const Color(0xFFF43F5E),
+      ToolCategory.media,
+      _withFiles(
+        FileKind.document,
+        (c, p) => organizeAndOpenPdf(c, p.first),
+        exts: const {'pdf'},
+        title: l.pdfPagesTool,
+      ),
+    ),
+    HubTool(
       'pdfmerge',
       Icons.merge_type_rounded,
       l.homeToolMergePdfs,

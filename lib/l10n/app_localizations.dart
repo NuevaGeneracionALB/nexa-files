@@ -12478,6 +12478,192 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Dá para buscar também no que está escrito nas fotos. Ligue em Configurações.'**
   String get photoIndexTip;
+
+  /// No description provided for @pdfPagesTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Organizar páginas'**
+  String get pdfPagesTool;
+
+  /// No description provided for @pdfPagesHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Segure uma página e arraste para mudar a ordem.'**
+  String get pdfPagesHint;
+
+  /// No description provided for @pdfSelected.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{1 selecionada} other{{n} selecionadas}}'**
+  String pdfSelected(int n);
+
+  /// No description provided for @pdfSelectAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todas'**
+  String get pdfSelectAll;
+
+  /// No description provided for @pdfRotate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Girar'**
+  String get pdfRotate;
+
+  /// No description provided for @pdfExtract.
+  ///
+  /// In pt, this message translates to:
+  /// **'Extrair'**
+  String get pdfExtract;
+
+  /// No description provided for @pdfDuplicate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duplicar'**
+  String get pdfDuplicate;
+
+  /// No description provided for @pdfRemove.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar'**
+  String get pdfRemove;
+
+  /// No description provided for @pdfKeepOne.
+  ///
+  /// In pt, this message translates to:
+  /// **'O PDF precisa de pelo menos uma página.'**
+  String get pdfKeepOne;
+
+  /// No description provided for @pdfInsert.
+  ///
+  /// In pt, this message translates to:
+  /// **'Inserir páginas'**
+  String get pdfInsert;
+
+  /// No description provided for @pdfFromPdf.
+  ///
+  /// In pt, this message translates to:
+  /// **'De outro PDF'**
+  String get pdfFromPdf;
+
+  /// No description provided for @pdfFromPdfHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha todas ou só algumas'**
+  String get pdfFromPdfHint;
+
+  /// No description provided for @pdfFromPhotos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fotos'**
+  String get pdfFromPhotos;
+
+  /// No description provided for @pdfFromPhotosHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada foto vira uma página'**
+  String get pdfFromPhotosHint;
+
+  /// No description provided for @pdfFromScan.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escanear agora'**
+  String get pdfFromScan;
+
+  /// No description provided for @pdfFromScanHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com a câmera'**
+  String get pdfFromScanHint;
+
+  /// No description provided for @pdfBlank.
+  ///
+  /// In pt, this message translates to:
+  /// **'Página em branco'**
+  String get pdfBlank;
+
+  /// No description provided for @pdfPickPages.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quais páginas?'**
+  String get pdfPickPages;
+
+  /// No description provided for @pdfInsertCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{Inserir 1 página} other{Inserir {n} páginas}}'**
+  String pdfInsertCount(int n);
+
+  /// No description provided for @pdfOrganizedName.
+  ///
+  /// In pt, this message translates to:
+  /// **'{name} (organizado)'**
+  String pdfOrganizedName(String name);
+
+  /// No description provided for @pdfSaveNew.
+  ///
+  /// In pt, this message translates to:
+  /// **'Como um novo PDF'**
+  String get pdfSaveNew;
+
+  /// No description provided for @pdfSaveNewHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O original não muda'**
+  String get pdfSaveNewHint;
+
+  /// No description provided for @pdfSaveReplace.
+  ///
+  /// In pt, this message translates to:
+  /// **'No lugar do original'**
+  String get pdfSaveReplace;
+
+  /// No description provided for @pdfSaveReplaceHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O antigo vai para a lixeira'**
+  String get pdfSaveReplaceHint;
+
+  /// No description provided for @pdfReplaced.
+  ///
+  /// In pt, this message translates to:
+  /// **'PDF trocado. O antigo está na lixeira.'**
+  String get pdfReplaced;
+
+  /// No description provided for @pdfDiscardTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair sem salvar?'**
+  String get pdfDiscardTitle;
+
+  /// No description provided for @pdfDiscardMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'As mudanças nas páginas serão perdidas.'**
+  String get pdfDiscardMessage;
+
+  /// No description provided for @pdfDiscard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair sem salvar'**
+  String get pdfDiscard;
+
+  /// No description provided for @pdfSignedTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'PDF com assinatura digital'**
+  String get pdfSignedTitle;
+
+  /// No description provided for @pdfSignedMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mudar as páginas invalida a assinatura com certificado. O original só muda se você escolher trocá-lo ao salvar.'**
+  String get pdfSignedMessage;
+
+  /// No description provided for @pdfSignedGo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get pdfSignedGo;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

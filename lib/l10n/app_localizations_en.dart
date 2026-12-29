@@ -7879,4 +7879,105 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoIndexTip => 'You can also search what is written in your photos. Turn it on in Settings.';
+
+  @override
+  String get pdfPagesTool => 'Organize pages';
+
+  @override
+  String get pdfPagesHint => 'Hold a page and drag it to change the order.';
+
+  @override
+  String pdfSelected(int n) {
+    return '$n selected';
+  }
+
+  @override
+  String get pdfSelectAll => 'All';
+
+  @override
+  String get pdfRotate => 'Rotate';
+
+  @override
+  String get pdfExtract => 'Extract';
+
+  @override
+  String get pdfDuplicate => 'Duplicate';
+
+  @override
+  String get pdfRemove => 'Delete';
+
+  @override
+  String get pdfKeepOne => 'The PDF needs at least one page.';
+
+  @override
+  String get pdfInsert => 'Insert pages';
+
+  @override
+  String get pdfFromPdf => 'From another PDF';
+
+  @override
+  String get pdfFromPdfHint => 'Choose all or just some';
+
+  @override
+  String get pdfFromPhotos => 'Photos';
+
+  @override
+  String get pdfFromPhotosHint => 'Each photo becomes a page';
+
+  @override
+  String get pdfFromScan => 'Scan now';
+
+  @override
+  String get pdfFromScanHint => 'With the camera';
+
+  @override
+  String get pdfBlank => 'Blank page';
+
+  @override
+  String get pdfPickPages => 'Which pages?';
+
+  @override
+  String pdfInsertCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Insert $n pages', one: 'Insert 1 page');
+    return '$_temp0';
+  }
+
+  @override
+  String pdfOrganizedName(String name) {
+    return '$name (organized)';
+  }
+
+  @override
+  String get pdfSaveNew => 'As a new PDF';
+
+  @override
+  String get pdfSaveNewHint => 'The original doesn\'t change';
+
+  @override
+  String get pdfSaveReplace => 'Replace the original';
+
+  @override
+  String get pdfSaveReplaceHint => 'The old one goes to the trash';
+
+  @override
+  String get pdfReplaced => 'PDF replaced. The old one is in the trash.';
+
+  @override
+  String get pdfDiscardTitle => 'Leave without saving?';
+
+  @override
+  String get pdfDiscardMessage => 'Your page changes will be lost.';
+
+  @override
+  String get pdfDiscard => 'Leave without saving';
+
+  @override
+  String get pdfSignedTitle => 'Digitally signed PDF';
+
+  @override
+  String get pdfSignedMessage =>
+      'Changing the pages invalidates the certificate signature. The original only changes if you choose to replace it when saving.';
+
+  @override
+  String get pdfSignedGo => 'Continue';
 }
