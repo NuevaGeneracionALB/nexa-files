@@ -89,6 +89,17 @@ Toque em cada seção para abrir.
 </details>
 
 <details>
+<summary><b>🎬 Vídeo e som</b></summary>
+
+- Reduzir vídeo pela qualidade ou para caber em um limite, com o tamanho estimado antes (Android)
+- Dividir um vídeo longo em partes para o status, sem refazer o vídeo (Android)
+- Tirar o áudio do vídeo, inteiro ou um trecho, e cortar uma música para toque, alarme ou notificação (Android)
+- Girar o vídeo gravado deitado, na hora e sem perder qualidade
+- Corrigir nome, artista, álbum, faixa e capa de MP3, M4A, FLAC, OGG e Opus, em uma música ou na pasta inteira
+
+</details>
+
+<details>
 <summary><b>📊 Análise e limpeza</b></summary>
 
 - Mapa de espaço com blocos proporcionais ao tamanho, coloridos por tipo

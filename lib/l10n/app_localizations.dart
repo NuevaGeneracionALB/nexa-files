@@ -6230,7 +6230,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeCategoryMedia.
   ///
   /// In pt, this message translates to:
-  /// **'Mídia e documentos'**
+  /// **'Foto, vídeo e som'**
   String get homeCategoryMedia;
 
   /// No description provided for @homeCategorySystem.
@@ -13498,6 +13498,468 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'O arquivo pode estar danificado ou não ter som.'**
   String get speechBadFile;
+
+  /// No description provided for @mediaNoSound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este arquivo não tem som.'**
+  String get mediaNoSound;
+
+  /// No description provided for @mediaBadFile.
+  ///
+  /// In pt, this message translates to:
+  /// **'O arquivo pode estar danificado ou em um formato que este aparelho não abre.'**
+  String get mediaBadFile;
+
+  /// No description provided for @mediaBadVideo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir este vídeo.'**
+  String get mediaBadVideo;
+
+  /// No description provided for @mediaFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não deu certo. {text}'**
+  String mediaFailed(String text);
+
+  /// No description provided for @mediaStopTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar agora?'**
+  String get mediaStopTitle;
+
+  /// No description provided for @mediaStopBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que já foi feito se perde. O original continua como está.'**
+  String get mediaStopBody;
+
+  /// No description provided for @mediaStop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar'**
+  String get mediaStop;
+
+  /// No description provided for @mediaKeep.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get mediaKeep;
+
+  /// No description provided for @videoShrinkTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reduzir vídeo'**
+  String get videoShrinkTool;
+
+  /// No description provided for @videoShrinkAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reduzir'**
+  String get videoShrinkAction;
+
+  /// No description provided for @videoShrinking.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reduzindo…'**
+  String get videoShrinking;
+
+  /// No description provided for @videoQuality.
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualidade'**
+  String get videoQuality;
+
+  /// No description provided for @videoHigh.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alta'**
+  String get videoHigh;
+
+  /// No description provided for @videoMedium.
+  ///
+  /// In pt, this message translates to:
+  /// **'Média'**
+  String get videoMedium;
+
+  /// No description provided for @videoLow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixa'**
+  String get videoLow;
+
+  /// No description provided for @videoHighHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Boa também para a TV.'**
+  String get videoHighHint;
+
+  /// No description provided for @videoMediumHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Boa para ver no celular.'**
+  String get videoMediumHint;
+
+  /// No description provided for @videoLowHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para enviar rápido; perde detalhes.'**
+  String get videoLowHint;
+
+  /// No description provided for @videoSmall.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este vídeo já está pequeno. Não vale a pena reduzir assim.'**
+  String get videoSmall;
+
+  /// No description provided for @splitTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dividir vídeo'**
+  String get splitTool;
+
+  /// No description provided for @splitAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dividir em partes'**
+  String get splitAction;
+
+  /// No description provided for @splitEach.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada parte com'**
+  String get splitEach;
+
+  /// No description provided for @splitSeconds.
+  ///
+  /// In pt, this message translates to:
+  /// **'Segundos'**
+  String get splitSeconds;
+
+  /// No description provided for @splitOther.
+  ///
+  /// In pt, this message translates to:
+  /// **'Outra duração'**
+  String get splitOther;
+
+  /// No description provided for @splitInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite de 3 a {n} segundos.'**
+  String splitInvalid(int n);
+
+  /// No description provided for @splitReading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Calculando as partes…'**
+  String get splitReading;
+
+  /// No description provided for @splitParts.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{1 parte} other{{n} partes}}'**
+  String splitParts(int n);
+
+  /// No description provided for @splitShortEnd.
+  ///
+  /// In pt, this message translates to:
+  /// **'A última parte tem só {n} s.'**
+  String splitShortEnd(int n);
+
+  /// No description provided for @splitJoin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Juntar com a anterior'**
+  String get splitJoin;
+
+  /// No description provided for @splitUnjoin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Separar a última de novo'**
+  String get splitUnjoin;
+
+  /// No description provided for @splitPlayPart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tocar a parte {n}'**
+  String splitPlayPart(int n);
+
+  /// No description provided for @splitting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dividindo…'**
+  String get splitting;
+
+  /// No description provided for @splitSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar partes'**
+  String get splitSave;
+
+  /// No description provided for @splitName.
+  ///
+  /// In pt, this message translates to:
+  /// **'{text} - parte {n}'**
+  String splitName(String text, int n);
+
+  /// No description provided for @splitSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n} partes salvas em {text}'**
+  String splitSaved(int n, String text);
+
+  /// No description provided for @splitShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este vídeo é curto demais para dividir.'**
+  String get splitShort;
+
+  /// No description provided for @turnTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Girar vídeo'**
+  String get turnTool;
+
+  /// No description provided for @turnLeft.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esquerda'**
+  String get turnLeft;
+
+  /// No description provided for @turnRight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Direita'**
+  String get turnRight;
+
+  /// No description provided for @turning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Girando…'**
+  String get turning;
+
+  /// No description provided for @turnName.
+  ///
+  /// In pt, this message translates to:
+  /// **'{text} (girado)'**
+  String turnName(String text);
+
+  /// No description provided for @soundTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar o áudio'**
+  String get soundTool;
+
+  /// No description provided for @soundPart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trecho'**
+  String get soundPart;
+
+  /// No description provided for @soundWhole.
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudio inteiro · {text}'**
+  String soundWhole(String text);
+
+  /// No description provided for @soundLength.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{1 segundo} other{{n} segundos}}'**
+  String soundLength(int n);
+
+  /// No description provided for @soundStartAt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começa em'**
+  String get soundStartAt;
+
+  /// No description provided for @soundEndAt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Termina em'**
+  String get soundEndAt;
+
+  /// No description provided for @soundRingtone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar como toque'**
+  String get soundRingtone;
+
+  /// No description provided for @soundSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar áudio'**
+  String get soundSave;
+
+  /// No description provided for @soundSaving.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvando o áudio…'**
+  String get soundSaving;
+
+  /// No description provided for @ringtoneTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cortar para toque'**
+  String get ringtoneTool;
+
+  /// No description provided for @ringtoneListen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir'**
+  String get ringtoneListen;
+
+  /// No description provided for @ringtoneSet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Definir'**
+  String get ringtoneSet;
+
+  /// No description provided for @ringtoneFadeIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar devagar'**
+  String get ringtoneFadeIn;
+
+  /// No description provided for @ringtoneFadeOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Terminar devagar'**
+  String get ringtoneFadeOut;
+
+  /// No description provided for @ringtoneUse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar em'**
+  String get ringtoneUse;
+
+  /// No description provided for @ringtoneCall.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chamada'**
+  String get ringtoneCall;
+
+  /// No description provided for @ringtoneAlarm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alarme'**
+  String get ringtoneAlarm;
+
+  /// No description provided for @ringtoneNotice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificação'**
+  String get ringtoneNotice;
+
+  /// No description provided for @ringtoneMaking.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cortando…'**
+  String get ringtoneMaking;
+
+  /// No description provided for @songTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar música'**
+  String get songTool;
+
+  /// No description provided for @songArtist.
+  ///
+  /// In pt, this message translates to:
+  /// **'Artista'**
+  String get songArtist;
+
+  /// No description provided for @songAlbum.
+  ///
+  /// In pt, this message translates to:
+  /// **'Álbum'**
+  String get songAlbum;
+
+  /// No description provided for @songTrack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faixa'**
+  String get songTrack;
+
+  /// No description provided for @songChangeCover.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar a capa'**
+  String get songChangeCover;
+
+  /// No description provided for @songPickCover.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha a capa'**
+  String get songPickCover;
+
+  /// No description provided for @songBadCover.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir esta foto.'**
+  String get songBadCover;
+
+  /// No description provided for @songAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aplicar artista, álbum e capa às {n} músicas da pasta'**
+  String songAll(int n);
+
+  /// No description provided for @songAllTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{Mudar mais 1 música?} other{Mudar mais {n} músicas?}}'**
+  String songAllTitle(int n);
+
+  /// No description provided for @songAllBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'O artista, o álbum e a capa delas são trocados pelos desta música. Não dá para desfazer.'**
+  String get songAllBody;
+
+  /// No description provided for @songAllOk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mudar'**
+  String get songAllOk;
+
+  /// No description provided for @songSaving.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvando…'**
+  String get songSaving;
+
+  /// No description provided for @songSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{Música atualizada.} other{{n} músicas atualizadas.}}'**
+  String songSaved(int n);
+
+  /// No description provided for @songSavedSome.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{1 música atualizada} other{{n} músicas atualizadas}}; {m} não puderam ser mudadas.'**
+  String songSavedSome(int n, int m);
+
+  /// No description provided for @songUnsupported.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não dá para editar os dados deste arquivo.'**
+  String get songUnsupported;
+
+  /// No description provided for @homeCategoryDocs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Documentos'**
+  String get homeCategoryDocs;
+
+  /// No description provided for @videoSoundLost.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este aparelho não consegue ler o som deste vídeo. A cópia sairia sem som.'**
+  String get videoSoundLost;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

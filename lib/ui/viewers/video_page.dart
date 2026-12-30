@@ -20,6 +20,7 @@ import '../../core/resume_store.dart';
 import '../../core/thumbs.dart';
 import '../../l10n/l10n.dart';
 import '../editors/video_editor_page.dart';
+import '../media/media_menu.dart';
 import '../network/cast_page.dart';
 import '../vault/vault_open.dart';
 import '../widgets/common.dart';
@@ -1045,13 +1046,42 @@ class _VideoPageState extends State<VideoPage> {
     _show(l.viewerFrameSaved);
   }
 
+  /// O editor e as ferramentas rápidas: reduzir, dividir, girar e tirar o áudio.
   Future<void> _edit() async {
     await _ctrl?.pause();
+    if (!mounted) return;
+    final l = context.l10n, path = _current;
+    // O que está aberto do cofre é uma cópia que se apaga: só o editor, como antes.
+    final tools = VaultOpen.contains(path) ? const <MediaAction>[] : mediaActions(l, path);
+    MediaAction? tool;
+    if (tools.isNotEmpty) {
+      final pick = await showModalBottomSheet<int>(
+        context: context,
+        isScrollControlled: true,
+        builder: (ctx) => SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              if (Platform.isAndroid)
+                ListTile(
+                  leading: const LineIcon(Icons.movie_edit),
+                  title: Text(l.browserEditVideo),
+                  onTap: () => Navigator.pop(ctx, -1),
+                ),
+              for (final (i, a) in tools.indexed)
+                ListTile(leading: LineIcon(a.icon), title: Text(a.label), onTap: () => Navigator.pop(ctx, i)),
+            ],
+          ),
+        ),
+      );
+      if (pick == null || !mounted) return;
+      if (pick >= 0) tool = tools[pick];
+    }
     // O editor tem a própria interface: libera a rotação e as barras do sistema enquanto ele está aberto.
     await SystemChrome.setPreferredOrientations(const []);
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     if (!mounted) return;
-    await editVideoFlow(context, _current);
+    await (tool == null ? editVideoFlow(context, path) : tool.open(context, path));
     if (!mounted) return;
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _setLandscape(_landscape);

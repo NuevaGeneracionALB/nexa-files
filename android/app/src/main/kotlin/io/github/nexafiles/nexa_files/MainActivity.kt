@@ -39,6 +39,7 @@ class MainActivity : FlutterFragmentActivity() {
     private val saf = SafBridge(this)
     private val stickers = StickerBridge(this)
     private val speech = SpeechBridge()
+    private var media: MediaBridge? = null
 
     // Fone desconectado: avisa o Dart, que pausa os players (opção "Pausar ao desconectar o fone").
     private val noisyReceiver = object : BroadcastReceiver() {
@@ -65,6 +66,7 @@ class MainActivity : FlutterFragmentActivity() {
         saf.dispose()
         stickers.dispose()
         speech.dispose()
+        media?.dispose()
         watchdog.interrupt()
         io.shutdown()
         super.onDestroy()
@@ -111,6 +113,9 @@ class MainActivity : FlutterFragmentActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nexa/saf").setMethodCallHandler(saf)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nexa/stickers").setMethodCallHandler(stickers)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nexa/speech").setMethodCallHandler(speech)
+        val mediaChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nexa/media")
+        media?.dispose()
+        media = MediaBridge(this, mediaChannel).also { mediaChannel.setMethodCallHandler(it) }
         flutterEngine.platformViewsController.registry
             .registerViewFactory("nexa/scan_camera", ScanCameraFactory(this, flutterEngine.dartExecutor.binaryMessenger))
         pipChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nexa/pip")

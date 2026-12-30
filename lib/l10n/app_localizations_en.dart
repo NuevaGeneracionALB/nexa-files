@@ -4146,7 +4146,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCategoryTransfer => 'Transfer';
 
   @override
-  String get homeCategoryMedia => 'Media & documents';
+  String get homeCategoryMedia => 'Photo, video & sound';
 
   @override
   String get homeCategorySystem => 'System';
@@ -8466,4 +8466,273 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speechBadFile => 'The file may be damaged or have no sound.';
+
+  @override
+  String get mediaNoSound => 'This file has no sound.';
+
+  @override
+  String get mediaBadFile => 'The file may be damaged or in a format this device can\'t open.';
+
+  @override
+  String get mediaBadVideo => 'Couldn\'t open this video.';
+
+  @override
+  String mediaFailed(String text) {
+    return 'That didn\'t work. $text';
+  }
+
+  @override
+  String get mediaStopTitle => 'Stop now?';
+
+  @override
+  String get mediaStopBody => 'What was done so far is lost. The original stays as it is.';
+
+  @override
+  String get mediaStop => 'Stop';
+
+  @override
+  String get mediaKeep => 'Continue';
+
+  @override
+  String get videoShrinkTool => 'Shrink video';
+
+  @override
+  String get videoShrinkAction => 'Shrink';
+
+  @override
+  String get videoShrinking => 'Shrinking…';
+
+  @override
+  String get videoQuality => 'Quality';
+
+  @override
+  String get videoHigh => 'High';
+
+  @override
+  String get videoMedium => 'Medium';
+
+  @override
+  String get videoLow => 'Low';
+
+  @override
+  String get videoHighHint => 'Good for TV too.';
+
+  @override
+  String get videoMediumHint => 'Good for watching on the phone.';
+
+  @override
+  String get videoLowHint => 'For quick sending; loses detail.';
+
+  @override
+  String get videoSmall => 'This video is already small. Not worth shrinking like this.';
+
+  @override
+  String get splitTool => 'Split video';
+
+  @override
+  String get splitAction => 'Split into parts';
+
+  @override
+  String get splitEach => 'Each part with';
+
+  @override
+  String get splitSeconds => 'Seconds';
+
+  @override
+  String get splitOther => 'Other length';
+
+  @override
+  String splitInvalid(int n) {
+    return 'Enter 3 to $n seconds.';
+  }
+
+  @override
+  String get splitReading => 'Working out the parts…';
+
+  @override
+  String splitParts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n parts', one: '1 part');
+    return '$_temp0';
+  }
+
+  @override
+  String splitShortEnd(int n) {
+    return 'The last part is only $n s long.';
+  }
+
+  @override
+  String get splitJoin => 'Join with the previous one';
+
+  @override
+  String get splitUnjoin => 'Separate the last one again';
+
+  @override
+  String splitPlayPart(int n) {
+    return 'Play part $n';
+  }
+
+  @override
+  String get splitting => 'Splitting…';
+
+  @override
+  String get splitSave => 'Save parts';
+
+  @override
+  String splitName(String text, int n) {
+    return '$text - part $n';
+  }
+
+  @override
+  String splitSaved(int n, String text) {
+    return '$n parts saved to $text';
+  }
+
+  @override
+  String get splitShort => 'This video is too short to split.';
+
+  @override
+  String get turnTool => 'Rotate video';
+
+  @override
+  String get turnLeft => 'Left';
+
+  @override
+  String get turnRight => 'Right';
+
+  @override
+  String get turning => 'Rotating…';
+
+  @override
+  String turnName(String text) {
+    return '$text (rotated)';
+  }
+
+  @override
+  String get soundTool => 'Extract audio';
+
+  @override
+  String get soundPart => 'Section';
+
+  @override
+  String soundWhole(String text) {
+    return 'Whole audio · $text';
+  }
+
+  @override
+  String soundLength(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n seconds', one: '1 second');
+    return '$_temp0';
+  }
+
+  @override
+  String get soundStartAt => 'Starts at';
+
+  @override
+  String get soundEndAt => 'Ends at';
+
+  @override
+  String get soundRingtone => 'Use as ringtone';
+
+  @override
+  String get soundSave => 'Save audio';
+
+  @override
+  String get soundSaving => 'Saving the audio…';
+
+  @override
+  String get ringtoneTool => 'Cut for ringtone';
+
+  @override
+  String get ringtoneListen => 'Listen';
+
+  @override
+  String get ringtoneSet => 'Set';
+
+  @override
+  String get ringtoneFadeIn => 'Fade in';
+
+  @override
+  String get ringtoneFadeOut => 'Fade out';
+
+  @override
+  String get ringtoneUse => 'Use for';
+
+  @override
+  String get ringtoneCall => 'Calls';
+
+  @override
+  String get ringtoneAlarm => 'Alarm';
+
+  @override
+  String get ringtoneNotice => 'Notifications';
+
+  @override
+  String get ringtoneMaking => 'Cutting…';
+
+  @override
+  String get songTool => 'Edit song';
+
+  @override
+  String get songArtist => 'Artist';
+
+  @override
+  String get songAlbum => 'Album';
+
+  @override
+  String get songTrack => 'Track';
+
+  @override
+  String get songChangeCover => 'Change cover';
+
+  @override
+  String get songPickCover => 'Choose the cover';
+
+  @override
+  String get songBadCover => 'Couldn\'t open this photo.';
+
+  @override
+  String songAll(int n) {
+    return 'Apply artist, album and cover to the $n songs in this folder';
+  }
+
+  @override
+  String songAllTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Change $n more songs?',
+      one: 'Change 1 more song?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get songAllBody => 'Their artist, album and cover are replaced with this song\'s. This can\'t be undone.';
+
+  @override
+  String get songAllOk => 'Change';
+
+  @override
+  String get songSaving => 'Saving…';
+
+  @override
+  String songSaved(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n songs updated.', one: 'Song updated.');
+    return '$_temp0';
+  }
+
+  @override
+  String songSavedSome(int n, int m) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n songs updated', one: '1 song updated');
+    return '$_temp0; $m couldn\'t be changed.';
+  }
+
+  @override
+  String get songUnsupported => 'This file\'s details can\'t be edited.';
+
+  @override
+  String get homeCategoryDocs => 'Documents';
+
+  @override
+  String get videoSoundLost => 'This device can\'t read this video\'s sound. The copy would have no sound.';
 }

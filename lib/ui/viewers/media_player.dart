@@ -9,6 +9,9 @@ import '../../core/lyrics.dart';
 import '../../core/fs.dart';
 import '../../core/play_queue.dart';
 import '../../l10n/l10n.dart';
+import '../media/media_menu.dart';
+import '../pdf/pdf_save_sheet.dart' show isOwnPlace;
+import '../vault/vault_open.dart';
 import '../widgets/common.dart';
 import 'music_actions.dart';
 import 'now_playing.dart';
@@ -118,7 +121,8 @@ class _MediaPlayerState extends State<MediaPlayer> {
               'playlists' => _openPlaylists(),
               'add' => addToPlaylist(context, [_current]),
               'stop' => _np.stop(),
-              _ => setAsRingtone(context, _current),
+              'ringtone' => setAsRingtone(context, _current),
+              _ => _openTool(a),
             },
             itemBuilder: (_) => [
               PopupMenuItem(
@@ -129,6 +133,12 @@ class _MediaPlayerState extends State<MediaPlayer> {
               PopupMenuItem(value: 'playlists', child: Text(l.viewerPlaylists)),
               PopupMenuItem(value: 'add', child: Text(l.viewerAddToPlaylist)),
               PopupMenuItem(value: 'ringtone', child: Text(l.viewerSetAsRingtone)),
+              // O que está aberto do cofre é uma cópia que se apaga: nada de editar nem tirar trecho dela.
+              if (!VaultOpen.contains(_current))
+                for (final a in mediaActions(l, _current))
+                  // Aberta de outro app, é uma cópia: os dados novos se perderiam.
+                  if (a.id != 'tags' || isOwnPlace(_current))
+                    PopupMenuItem(value: 'tool:${a.id}', child: Text(a.label)),
               PopupMenuItem(value: 'stop', child: Text(l.viewerStopMusic)),
             ],
           ),
@@ -151,6 +161,14 @@ class _MediaPlayerState extends State<MediaPlayer> {
         ],
       ),
     );
+  }
+
+  Future<void> _openTool(String id) async {
+    final path = _current;
+    final tool = mediaActions(context.l10n, path).where((a) => 'tool:${a.id}' == id).firstOrNull;
+    if (tool == null) return;
+    if (tool.id == 'ringtone') await _np.ctrl?.pause(); // o trecho toca na outra tela
+    if (mounted) await tool.open(context, path);
   }
 
   Future<void> _pickSleep() async {

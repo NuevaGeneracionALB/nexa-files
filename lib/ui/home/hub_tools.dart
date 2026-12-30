@@ -6,6 +6,8 @@ import '../../core/app_state.dart';
 import '../../core/file_kinds.dart';
 import '../../core/fs.dart';
 import '../../core/shrink.dart' show shrinkableExts;
+import '../../core/song_tags.dart' show taggableExts;
+import '../../core/video_turn.dart' show turnableExts;
 import '../analysis/cleaner_page.dart';
 import '../analysis/items_page.dart';
 import '../analysis/analysis_page.dart';
@@ -17,6 +19,12 @@ import '../editors/image_editor_page.dart';
 import '../editors/photo_ai_page.dart';
 import '../editors/timeline/timeline_page.dart';
 import '../editors/video_editor_page.dart';
+import '../media/ringtone_page.dart';
+import '../media/shrink_video_page.dart';
+import '../media/song_tags_page.dart';
+import '../media/sound_page.dart';
+import '../media/split_video_page.dart';
+import '../media/turn_video_page.dart';
 import '../network/auto_backup_page.dart';
 import '../network/cast_page.dart';
 import '../network/ftp_server_page.dart';
@@ -50,6 +58,7 @@ enum ToolCategory {
   network,
   transfer,
   media,
+  docs,
   system;
 
   String label(AppLocalizations l) => switch (this) {
@@ -58,6 +67,7 @@ enum ToolCategory {
     network => l.homeCategoryNetwork,
     transfer => l.homeCategoryTransfer,
     media => l.homeCategoryMedia,
+    docs => l.homeCategoryDocs,
     system => l.homeCategorySystem,
   };
 }
@@ -366,7 +376,65 @@ List<HubTool> hubTools() {
         ToolCategory.media,
         _withFiles(FileKind.video, (c, p) => editVideoFlow(c, p.first)),
       ),
+      HubTool(
+        'shrinkvideo',
+        Icons.compress_rounded,
+        l.videoShrinkTool,
+        const Color(0xFFDC2626),
+        ToolCategory.media,
+        _withFiles(FileKind.video, (c, p) => _push(c, ShrinkVideoPage(path: p.first)), title: l.videoShrinkTool),
+      ),
+      HubTool(
+        'splitvideo',
+        Icons.splitscreen_rounded,
+        l.splitTool,
+        const Color(0xFF7C3AED),
+        ToolCategory.media,
+        _withFiles(FileKind.video, (c, p) => _push(c, SplitVideoPage(path: p.first)), title: l.splitTool),
+      ),
+      HubTool(
+        'sound',
+        Icons.music_note_rounded,
+        l.soundTool,
+        const Color(0xFFDB2777),
+        ToolCategory.media,
+        _withFiles(FileKind.video, (c, p) => _push(c, SoundPage(path: p.first)), title: l.soundTool),
+      ),
+      HubTool(
+        'ringtone',
+        Icons.content_cut_rounded,
+        l.ringtoneTool,
+        const Color(0xFF0891B2),
+        ToolCategory.media,
+        _withFiles(FileKind.audio, (c, p) => _push(c, RingtonePage(path: p.first)), title: l.ringtoneTool),
+      ),
     ],
+    HubTool(
+      'turnvideo',
+      Icons.rotate_right_rounded,
+      l.turnTool,
+      const Color(0xFF2563EB),
+      ToolCategory.media,
+      _withFiles(
+        FileKind.video,
+        (c, p) => _push(c, TurnVideoPage(path: p.first)),
+        exts: android ? null : turnableExts,
+        title: l.turnTool,
+      ),
+    ),
+    HubTool(
+      'songtags',
+      Icons.edit_rounded,
+      l.songTool,
+      const Color(0xFF059669),
+      ToolCategory.media,
+      _withFiles(
+        FileKind.audio,
+        (c, p) => _push(c, SongTagsPage(path: p.first)),
+        exts: taggableExts,
+        title: l.songTool,
+      ),
+    ),
     HubTool(
       'iedit',
       Icons.auto_fix_high_rounded,
@@ -388,7 +456,7 @@ List<HubTool> hubTools() {
       Icons.document_scanner_rounded,
       l.scanTool,
       const Color(0xFF0D9488),
-      ToolCategory.media,
+      ToolCategory.docs,
       scanFlow,
     ),
     HubTool(
@@ -396,7 +464,7 @@ List<HubTool> hubTools() {
       Icons.picture_as_pdf_rounded,
       l.homeToolImagesToPdf,
       const Color(0xFFE53935),
-      ToolCategory.media,
+      ToolCategory.docs,
       _withFiles(
         FileKind.image,
         (c, p) => imagesToPdfFlow(c, p, parentOf(p.first)),
@@ -409,7 +477,7 @@ List<HubTool> hubTools() {
       Icons.edit_rounded,
       l.signTool,
       const Color(0xFF1B6FD0),
-      ToolCategory.media,
+      ToolCategory.docs,
       _withFiles(FileKind.document, (c, p) => signAndOpenPdf(c, p.first), exts: const {'pdf'}, title: l.signTool),
     ),
     HubTool(
@@ -417,7 +485,7 @@ List<HubTool> hubTools() {
       Icons.grid_view_rounded,
       l.pdfPagesTool,
       const Color(0xFFF43F5E),
-      ToolCategory.media,
+      ToolCategory.docs,
       _withFiles(
         FileKind.document,
         (c, p) => organizeAndOpenPdf(c, p.first),
@@ -430,7 +498,7 @@ List<HubTool> hubTools() {
       Icons.compress_rounded,
       l.shrinkPdfTool,
       const Color(0xFFEA580C),
-      ToolCategory.media,
+      ToolCategory.docs,
       _withFiles(FileKind.document, shrinkFlow, exts: const {'pdf'}, title: l.shrinkPdfTool),
     ),
     HubTool(
@@ -446,7 +514,7 @@ List<HubTool> hubTools() {
       Icons.merge_type_rounded,
       l.homeToolMergePdfs,
       const Color(0xFFC62828),
-      ToolCategory.media,
+      ToolCategory.docs,
       _withFiles(
         FileKind.document,
         (c, p) => mergePdfsFlow(c, p, parentOf(p.first)),

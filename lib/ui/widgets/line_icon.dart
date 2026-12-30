@@ -195,6 +195,7 @@ final Map<IconData, String> _paths = {
   Icons.document_scanner_rounded: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16',
   Icons.bolt_rounded: 'M13 3L6 13h5l-1 8 7-10h-5z',
   Icons.rotate_right_rounded: 'M19 8a8 8 0 1 0 1 5M20 4v5h-5',
+  Icons.rotate_left_rounded: 'M5 8a8 8 0 1 1-1 5M4 4v5h5',
   Icons.drag_handle_rounded: 'M5 9h14M5 15h14',
   Icons.photo_camera_rounded: 'M4 8h4l1.5-2.5h5L16 8h4v11H4zM12 10a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
   Icons.photo_album_rounded: 'M6 3h12v18H6zM6 16l4-4 3 3 2-2 3 3',
