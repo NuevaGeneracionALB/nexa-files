@@ -69,6 +69,7 @@ class AppsBridge(private val activity: Activity) : MethodChannel.MethodCallHandl
                 ProcessBuilder("logcat", "-d", "-t", "4000", "--pid", android.os.Process.myPid().toString())
                     .redirectErrorStream(true).start().inputStream.bufferedReader().use { it.readText() }
             }
+            "videoLength" -> background(result) { videoLength(requireNotNull(call.argument<String>("path"))) }
             "frameAt" -> background(result, frameRunner) {
                 frameAt(
                     requireNotNull(call.argument<String>("path")),
@@ -290,6 +291,15 @@ class AppsBridge(private val activity: Activity) : MethodChannel.MethodCallHandl
 
     /** Quadro mais próximo (keyframe, rápido) do tempo [ms], com o lado maior em [size] px. */
     // Abre e solta o decodificador a cada quadro: nada fica preso enquanto o player usa o MediaCodec.
+    private fun videoLength(path: String): Long? = MediaMetadataRetriever().run {
+        try {
+            setDataSource(path)
+            extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
+        } finally {
+            release()
+        }
+    }
+
     private fun frameAt(path: String, ms: Long, size: Int): ByteArray? = MediaMetadataRetriever().run {
         try {
             setDataSource(path)

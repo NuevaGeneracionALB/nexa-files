@@ -12994,6 +12994,408 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Dados removidos.'**
   String get locationCleaned;
+
+  /// No description provided for @statusTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Status'**
+  String get statusTitle;
+
+  /// No description provided for @statusTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Status'**
+  String get statusTool;
+
+  /// No description provided for @statusFolderName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Status do WhatsApp'**
+  String get statusFolderName;
+
+  /// No description provided for @statusAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos'**
+  String get statusAll;
+
+  /// No description provided for @statusPhotos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fotos'**
+  String get statusPhotos;
+
+  /// No description provided for @statusVideos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vídeos'**
+  String get statusVideos;
+
+  /// No description provided for @statusPhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto'**
+  String get statusPhoto;
+
+  /// No description provided for @statusVideo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vídeo'**
+  String get statusVideo;
+
+  /// No description provided for @statusPlay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tocar'**
+  String get statusPlay;
+
+  /// No description provided for @statusSavedTag.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvo'**
+  String get statusSavedTag;
+
+  /// No description provided for @statusHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n} status. Para ver mais, abra-os antes no WhatsApp.'**
+  String statusHint(int n);
+
+  /// No description provided for @statusPicked.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{1 marcado} other{{n} marcados}}'**
+  String statusPicked(int n);
+
+  /// No description provided for @statusPickAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Marcar todos'**
+  String get statusPickAll;
+
+  /// No description provided for @statusSaveN.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar {n}'**
+  String statusSaveN(int n);
+
+  /// No description provided for @statusSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{Status salvo na galeria.} other{{n} status salvos na galeria.}}'**
+  String statusSaved(int n);
+
+  /// No description provided for @statusAlreadySaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já estava salvo.'**
+  String get statusAlreadySaved;
+
+  /// No description provided for @statusOpenFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver'**
+  String get statusOpenFolder;
+
+  /// No description provided for @statusSavedFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver os salvos'**
+  String get statusSavedFolder;
+
+  /// No description provided for @statusSaveFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar. {error}'**
+  String statusSaveFailed(String error);
+
+  /// No description provided for @statusOpenWhatsApp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir o WhatsApp'**
+  String get statusOpenWhatsApp;
+
+  /// No description provided for @statusNoWhatsApp.
+  ///
+  /// In pt, this message translates to:
+  /// **'O WhatsApp não está instalado.'**
+  String get statusNoWhatsApp;
+
+  /// No description provided for @statusEmptyTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum status por aqui'**
+  String get statusEmptyTitle;
+
+  /// No description provided for @statusEmptyBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Veja os status no WhatsApp e volte: eles aparecem aqui, prontos para guardar. Somem em cerca de 24 horas; o que você salvar fica.'**
+  String get statusEmptyBody;
+
+  /// No description provided for @statusRetry.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurar de novo'**
+  String get statusRetry;
+
+  /// No description provided for @statusGone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este status não está mais no aparelho.'**
+  String get statusGone;
+
+  /// No description provided for @waCleanTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faxina do WhatsApp'**
+  String get waCleanTitle;
+
+  /// No description provided for @waReading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Somando os arquivos…'**
+  String get waReading;
+
+  /// No description provided for @waNothing.
+  ///
+  /// In pt, this message translates to:
+  /// **'O WhatsApp ainda não guardou arquivos neste aparelho.'**
+  String get waNothing;
+
+  /// No description provided for @waOfStorage.
+  ///
+  /// In pt, this message translates to:
+  /// **'de {total} do celular'**
+  String waOfStorage(String total);
+
+  /// No description provided for @waVideos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vídeos'**
+  String get waVideos;
+
+  /// No description provided for @waPhotos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fotos'**
+  String get waPhotos;
+
+  /// No description provided for @waAudios.
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudios'**
+  String get waAudios;
+
+  /// No description provided for @waStickers.
+  ///
+  /// In pt, this message translates to:
+  /// **'Figurinhas e GIFs'**
+  String get waStickers;
+
+  /// No description provided for @waDocuments.
+  ///
+  /// In pt, this message translates to:
+  /// **'Documentos'**
+  String get waDocuments;
+
+  /// No description provided for @waOthers.
+  ///
+  /// In pt, this message translates to:
+  /// **'Outros'**
+  String get waOthers;
+
+  /// No description provided for @waVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{1 áudio} other{{n} áudios}}'**
+  String waVoice(int n);
+
+  /// No description provided for @waSent.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{1 enviado por você} other{{n} enviados por você}}'**
+  String waSent(int n);
+
+  /// No description provided for @waStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bom começo'**
+  String get waStart;
+
+  /// No description provided for @waCopies.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetidos'**
+  String get waCopies;
+
+  /// No description provided for @waCopiesHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O mesmo arquivo recebido mais de uma vez'**
+  String get waCopiesHint;
+
+  /// No description provided for @waOld.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com mais de 1 ano'**
+  String get waOld;
+
+  /// No description provided for @waOldHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você revê antes de apagar'**
+  String get waOldHint;
+
+  /// No description provided for @stickerTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova figurinha'**
+  String get stickerTitle;
+
+  /// No description provided for @stickerTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar figurinha'**
+  String get stickerTool;
+
+  /// No description provided for @stickerPick.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha a foto da figurinha'**
+  String get stickerPick;
+
+  /// No description provided for @stickerCut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recorte'**
+  String get stickerCut;
+
+  /// No description provided for @stickerText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Texto'**
+  String get stickerText;
+
+  /// No description provided for @stickerDraw.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desenhar'**
+  String get stickerDraw;
+
+  /// No description provided for @stickerOutline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem fundo, com contorno'**
+  String get stickerOutline;
+
+  /// No description provided for @stickerOutlineHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A borda branca destaca em qualquer conversa'**
+  String get stickerOutlineHint;
+
+  /// No description provided for @stickerPlain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem fundo'**
+  String get stickerPlain;
+
+  /// No description provided for @stickerPlainHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só o recorte'**
+  String get stickerPlainHint;
+
+  /// No description provided for @stickerWhole.
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto inteira'**
+  String get stickerWhole;
+
+  /// No description provided for @stickerWholeHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com o fundo e os cantos arredondados'**
+  String get stickerWholeHint;
+
+  /// No description provided for @stickerCutNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mudar o recorte recomeça a figurinha. Dá para desfazer.'**
+  String get stickerCutNote;
+
+  /// No description provided for @stickerPackName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu pacote'**
+  String get stickerPackName;
+
+  /// No description provided for @stickerPackNameN.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu pacote {n}'**
+  String stickerPackNameN(int n);
+
+  /// No description provided for @stickerCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n} de {total}'**
+  String stickerCount(int n, int total);
+
+  /// No description provided for @stickerNew.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova figurinha'**
+  String get stickerNew;
+
+  /// No description provided for @stickerSaving.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guardando…'**
+  String get stickerSaving;
+
+  /// No description provided for @stickerMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{Guardada no pacote. O WhatsApp pede 3: falta 1.} other{Guardada no pacote. O WhatsApp pede 3: faltam {n}.}}'**
+  String stickerMissing(int n);
+
+  /// No description provided for @stickerAdded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pacote adicionado ao WhatsApp.'**
+  String get stickerAdded;
+
+  /// No description provided for @stickerFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não deu certo. {error}'**
+  String stickerFailed(String error);
+
+  /// No description provided for @stickerRemoveTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar do pacote?'**
+  String get stickerRemoveTitle;
+
+  /// No description provided for @stickerRemoveBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'A figurinha é apagada daqui. As que você já enviou continuam nas conversas.'**
+  String get stickerRemoveBody;
+
+  /// No description provided for @stickerLeaveTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair sem guardar?'**
+  String get stickerLeaveTitle;
+
+  /// No description provided for @stickerLeaveBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que você mudou nesta figurinha se perde.'**
+  String get stickerLeaveBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

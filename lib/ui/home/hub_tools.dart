@@ -34,6 +34,9 @@ import '../vault/vault_page.dart';
 import '../viewers/pdf_viewer_page.dart';
 import '../viewers/text_editor.dart';
 import '../viewers/video_page.dart';
+import '../whatsapp/status_page.dart';
+import '../whatsapp/sticker_page.dart';
+import '../whatsapp/whatsapp_clean_page.dart';
 import '../widgets/common.dart';
 import '../widgets/file_picker_page.dart';
 import '../../l10n/l10n.dart';
@@ -69,7 +72,18 @@ class HubTool {
 }
 
 /// Ferramentas que aparecem no início até a pessoa editar.
-const defaultHomeTools = ['clean', 'cloud', 'zip', 'send', 'editor', 'trash', 'docscan', 'pc', 'vault'];
+/// No celular, o status do WhatsApp entra no lugar do ZIP (que segue em "Todas"): duas linhas certas.
+final defaultHomeTools = [
+  'clean',
+  Platform.isAndroid ? 'status' : 'zip',
+  'cloud',
+  'send',
+  'editor',
+  'trash',
+  'docscan',
+  'pc',
+  'vault',
+];
 
 String primaryRoot() {
   final app = AppState.instance;
@@ -172,6 +186,32 @@ List<HubTool> hubTools() {
       ToolCategory.clean,
       (c) => _push(c, CleanerPage(root: primaryRoot())),
     ),
+    if (android) ...[
+      HubTool(
+        'status',
+        Icons.motion_photos_on_rounded,
+        l.statusTool,
+        const Color(0xFF22C55E),
+        ToolCategory.media,
+        (c) => _push(c, const StatusPage()),
+      ),
+      HubTool(
+        'sticker',
+        Icons.emoji_emotions_rounded,
+        l.stickerTool,
+        const Color(0xFFF59E0B),
+        ToolCategory.media,
+        stickerFlow,
+      ),
+      HubTool(
+        'whatsapp',
+        Icons.forum_rounded,
+        l.waCleanTitle,
+        const Color(0xFF16A34A),
+        ToolCategory.clean,
+        (c) => _push(c, const WhatsAppCleanPage()),
+      ),
+    ],
     HubTool(
       'report',
       Icons.donut_large_rounded,

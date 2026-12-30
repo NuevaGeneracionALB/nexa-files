@@ -328,13 +328,27 @@ Job<ItemsChunk> indexPageJob(
 }) => indexJob(path, (idx) => pageOf(idx, key, build, offset, limit, sort: sort), onProgress);
 
 /// Duplicados: candidatos de mesmo tamanho vêm do índice e os hashes rodam em isolates criados pelo do índice; só o
-/// resultado (grupos de cópias) chega à interface.
-Job<List<AnalysisItem>> indexDuplicatesJob(String path, OnProgress onProgress, OnStage onStage) => StorageIndexService
-    .instance
-    .queryJob(path, _duplicates(path, StorageIndexService.instance.storeDir), onProgress: onProgress, onStage: onStage);
+/// resultado (grupos de cópias) chega à interface. [candidates]: só entre estes arquivos.
+/// Vai ao isolate do índice: tem de ser uma função de nível superior.
+Job<List<AnalysisItem>> indexDuplicatesJob(
+  String path,
+  OnProgress onProgress,
+  OnStage onStage, {
+  Iterable<AnalysisItem> Function(StorageIndex idx)? candidates,
+}) => StorageIndexService.instance.queryJob(
+  path,
+  _duplicates(path, StorageIndexService.instance.storeDir, candidates),
+  onProgress: onProgress,
+  onStage: onStage,
+);
 
-IndexQuery<List<AnalysisItem>> _duplicates(String path, String? memoDir) => (idx, ctx) {
-  final files = idx.sizeGroups(path, minBytes: dupeMinBytes).expand((g) => g).where((f) => !isPendingOrTrashed(f.path));
+IndexQuery<List<AnalysisItem>> _duplicates(
+  String path,
+  String? memoDir,
+  Iterable<AnalysisItem> Function(StorageIndex idx)? candidates,
+) => (idx, ctx) {
+  final all = candidates?.call(idx) ?? idx.sizeGroups(path, minBytes: dupeMinBytes).expand((g) => g);
+  final files = all.where((f) => !isPendingOrTrashed(f.path));
   final job = duplicatesJob(files, onStage: ctx.stage, memoDir: memoDir);
   ctx.onCancel(job.cancel);
   return job.result;

@@ -8184,4 +8184,250 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get locationCleaned => 'Dados removidos.';
+
+  @override
+  String get statusTitle => 'Status';
+
+  @override
+  String get statusTool => 'Status';
+
+  @override
+  String get statusFolderName => 'Status do WhatsApp';
+
+  @override
+  String get statusAll => 'Todos';
+
+  @override
+  String get statusPhotos => 'Fotos';
+
+  @override
+  String get statusVideos => 'Vídeos';
+
+  @override
+  String get statusPhoto => 'Foto';
+
+  @override
+  String get statusVideo => 'Vídeo';
+
+  @override
+  String get statusPlay => 'Tocar';
+
+  @override
+  String get statusSavedTag => 'Salvo';
+
+  @override
+  String statusHint(int n) {
+    return '$n status. Para ver mais, abra-os antes no WhatsApp.';
+  }
+
+  @override
+  String statusPicked(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n marcados', one: '1 marcado');
+    return '$_temp0';
+  }
+
+  @override
+  String get statusPickAll => 'Marcar todos';
+
+  @override
+  String statusSaveN(int n) {
+    return 'Salvar $n';
+  }
+
+  @override
+  String statusSaved(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n status salvos na galeria.',
+      one: 'Status salvo na galeria.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusAlreadySaved => 'Já estava salvo.';
+
+  @override
+  String get statusOpenFolder => 'Ver';
+
+  @override
+  String get statusSavedFolder => 'Ver os salvos';
+
+  @override
+  String statusSaveFailed(String error) {
+    return 'Não foi possível salvar. $error';
+  }
+
+  @override
+  String get statusOpenWhatsApp => 'Abrir o WhatsApp';
+
+  @override
+  String get statusNoWhatsApp => 'O WhatsApp não está instalado.';
+
+  @override
+  String get statusEmptyTitle => 'Nenhum status por aqui';
+
+  @override
+  String get statusEmptyBody =>
+      'Veja os status no WhatsApp e volte: eles aparecem aqui, prontos para guardar. Somem em cerca de 24 horas; o que você salvar fica.';
+
+  @override
+  String get statusRetry => 'Procurar de novo';
+
+  @override
+  String get statusGone => 'Este status não está mais no aparelho.';
+
+  @override
+  String get waCleanTitle => 'Faxina do WhatsApp';
+
+  @override
+  String get waReading => 'Somando os arquivos…';
+
+  @override
+  String get waNothing => 'O WhatsApp ainda não guardou arquivos neste aparelho.';
+
+  @override
+  String waOfStorage(String total) {
+    return 'de $total do celular';
+  }
+
+  @override
+  String get waVideos => 'Vídeos';
+
+  @override
+  String get waPhotos => 'Fotos';
+
+  @override
+  String get waAudios => 'Áudios';
+
+  @override
+  String get waStickers => 'Figurinhas e GIFs';
+
+  @override
+  String get waDocuments => 'Documentos';
+
+  @override
+  String get waOthers => 'Outros';
+
+  @override
+  String waVoice(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n áudios', one: '1 áudio');
+    return '$_temp0';
+  }
+
+  @override
+  String waSent(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n enviados por você',
+      one: '1 enviado por você',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waStart => 'Bom começo';
+
+  @override
+  String get waCopies => 'Repetidos';
+
+  @override
+  String get waCopiesHint => 'O mesmo arquivo recebido mais de uma vez';
+
+  @override
+  String get waOld => 'Com mais de 1 ano';
+
+  @override
+  String get waOldHint => 'Você revê antes de apagar';
+
+  @override
+  String get stickerTitle => 'Nova figurinha';
+
+  @override
+  String get stickerTool => 'Criar figurinha';
+
+  @override
+  String get stickerPick => 'Escolha a foto da figurinha';
+
+  @override
+  String get stickerCut => 'Recorte';
+
+  @override
+  String get stickerText => 'Texto';
+
+  @override
+  String get stickerDraw => 'Desenhar';
+
+  @override
+  String get stickerOutline => 'Sem fundo, com contorno';
+
+  @override
+  String get stickerOutlineHint => 'A borda branca destaca em qualquer conversa';
+
+  @override
+  String get stickerPlain => 'Sem fundo';
+
+  @override
+  String get stickerPlainHint => 'Só o recorte';
+
+  @override
+  String get stickerWhole => 'Foto inteira';
+
+  @override
+  String get stickerWholeHint => 'Com o fundo e os cantos arredondados';
+
+  @override
+  String get stickerCutNote => 'Mudar o recorte recomeça a figurinha. Dá para desfazer.';
+
+  @override
+  String get stickerPackName => 'Meu pacote';
+
+  @override
+  String stickerPackNameN(int n) {
+    return 'Meu pacote $n';
+  }
+
+  @override
+  String stickerCount(int n, int total) {
+    return '$n de $total';
+  }
+
+  @override
+  String get stickerNew => 'Nova figurinha';
+
+  @override
+  String get stickerSaving => 'Guardando…';
+
+  @override
+  String stickerMissing(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Guardada no pacote. O WhatsApp pede 3: faltam $n.',
+      one: 'Guardada no pacote. O WhatsApp pede 3: falta 1.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stickerAdded => 'Pacote adicionado ao WhatsApp.';
+
+  @override
+  String stickerFailed(String error) {
+    return 'Não deu certo. $error';
+  }
+
+  @override
+  String get stickerRemoveTitle => 'Tirar do pacote?';
+
+  @override
+  String get stickerRemoveBody => 'A figurinha é apagada daqui. As que você já enviou continuam nas conversas.';
+
+  @override
+  String get stickerLeaveTitle => 'Sair sem guardar?';
+
+  @override
+  String get stickerLeaveBody => 'O que você mudou nesta figurinha se perde.';
 }

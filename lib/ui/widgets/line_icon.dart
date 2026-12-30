@@ -62,6 +62,9 @@ final Map<IconData, String> _paths = {
   Icons.arrow_back_rounded: 'M15 5l-7 7 7 7',
   Icons.close_rounded: 'M6 6l12 12M18 6L6 18',
   Icons.check_rounded: 'M5 12l5 5 9-10',
+  Icons.motion_photos_on_rounded: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 3.5a8.500 8.500 0 0 1 6 2.500M20.500 12a8.500 8.500 0 0 1-2.500 6M12 20.500a8.500 8.500 0 0 1-6-2.500M3.500 12A8.500 8.500 0 0 1 6 6',
+  Icons.download_done_rounded: 'M6 11l4 4 8-9M6 20h12',
+  Icons.play_arrow_rounded: 'M8 5l11 7-11 7z',
   Icons.select_all_rounded: 'M4 4h16v16H4zM8 12l3 3 5-6',
   Icons.copy_rounded: 'M8 8h11v11H8zM5 16V5h11',
   Icons.drive_file_move_rounded:

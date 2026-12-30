@@ -22,6 +22,7 @@ import '../text_reader/photo_text_page.dart';
 import '../vault/vault_open.dart';
 import '../photo_location_ui.dart' show withoutLocation;
 import '../shrink/shrink_photos_page.dart';
+import '../whatsapp/sticker_page.dart';
 import '../widgets/common.dart';
 import '../widgets/error_text.dart';
 import '../widgets/line_icon.dart';
@@ -176,6 +177,7 @@ class _ImageViewerState extends State<ImageViewer> {
 
   void _menu(String action) => switch (action) {
     'shrink' => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ShrinkPhotosPage(paths: [_path]))),
+    'sticker' => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => StickerPage(path: _path))),
     'rotate' => _rotate(),
     'ai' => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PhotoAiPage(path: _path))),
     'setAs' => setAsFlow(context, _path),
@@ -246,6 +248,8 @@ class _ImageViewerState extends State<ImageViewer> {
                   itemBuilder: (_) => [
                     if (shrinkableExts.contains(ext) && !VaultOpen.contains(path)) // a cópia sairia do cofre
                       PopupMenuItem(value: 'shrink', child: Text(context.l10n.shrinkTool)),
+                    if (Platform.isAndroid && editableImageExts.contains(ext) && !VaultOpen.contains(path))
+                      PopupMenuItem(value: 'sticker', child: Text(context.l10n.stickerTool)),
                     if (rotatableExts.contains(ext))
                       PopupMenuItem(value: 'rotate', child: Text(context.l10n.viewerImageRotateSave)),
                     if (editableImageExts.contains(ext))

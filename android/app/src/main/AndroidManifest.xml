@@ -158,6 +158,13 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <!-- Pacotes de figurinhas, lidos só pelo WhatsApp (a permissão é dele). -->
+        <provider
+            android:name=".StickerProvider"
+            android:authorities="${applicationId}.stickers"
+            android:enabled="true"
+            android:exported="true"
+            android:readPermission="com.whatsapp.sticker.READ" />
         <!-- PACKAGE_FULLY_REMOVED é isento do limite de broadcasts implícitos e protegido (só o sistema envia);
              exported=false basta, pois o sistema (uid 1000) entrega a receivers não exportados e nenhum app o forja. -->
         <receiver
@@ -233,6 +240,9 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <!-- Figurinhas: saber se há WhatsApp para receber o pacote. -->
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
         <!-- "Abrir com…": permite descobrir os apps que abrem cada tipo de arquivo (Android 11+). -->
         <intent>
             <action android:name="android.intent.action.VIEW" />

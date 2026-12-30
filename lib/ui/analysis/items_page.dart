@@ -24,6 +24,7 @@ import '../../core/storage_index.dart';
 import '../../core/storage_index_service.dart';
 import '../../core/storage_report.dart';
 import '../../core/tags.dart';
+import '../../core/whatsapp.dart';
 import '../../l10n/l10n.dart';
 import '../browser/entry_actions.dart';
 import '../browser/entry_more_actions.dart';
@@ -85,6 +86,12 @@ Iterable<AnalysisItem> Function(StorageIndex) _insightList(String root, RecKind 
     (i) => insightList(i, root, kind);
 Iterable<AnalysisItem> Function(StorageIndex) _underList(String path) =>
     (i) => filesUnder(i, path);
+Iterable<AnalysisItem> Function(StorageIndex) _waList(String root, WaKind kind) =>
+    (i) => waFiles(i, root, kind);
+Iterable<AnalysisItem> Function(StorageIndex) _waOldList(String root) =>
+    (i) => waOld(i, root, DateTime.now());
+Iterable<AnalysisItem> Function(StorageIndex) _waCopiesList(String root) =>
+    (i) => waSameSize(i, root);
 Iterable<AnalysisItem> Function(StorageIndex) _albumList(String dir, FileKind kind) =>
     (i) => albumItems(i, dir, kind);
 
@@ -143,6 +150,7 @@ class ItemsPage extends StatefulWidget {
     this.live = false,
     this.minBytes = 0,
     this.stage,
+    this.partial = false,
   });
 
   /// Busca por nome enquanto se digita, com filtros (tipo, tamanho, data) numa fileira de chips acima dos resultados.
@@ -259,6 +267,39 @@ class ItemsPage extends StatefulWidget {
     (r) => _whole(StorageIndexService.instance.queryJob(root, _redundantList(root), onProgress: r.progress)),
   );
 
+  /// Um tipo de arquivo guardado pelo WhatsApp (comum e Business juntos), maiores primeiro.
+  factory ItemsPage.whatsApp(String root, WaKind kind, String title, String subtitle) => ItemsPage._(
+    ItemsMode.recent,
+    root,
+    title,
+    subtitle,
+    (r) => _page(root, 'wa:$root:${kind.name}', _waList(root, kind), r),
+    kind: kind == WaKind.photos ? FileKind.image : null,
+    live: true,
+  );
+
+  factory ItemsPage.whatsAppOld(String root) => ItemsPage._(
+    ItemsMode.recent,
+    root,
+    currentL10n.waOld,
+    currentL10n.waCleanTitle,
+    (r) => _page(root, 'waold:$root', _waOldList(root), r),
+    live: true,
+  );
+
+  factory ItemsPage.whatsAppCopies(String root) {
+    final stage = ValueNotifier<StageProgress?>(null);
+    return ItemsPage._(
+      ItemsMode.duplicates,
+      root,
+      currentL10n.waCopies,
+      currentL10n.waCleanTitle,
+      (r) => _whole(indexDuplicatesJob(root, r.progress, (s) => stage.value = s, candidates: _waCopiesList(root))),
+      stage: stage,
+      partial: true,
+    );
+  }
+
   /// Fotos ou vídeos diretamente em [dir] (um álbum).
   factory ItemsPage.album(String root, String dir, FileKind kind, String title) => ItemsPage._(
     ItemsMode.recent,
@@ -321,6 +362,9 @@ class ItemsPage extends StatefulWidget {
 
   /// Tamanho mínimo da lista de arquivos grandes (para o resumo).
   final int minBytes;
+
+  /// Duplicados de só algumas pastas: não se guardam nem valem como a lista do aparelho inteiro.
+  final bool partial;
 
   /// Etapa atual das análises demoradas (duplicados, semelhantes).
   final ValueNotifier<StageProgress?>? stage;
@@ -567,7 +611,7 @@ class _ItemsPageState extends State<ItemsPage> {
     _job?.cancel();
     _moreJob?.cancel();
     _moreJob = null;
-    final kept = _kept[widget.mode];
+    final kept = widget.partial ? null : _kept[widget.mode];
     final reuse = kept != null && kept.$1 == widget.root && identical(kept.$2, _index.indexFor(widget.root));
     // Refazendo: traz tudo o que já estava na tela, para a lista não pular para o começo.
     final limit = keepPosition ? max(_pageSize, _items?.length ?? 0) : _pageSize;
@@ -576,7 +620,7 @@ class _ItemsPageState extends State<ItemsPage> {
     try {
       final chunk = await job.result;
       if (!identical(job, _job)) return; // já se pediu outra coisa
-      if (_grouped) _kept[widget.mode] = (widget.root, _index.indexFor(widget.root), chunk);
+      if (_grouped && !widget.partial) _kept[widget.mode] = (widget.root, _index.indexFor(widget.root), chunk);
       if (mounted) {
         setState(() {
           final left = _arrange(chunk.items, chunk.total);
@@ -588,7 +632,9 @@ class _ItemsPageState extends State<ItemsPage> {
           if (_grouped) _regroup();
         });
         if (!keepPosition && _scroll.hasClients) _scroll.jumpTo(0);
-        if (widget.mode == ItemsMode.duplicates) InsightsService.instance.confirmDuplicates(widget.root, chunk.items);
+        if (widget.mode == ItemsMode.duplicates && !widget.partial) {
+          InsightsService.instance.confirmDuplicates(widget.root, chunk.items);
+        }
       }
     } on JobCancelled {
       // Saiu da tela ou pediu outra coisa: nada a fazer.
@@ -704,7 +750,8 @@ class _ItemsPageState extends State<ItemsPage> {
     _bytes = left.fold(0, (s, i) => s + i.size);
     _regroup();
     // Quem sair e voltar antes de o índice se atualizar não revê o que apagou.
-    _kept[widget.mode] = (widget.root, _index.indexFor(widget.root), (total: _total, bytes: _bytes, items: left));
+    if (!widget.partial)
+      _kept[widget.mode] = (widget.root, _index.indexFor(widget.root), (total: _total, bytes: _bytes, items: left));
   }
 
   /// Depois de mover: tira da lista o que saiu do lugar (as listas que não seguem o índice ficariam velhas).
