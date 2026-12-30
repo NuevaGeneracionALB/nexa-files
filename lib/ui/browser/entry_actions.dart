@@ -26,6 +26,7 @@ import '../editors/docx_editor_page.dart';
 import '../editors/image_editor_page.dart';
 import '../editors/photo_ai_page.dart';
 import '../editors/video_editor_page.dart';
+import '../media/media_menu.dart';
 import '../viewers/image_viewer.dart';
 import '../viewers/media_player.dart';
 import '../viewers/music_actions.dart';
@@ -761,6 +762,16 @@ Future<void> showEntryMenu(BuildContext context, FsEntry e) async {
                   openAsFlow(context, e);
                 },
               ),
+            if (!e.isDir)
+              for (final a in mediaActions(context.l10n, e.path))
+                ListTile(
+                  leading: LineIcon(a.icon),
+                  title: Text(a.label),
+                  onTap: () {
+                    close();
+                    a.open(context, e.path);
+                  },
+                ),
             if (!e.isDir && FileKind.of(e.path) == FileKind.audio) ...[
               if (speechSupported)
                 ListTile(

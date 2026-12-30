@@ -21,12 +21,21 @@ extension ShrinkLevelText on ShrinkLevel {
 
 /// "18,4 MB › 2,1 MB" e uma linha embaixo; enquanto calcula, o andamento.
 class ShrinkSizes extends StatelessWidget {
-  const ShrinkSizes({super.key, required this.before, this.after, this.progress = 0, this.note, this.good = true});
+  const ShrinkSizes({
+    super.key,
+    required this.before,
+    this.after,
+    this.progress = 0,
+    this.note,
+    this.good = true,
+    this.about = false,
+  });
   final int before;
   final int? after; // null: calculando
   final double progress;
   final String? note;
   final bool good;
+  final bool about; // tamanho estimado: "≈"
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +61,7 @@ class ShrinkSizes extends StatelessWidget {
                   style: big.copyWith(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w500),
                 ),
                 LineIcon(Icons.chevron_right_rounded, size: 22, color: scheme.primary),
-                Text(after == null ? '…' : formatBytes(after!), style: big),
+                Text(after == null ? '…' : '${about ? '≈ ' : ''}${formatBytes(after!)}', style: big),
               ],
             ),
           ),

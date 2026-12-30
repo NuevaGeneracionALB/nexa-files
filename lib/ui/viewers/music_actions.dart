@@ -143,26 +143,37 @@ Future<void> setAsRingtone(BuildContext context, String path) async {
       ),
     ),
   );
-  if (type == null || !context.mounted) return;
+  if (type == null || !context.mounted || !await ringtoneAllowed(context) || !context.mounted) return;
+  final done = await applyRingtone(context, path, type);
+  if (done != null && context.mounted) showSnack(context, done);
+}
+
+/// O Android pede uma permissão à parte para trocar o toque. Sem ela, explica e abre a tela.
+Future<bool> ringtoneAllowed(BuildContext context) async {
+  if (await Notifications.canWriteSettings()) return true;
+  if (!context.mounted) return false;
+  final go = await confirm(
+    context,
+    context.l10n.viewerRingtonePermTitle,
+    context.l10n.viewerRingtonePermBody,
+    ok: context.l10n.viewerOpenSettings,
+  );
+  if (go) await Notifications.openWriteSettings();
+  return false;
+}
+
+/// Troca o toque e devolve o que dizer. null: não deu (e já avisou).
+Future<String?> applyRingtone(BuildContext context, String path, String type) async {
+  final l = context.l10n;
   try {
-    final r = await Notifications.setRingtone(path, type);
-    if (!context.mounted) return;
-    if (r == 'permission') {
-      final go = await confirm(
-        context,
-        context.l10n.viewerRingtonePermTitle,
-        context.l10n.viewerRingtonePermBody,
-        ok: context.l10n.viewerOpenSettings,
-      );
-      if (go) await Notifications.openWriteSettings();
-      return;
-    }
-    showSnack(context, switch (type) {
-      'notification' => context.l10n.viewerRingtoneSetNotification,
-      'alarm' => context.l10n.viewerRingtoneSetAlarm,
-      _ => context.l10n.viewerRingtoneSetPhone,
-    });
+    if (await Notifications.setRingtone(path, type) == 'permission') throw const FileSystemException();
+    return switch (type) {
+      'notification' => l.viewerRingtoneSetNotification,
+      'alarm' => l.viewerRingtoneSetAlarm,
+      _ => l.viewerRingtoneSetPhone,
+    };
   } on Object catch (e) {
-    if (context.mounted) showSnack(context, context.l10n.viewerSetError(describeError(e)));
+    if (context.mounted) showSnack(context, l.viewerSetError(describeError(e)));
+    return null;
   }
 }

@@ -14,6 +14,7 @@ import '../../core/notifications.dart';
 import '../../core/platform_bridge.dart';
 import '../../core/play_queue.dart';
 import '../../core/resume_store.dart';
+import '../../core/song_tags.dart' show SongEdit;
 import '../../core/thumbs.dart';
 import '../../l10n/l10n.dart';
 import '../vault/vault_open.dart';
@@ -203,6 +204,20 @@ class NowPlaying extends ChangeNotifier {
     } on Object {
       return const {}; // sem fvp: fica o nome do arquivo
     }
+  }
+
+  /// A música que está tocando foi editada: mostra os dados novos sem parar o som.
+  void retag(String path, SongEdit edit) {
+    if (!active || current != path) return;
+    final next = {...tags};
+    for (final (key, value) in [('title', edit.title), ('artist', edit.artist), ('album', edit.album)]) {
+      if (value != null) value.isEmpty ? next.remove(key) : next[key] = value;
+    }
+    tags = next;
+    art = edit.cover ?? art;
+    _sent = null;
+    _syncMedia(ctrl!.value);
+    notifyListeners();
   }
 
   void _loadArt(VideoPlayerController c) {

@@ -35,6 +35,13 @@ Future<Uint8List?> mediaThumb(String path, int px) {
   return f;
 }
 
+/// O arquivo mudou por dentro (capa nova): pede a miniatura de novo.
+void forgetThumb(String path) {
+  _cache
+    ..remove(path)
+    ..remove('$path@big');
+}
+
 final _lengths = <String, Future<Duration?>>{};
 
 /// Duração do vídeo, para as grades. Só no Android; null se não der para ler.
