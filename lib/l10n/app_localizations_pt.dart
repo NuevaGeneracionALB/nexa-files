@@ -2275,6 +2275,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get netStopCasting => 'Parar transmissão';
 
   @override
+  String get netCastReconnecting => 'Conexão com a TV caiu. Reconectando…';
+
+  @override
+  String get netCastReconnectFailed =>
+      'Não foi possível reconectar à TV. Verifique se ela continua ligada e na mesma rede.';
+
+  @override
   String get netFtpNoticeTitle => 'Servidor FTP ligado';
 
   @override

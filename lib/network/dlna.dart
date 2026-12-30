@@ -88,7 +88,7 @@ Future<List<DlnaRenderer>> discoverRenderers({Duration timeout = const Duration(
             req.followRedirects = false; // redirecionamento levaria para fora da rede local
             final res = await req.close().timeout(const Duration(seconds: 4));
             if (res.statusCode != 200) return;
-            final r = parseDeviceDescription(await _readCapped(res).timeout(const Duration(seconds: 4)), loc);
+            final r = parseDeviceDescription(await _readCapped(res, timeout: const Duration(seconds: 4)), loc);
             if (r != null) found.add(r);
           } on Object {
             // aparelho que não responde ou descrição inválida
@@ -102,13 +102,33 @@ Future<List<DlnaRenderer>> discoverRenderers({Duration timeout = const Duration(
 }
 
 /// Corpo como texto, abortando acima de [max] bytes (descrição de aparelho é pequena; chunked não traz tamanho).
-Future<String> _readCapped(Stream<List<int>> body, {int max = 512 * 1024}) async {
+/// [timeout] é o prazo total da leitura: estourando, cancela a assinatura e fecha o socket
+/// (um `.timeout()` no Future abandonaria a leitura e a conexão ficaria aberta).
+Future<String> _readCapped(Stream<List<int>> body, {int max = 512 * 1024, Duration? timeout}) {
   final bytes = BytesBuilder(copy: false);
-  await for (final chunk in body) {
-    bytes.add(chunk);
-    if (bytes.length > max) throw HttpException(currentL10n.networkResponseTooLarge);
+  final done = Completer<String>();
+  StreamSubscription<List<int>>? sub;
+  Timer? timer;
+  void finish(void Function() complete) {
+    timer?.cancel();
+    sub?.cancel();
+    if (!done.isCompleted) complete();
   }
-  return utf8.decode(bytes.takeBytes(), allowMalformed: true);
+
+  sub = body.listen(
+    (chunk) {
+      bytes.add(chunk);
+      if (bytes.length > max) {
+        finish(() => done.completeError(DlnaPermanentException(currentL10n.networkResponseTooLarge)));
+      }
+    },
+    onError: (Object e, StackTrace st) => finish(() => done.completeError(e, st)),
+    onDone: () => finish(() => done.complete(utf8.decode(bytes.takeBytes(), allowMalformed: true))),
+  );
+  if (timeout != null) {
+    timer = Timer(timeout, () => finish(() => done.completeError(TimeoutException(null, timeout))));
+  }
+  return done.future;
 }
 
 String _esc(String s) =>
@@ -145,32 +165,103 @@ Duration? parseHms(String? s) {
   return Duration(hours: int.parse(m.group(1)!), minutes: int.parse(m.group(2)!), seconds: int.parse(m.group(3)!));
 }
 
+/// Erro que repetir não resolve: recusa da TV (status HTTP) ou resposta grande demais.
+/// Repetir o mesmo comando daria o mesmo resultado, então [retryDlna] não tenta de novo.
+class DlnaPermanentException extends HttpException {
+  const DlnaPermanentException(super.message);
+}
+
+/// Erro de conexão/timeout (TV lenta, acordando ou fora do ar por um instante): repetir pode resolver.
+/// Inclui o [HttpException] de conexão fechada no meio da resposta (TV reiniciando), que não é recusa.
+bool isDlnaRetryable(Object e) =>
+    e is TimeoutException || e is SocketException || (e is HttpException && e is! DlnaPermanentException);
+
+/// Repete [op] após cada espera de [delays] enquanto o erro for de conexão/timeout.
+Future<T> retryDlna<T>(
+  Future<T> Function() op, {
+  List<Duration> delays = const [Duration(seconds: 1), Duration(seconds: 2)],
+}) async {
+  for (var i = 0;; i++) {
+    try {
+      return await op();
+    } on Object catch (e) {
+      if (!isDlnaRetryable(e) || i >= delays.length) rethrow;
+      await Future<void>.delayed(delays[i]);
+    }
+  }
+}
+
 /// Controle de uma TV. Todas as ações lançam [HttpException] se a TV recusar.
 class DlnaControl {
-  DlnaControl(this.renderer);
+  DlnaControl(
+    this.renderer, {
+    this.responseTimeout = const Duration(seconds: 8),
+    this.loadTimeout = const Duration(seconds: 15),
+    this.retryDelays = const [Duration(seconds: 1), Duration(seconds: 2)],
+  });
   final DlnaRenderer renderer;
-  final _client = HttpClient()..connectionTimeout = const Duration(seconds: 5);
 
-  Future<String> _call(String action, [Map<String, String> args = const {}]) async {
-    final req = await _client.postUrl(renderer.controlUrl);
+  /// Prazo das consultas e comandos comuns (poll de posição/estado incluso).
+  final Duration responseTimeout;
+
+  /// Prazo de abrir o arquivo: TV acordando do standby demora mais que o normal pra aceitar.
+  final Duration loadTimeout;
+
+  /// Esperas entre repetições de [load] em erro de conexão/timeout (3 tentativas no total).
+  final List<Duration> retryDelays;
+  final _client = HttpClient()..connectionTimeout = const Duration(seconds: 5);
+  bool _closed = false;
+
+  Future<String> _call(String action, [Map<String, String> args = const {}, Duration? timeout]) async {
+    // Fechado (usuário saiu da tela): não manda mais nada pra TV, nem pela repetição do load.
+    if (_closed) throw StateError('DlnaControl fechado');
+    final limit = timeout ?? responseTimeout;
+    // Prazo único pra ação inteira (conectar + resposta + corpo), não um prazo por etapa.
+    final deadline = DateTime.now().add(limit);
+    Duration remaining() {
+      final r = deadline.difference(DateTime.now());
+      if (r <= Duration.zero) throw TimeoutException(null, limit);
+      return r;
+    }
+
+    final req = await _client.postUrl(renderer.controlUrl).timeout(remaining());
     req.followRedirects = false;
     req.headers
       ..set('content-type', 'text/xml; charset="utf-8"')
       ..set('soapaction', '"$_avTransport#$action"');
     req.add(utf8.encode(soapEnvelope(action, {'InstanceID': '0', ...args})));
-    final res = await req.close().timeout(const Duration(seconds: 8));
-    final body = await _readCapped(res);
+    final HttpClientResponse res;
+    try {
+      res = await req.close().timeout(remaining());
+    } on TimeoutException {
+      try {
+        req.abort(); // não deixa a conexão pendurada esperando a TV
+      } on Object {
+        // pedido já fechado
+      }
+      rethrow;
+    }
+    final left = deadline.difference(DateTime.now());
+    final body = await _readCapped(res, timeout: left <= Duration.zero ? Duration.zero : left);
     if (res.statusCode != 200) {
       final code = RegExp(r'<errorDescription>([^<]+)').firstMatch(body)?.group(1) ?? 'erro ${res.statusCode}';
-      throw HttpException(currentL10n.networkTvRefused('$action: $code'));
+      throw DlnaPermanentException(currentL10n.networkTvRefused('$action: $code'));
     }
     return body;
   }
 
   Future<void> load(String url, String title, String mime) async {
     await _call('Stop').catchError((_) => ''); // algumas TVs exigem parar antes de trocar
-    await _call('SetAVTransportURI', {'CurrentURI': _esc(url), 'CurrentURIMetaData': didlFor(url, title, mime)});
-    await play();
+    // TV lenta pra acordar estourava o prazo na primeira vez e a transmissão nem começava;
+    // SetAVTransportURI/Play são seguros de repetir, então tenta de novo em erro de conexão/timeout.
+    await retryDlna(() async {
+      await _call(
+        'SetAVTransportURI',
+        {'CurrentURI': _esc(url), 'CurrentURIMetaData': didlFor(url, title, mime)},
+        loadTimeout,
+      );
+      await _call('Play', {'Speed': '1'}, loadTimeout);
+    }, delays: retryDelays);
   }
 
   Future<void> play() => _call('Play', {'Speed': '1'});
@@ -190,5 +281,8 @@ class DlnaControl {
   Future<String> state() async =>
       RegExp(r'<CurrentTransportState>([^<]*)').firstMatch(await _call('GetTransportInfo'))?.group(1) ?? '';
 
-  void close() => _client.close(force: true);
+  void close() {
+    _closed = true;
+    _client.close(force: true);
+  }
 }

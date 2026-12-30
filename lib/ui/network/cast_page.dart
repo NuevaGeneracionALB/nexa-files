@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/fs.dart';
+import '../../core/platform_bridge.dart' show keepScreenOn;
 import '../../l10n/l10n.dart';
 import '../../network/dlna.dart';
 import '../../network/media_server.dart';
@@ -28,8 +29,9 @@ class _CastPageState extends State<CastPage> {
   DlnaControl? _ctl;
   Timer? _poll;
   Duration _pos = Duration.zero, _dur = Duration.zero;
-  bool _playing = false, _busy = false, _polling = false;
-  String? _error;
+  bool _playing = false, _busy = false, _polling = false, _reconnecting = false;
+  String? _error, _url, _notice;
+  int _pollFails = 0, _reconnects = 0;
 
   @override
   void initState() {
@@ -39,6 +41,7 @@ class _CastPageState extends State<CastPage> {
 
   @override
   void dispose() {
+    keepScreenOn(false);
     _poll?.cancel();
     // O servidor de mídia fecha junto com a tela: a TV não teria mais de onde ler, então para.
     final ctl = _ctl;
@@ -62,6 +65,9 @@ class _CastPageState extends State<CastPage> {
 
   Future<void> _cast(DlnaRenderer r) async {
     setState(() => _busy = true);
+    // Já na conexão (que pode repetir por ~1 min com TV lenta): tela apagada/Doze no meio
+    // suspenderia o servidor de mídia e a TV perderia a fonte.
+    keepScreenOn(true);
     final ctl = DlnaControl(r);
     try {
       final url = await _server.publish(widget.path);
@@ -74,12 +80,17 @@ class _CastPageState extends State<CastPage> {
       _ctl?.close();
       setState(() {
         _ctl = ctl;
+        _url = url;
         _playing = true;
+        _pollFails = 0;
+        _reconnects = 0;
+        _notice = null;
       });
       _poll?.cancel();
       _poll = Timer.periodic(const Duration(seconds: 2), (_) => _refresh());
     } on Object catch (e) {
       ctl.close();
+      if (_ctl == null) keepScreenOn(false); // não transmitindo: tela volta ao normal
       if (mounted) showSnack(context, '$e');
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -88,13 +99,16 @@ class _CastPageState extends State<CastPage> {
 
   Future<void> _refresh() async {
     final ctl = _ctl;
-    if (ctl == null || _polling) return; // TV lenta: não empilha consultas
+    if (ctl == null || _polling || _reconnecting) return; // TV lenta: não empilha consultas
     _polling = true;
     try {
       final p = await ctl.position();
       final state = await ctl.state();
       if (!mounted) return;
       setState(() {
+        _pollFails = 0;
+        _reconnects = 0; // TV respondendo: o teto de reconexões é por queda, não pela sessão inteira
+        _notice = null;
         if (p != null) {
           _pos = p.$1;
           _dur = p.$2;
@@ -102,15 +116,53 @@ class _CastPageState extends State<CastPage> {
         _playing = state == 'PLAYING' || state == 'TRANSITIONING';
       });
     } on Object {
-      // TV ocupada ou desligada: tenta de novo na próxima rodada
+      // Falha isolada pode ser TV ocupada; várias seguidas é queda de verdade — reconecta em vez de
+      // ficar mostrando o controle remoto como se nada tivesse acontecido.
+      if (mounted && ++_pollFails >= 5) await _reconnect(ctl);
     } finally {
       _polling = false;
     }
   }
 
+  /// A TV sumiu do poll (5 falhas: ~10 s se ela recusa rápido, ~40 s se cada consulta estoura o prazo):
+  /// recarrega o arquivo retomando da última posição conhecida (máx. 2x por queda).
+  Future<void> _reconnect(DlnaControl ctl) async {
+    final url = _url;
+    if (url == null || _reconnecting) return;
+    _pollFails = 0;
+    if (_reconnects >= 2) {
+      if (mounted) setState(() => _notice = context.l10n.netCastReconnectFailed);
+      return;
+    }
+    _reconnects++;
+    _reconnecting = true;
+    final wasPlaying = _playing;
+    if (mounted) setState(() => _notice = context.l10n.netCastReconnecting);
+    try {
+      await ctl.load(url, baseName(widget.path), MediaServer.mimeOf(widget.path));
+      if (_pos > const Duration(seconds: 5)) {
+        await Future<void>.delayed(const Duration(seconds: 2)); // a TV precisa começar antes de aceitar o avanço
+        await ctl.seek(_pos).catchError((_) {});
+      }
+      // Estava pausado quando caiu: reconectar não pode voltar a tocar sozinho.
+      if (!wasPlaying) await ctl.pause().catchError((_) {});
+      if (mounted) {
+        setState(() {
+          _playing = wasPlaying;
+          _notice = null;
+        });
+      }
+    } on Object {
+      if (mounted) setState(() => _notice = context.l10n.netCastReconnectFailed);
+    } finally {
+      _reconnecting = false;
+    }
+  }
+
   Future<void> _act(Future<void> Function(DlnaControl c) op) async {
     final c = _ctl;
-    if (c == null) return;
+    // Reconectando: comando manual brigaria com o load em andamento (o parar ainda sai pelo voltar/dispose).
+    if (c == null || _reconnecting) return;
     try {
       await op(c);
       await _refresh();
@@ -182,6 +234,14 @@ class _CastPageState extends State<CastPage> {
           LineIcon(Icons.cast_connected_rounded, size: 96, color: Theme.of(context).colorScheme.primary),
           const SizedBox(height: 16),
           Text(baseName(widget.path), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+          if (_notice != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              _notice!,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ],
           const SizedBox(height: 24),
           if (max > 0)
             Slider(

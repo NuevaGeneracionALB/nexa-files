@@ -3341,6 +3341,18 @@ abstract class AppLocalizations {
   /// **'Parar transmissão'**
   String get netStopCasting;
 
+  /// No description provided for @netCastReconnecting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conexão com a TV caiu. Reconectando…'**
+  String get netCastReconnecting;
+
+  /// No description provided for @netCastReconnectFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível reconectar à TV. Verifique se ela continua ligada e na mesma rede.'**
+  String get netCastReconnectFailed;
+
   /// No description provided for @netFtpNoticeTitle.
   ///
   /// In pt, this message translates to:

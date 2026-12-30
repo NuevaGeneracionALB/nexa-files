@@ -1515,6 +1515,8 @@
   "netPlay": "Tocar",
   "netForward30": "Avançar 30 s",
   "netStopCasting": "Parar transmissão",
+  "netCastReconnecting": "Conexão com a TV caiu. Reconectando…",
+  "netCastReconnectFailed": "Não foi possível reconectar à TV. Verifique se ela continua ligada e na mesma rede.",
   "netFtpNoticeTitle": "Servidor FTP ligado",
   "netStop": "Parar",
   "netFtpNeedWifi": "Conecte-se a uma rede Wi-Fi para usar o FTP.",

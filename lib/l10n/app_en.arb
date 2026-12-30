@@ -542,6 +542,8 @@
   "netPlay": "Play",
   "netForward30": "Forward 30 s",
   "netStopCasting": "Stop casting",
+  "netCastReconnecting": "Connection to the TV dropped. Reconnecting…",
+  "netCastReconnectFailed": "Could not reconnect to the TV. Check that it is still on and on the same network.",
   "netFtpNoticeTitle": "FTP server running",
   "netStop": "Stop",
   "netFtpNeedWifi": "Connect to a Wi-Fi network to use FTP.",

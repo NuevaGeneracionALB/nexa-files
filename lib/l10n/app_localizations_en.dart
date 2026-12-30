@@ -2278,6 +2278,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get netStopCasting => 'Stop casting';
 
   @override
+  String get netCastReconnecting => 'Connection to the TV dropped. Reconnecting…';
+
+  @override
+  String get netCastReconnectFailed =>
+      'Could not reconnect to the TV. Check that it is still on and on the same network.';
+
+  @override
   String get netFtpNoticeTitle => 'FTP server running';
 
   @override
