@@ -171,7 +171,7 @@ WaReport waReport(StorageIndex idx, String root, DateTime now) {
     final before = kinds[kind] ?? const WaShare(0, 0);
     final files = _hits([(d, p)], (_, _) => true);
     final sent = d.dirs.where((c) => c.name.toLowerCase() == 'sent').fold(0, (n, c) => n + c.fileCount);
-    if (files.length == 0) continue;
+    if (files.isEmpty) continue;
     kinds[kind] = WaShare(before.size + files.totalBytes, before.count + files.length, before.sent + sent);
     for (var i = 0; i < files.length; i++) {
       final s = files.size(i);

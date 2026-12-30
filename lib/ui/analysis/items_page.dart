@@ -750,8 +750,9 @@ class _ItemsPageState extends State<ItemsPage> {
     _bytes = left.fold(0, (s, i) => s + i.size);
     _regroup();
     // Quem sair e voltar antes de o índice se atualizar não revê o que apagou.
-    if (!widget.partial)
+    if (!widget.partial) {
       _kept[widget.mode] = (widget.root, _index.indexFor(widget.root), (total: _total, bytes: _bytes, items: left));
+    }
   }
 
   /// Depois de mover: tira da lista o que saiu do lugar (as listas que não seguem o índice ficariam velhas).
