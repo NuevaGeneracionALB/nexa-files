@@ -122,6 +122,7 @@
                 <data android:mimeType="application/json" />
                 <data android:mimeType="application/xml" />
                 <data android:mimeType="application/javascript" />
+                <data android:mimeType="application/x-javascript" />
             </intent-filter>
             <!-- Nexa como seletor de arquivos: devolve content:// do FileProvider (ver IncomingBridge.pick).
                  Sem DocumentsProvider: OPEN_DOCUMENT recebe um URI que não pode virar permissão persistente. -->
