@@ -8413,4 +8413,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stickerLeaveBody => 'Your changes to this sticker will be lost.';
+
+  @override
+  String get speechTitle => 'Audio to text';
+
+  @override
+  String get speechAction => 'Turn into text';
+
+  @override
+  String get speechPick => 'Choose the audio';
+
+  @override
+  String get speechPreparing => 'Opening the audio…';
+
+  @override
+  String get speechReading => 'Writing…';
+
+  @override
+  String get speechStop => 'Stop';
+
+  @override
+  String get speechStart => 'Turn into text';
+
+  @override
+  String get speechStopped => 'This audio\'s text shows up here.';
+
+  @override
+  String get speechNothing => 'No speech found in this audio.';
+
+  @override
+  String speechFailed(String error) {
+    return 'Couldn\'t read this audio. $error';
+  }
+
+  @override
+  String get speechRetry => 'Try again';
+
+  @override
+  String get speechAgain => 'Read again';
+
+  @override
+  String get speechNote => 'May contain mistakes. Tap a sentence to hear it. Nothing leaves the device.';
+
+  @override
+  String get speechCopy => 'Copy text';
+
+  @override
+  String get speechCopied => 'Text copied.';
+
+  @override
+  String get speechPause => 'Pause';
 }

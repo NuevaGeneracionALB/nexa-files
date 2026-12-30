@@ -13396,6 +13396,102 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'O que você mudou nesta figurinha se perde.'**
   String get stickerLeaveBody;
+
+  /// No description provided for @speechTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudio em texto'**
+  String get speechTitle;
+
+  /// No description provided for @speechAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Transformar em texto'**
+  String get speechAction;
+
+  /// No description provided for @speechPick.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha o áudio'**
+  String get speechPick;
+
+  /// No description provided for @speechPreparing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrindo o áudio…'**
+  String get speechPreparing;
+
+  /// No description provided for @speechReading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escrevendo…'**
+  String get speechReading;
+
+  /// No description provided for @speechStop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar'**
+  String get speechStop;
+
+  /// No description provided for @speechStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Transformar em texto'**
+  String get speechStart;
+
+  /// No description provided for @speechStopped.
+  ///
+  /// In pt, this message translates to:
+  /// **'O texto deste áudio aparece aqui.'**
+  String get speechStopped;
+
+  /// No description provided for @speechNothing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma fala encontrada neste áudio.'**
+  String get speechNothing;
+
+  /// No description provided for @speechFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível ler este áudio. {error}'**
+  String speechFailed(String error);
+
+  /// No description provided for @speechRetry.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar de novo'**
+  String get speechRetry;
+
+  /// No description provided for @speechAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ler de novo'**
+  String get speechAgain;
+
+  /// No description provided for @speechNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pode conter erros. Toque em uma frase para ouvi-la. Nada sai do aparelho.'**
+  String get speechNote;
+
+  /// No description provided for @speechCopy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copiar texto'**
+  String get speechCopy;
+
+  /// No description provided for @speechCopied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Texto copiado.'**
+  String get speechCopied;
+
+  /// No description provided for @speechPause.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausar'**
+  String get speechPause;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

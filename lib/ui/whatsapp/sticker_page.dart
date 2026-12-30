@@ -192,12 +192,18 @@ class _StickerPageState extends State<StickerPage> {
     );
     if (bytes == null || !mounted) return;
     await _work(context.l10n.photoAiWorking, () async {
-      final codec = await ui.instantiateImageCodec(bytes, targetWidth: stickerSide, targetHeight: stickerSide);
-      final ui.Image image;
+      final codec = await ui.instantiateImageCodec(bytes);
+      final ui.Image edited, image;
       try {
-        image = (await codec.getNextFrame()).image;
+        edited = (await codec.getNextFrame()).image;
       } finally {
         codec.dispose();
+      }
+      // O editor apara o que é transparente: volta ao quadrado, sem esticar.
+      try {
+        image = await stickerFrom(edited, StickerCut.plain);
+      } finally {
+        edited.dispose();
       }
       if (!mounted) return image.dispose();
       _push(image);

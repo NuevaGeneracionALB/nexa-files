@@ -34,6 +34,7 @@ import '../vault/vault_page.dart';
 import '../viewers/pdf_viewer_page.dart';
 import '../viewers/text_editor.dart';
 import '../viewers/video_page.dart';
+import '../speech/speech_page.dart';
 import '../whatsapp/status_page.dart';
 import '../whatsapp/sticker_page.dart';
 import '../whatsapp/whatsapp_clean_page.dart';
@@ -202,6 +203,14 @@ List<HubTool> hubTools() {
         const Color(0xFFF59E0B),
         ToolCategory.media,
         stickerFlow,
+      ),
+      HubTool(
+        'speech',
+        Icons.subtitles_rounded,
+        l.speechTitle,
+        const Color(0xFF0EA5E9),
+        ToolCategory.media,
+        speechFlow,
       ),
       HubTool(
         'whatsapp',

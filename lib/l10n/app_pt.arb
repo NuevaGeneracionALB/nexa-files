@@ -4767,5 +4767,22 @@
   "stickerRemoveTitle": "Tirar do pacote?",
   "stickerRemoveBody": "A figurinha é apagada daqui. As que você já enviou continuam nas conversas.",
   "stickerLeaveTitle": "Sair sem guardar?",
-  "stickerLeaveBody": "O que você mudou nesta figurinha se perde."
+  "stickerLeaveBody": "O que você mudou nesta figurinha se perde.",
+  "speechTitle": "Áudio em texto",
+  "speechAction": "Transformar em texto",
+  "speechPick": "Escolha o áudio",
+  "speechPreparing": "Abrindo o áudio…",
+  "speechReading": "Escrevendo…",
+  "speechStop": "Parar",
+  "speechStart": "Transformar em texto",
+  "speechStopped": "O texto deste áudio aparece aqui.",
+  "speechNothing": "Nenhuma fala encontrada neste áudio.",
+  "speechFailed": "Não foi possível ler este áudio. {error}",
+  "@speechFailed": {"placeholders":{"error":{"type":"String"}}},
+  "speechRetry": "Tentar de novo",
+  "speechAgain": "Ler de novo",
+  "speechNote": "Pode conter erros. Toque em uma frase para ouvi-la. Nada sai do aparelho.",
+  "speechCopy": "Copiar texto",
+  "speechCopied": "Texto copiado.",
+  "speechPause": "Pausar"
 }

@@ -8430,4 +8430,54 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get stickerLeaveBody => 'O que você mudou nesta figurinha se perde.';
+
+  @override
+  String get speechTitle => 'Áudio em texto';
+
+  @override
+  String get speechAction => 'Transformar em texto';
+
+  @override
+  String get speechPick => 'Escolha o áudio';
+
+  @override
+  String get speechPreparing => 'Abrindo o áudio…';
+
+  @override
+  String get speechReading => 'Escrevendo…';
+
+  @override
+  String get speechStop => 'Parar';
+
+  @override
+  String get speechStart => 'Transformar em texto';
+
+  @override
+  String get speechStopped => 'O texto deste áudio aparece aqui.';
+
+  @override
+  String get speechNothing => 'Nenhuma fala encontrada neste áudio.';
+
+  @override
+  String speechFailed(String error) {
+    return 'Não foi possível ler este áudio. $error';
+  }
+
+  @override
+  String get speechRetry => 'Tentar de novo';
+
+  @override
+  String get speechAgain => 'Ler de novo';
+
+  @override
+  String get speechNote => 'Pode conter erros. Toque em uma frase para ouvi-la. Nada sai do aparelho.';
+
+  @override
+  String get speechCopy => 'Copiar texto';
+
+  @override
+  String get speechCopied => 'Texto copiado.';
+
+  @override
+  String get speechPause => 'Pausar';
 }

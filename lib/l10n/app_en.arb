@@ -2328,5 +2328,21 @@
   "stickerRemoveTitle": "Remove from the pack?",
   "stickerRemoveBody": "The sticker is deleted from here. Those you already sent stay in the chats.",
   "stickerLeaveTitle": "Leave without saving?",
-  "stickerLeaveBody": "Your changes to this sticker will be lost."
+  "stickerLeaveBody": "Your changes to this sticker will be lost.",
+  "speechTitle": "Audio to text",
+  "speechAction": "Turn into text",
+  "speechPick": "Choose the audio",
+  "speechPreparing": "Opening the audio…",
+  "speechReading": "Writing…",
+  "speechStop": "Stop",
+  "speechStart": "Turn into text",
+  "speechStopped": "This audio's text shows up here.",
+  "speechNothing": "No speech found in this audio.",
+  "speechFailed": "Couldn't read this audio. {error}",
+  "speechRetry": "Try again",
+  "speechAgain": "Read again",
+  "speechNote": "May contain mistakes. Tap a sentence to hear it. Nothing leaves the device.",
+  "speechCopy": "Copy text",
+  "speechCopied": "Text copied.",
+  "speechPause": "Pause"
 }
