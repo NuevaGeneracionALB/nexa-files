@@ -2731,6 +2731,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get netGdriveHint => 'Saving opens the sign-in page for your Google account.';
 
   @override
+  String get netDropboxHint => 'Saving opens the sign-in page for your Dropbox account.';
+
+  @override
   String get netAddressWebdav => 'WebDAV address (e.g., https://cloud.com/remote.php/dav/files/user/)';
 
   @override
@@ -2817,6 +2820,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String netDriveFailed(String error) {
     return 'Couldn’t access Google Drive: $error';
+  }
+
+  @override
+  String netDropboxLoginFailed(String error) {
+    return 'Couldn’t sign in to Dropbox: $error';
+  }
+
+  @override
+  String netDropboxFailed(String error) {
+    return 'Couldn’t access Dropbox: $error';
   }
 
   @override
@@ -6025,6 +6038,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get networkGoogleSignInAgain => 'Sign in to your Google account again';
+
+  @override
+  String get networkDropboxNoKey => 'This build lacks the Dropbox key';
+
+  @override
+  String get networkDropboxLoginIncomplete => 'Dropbox sign-in wasn’t completed';
+
+  @override
+  String get networkDropboxNoAuthorization => 'Dropbox didn’t return the authorization';
+
+  @override
+  String networkDropboxLoginCanceled(String error) {
+    return 'Sign-in canceled ($error)';
+  }
+
+  @override
+  String get networkDropboxSignInAgain => 'Sign in to your Dropbox account again';
 
   @override
   String get networkNearbyDefaultSender => 'Device';
