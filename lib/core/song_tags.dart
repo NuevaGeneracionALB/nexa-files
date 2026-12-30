@@ -316,16 +316,8 @@ class _Id3 extends _Song {
   }
 
   Uint8List _encode(String text) {
-    if (text.codeUnits.every((c) => c < 128))
-      return _join([
-        const [0],
-        ascii.encode(text),
-      ]);
-    if (version == 4)
-      return _join([
-        const [3],
-        utf8.encode(text),
-      ]);
+    if (text.codeUnits.every((c) => c < 128)) return Uint8List.fromList([0, ...ascii.encode(text)]);
+    if (version == 4) return Uint8List.fromList([3, ...utf8.encode(text)]);
     return _join([
       const [1, 0xFF, 0xFE],
       for (final c in text.codeUnits) [c & 0xFF, c >> 8],

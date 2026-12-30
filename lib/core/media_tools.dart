@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
-import 'dart:ui' show Rect;
 
 import 'package:flutter/services.dart';
 import 'package:pro_video_editor/pro_video_editor.dart';
