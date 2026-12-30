@@ -1030,6 +1030,13 @@
     }
   },
   "viewerSubtitleBox": "Fundo escuro atrás do texto",
+  "viewerSubtitleBold": "Negrito",
+  "viewerSubtitleOutline": "Contorno",
+  "viewerSubtitleFont": "Fonte",
+  "viewerSubtitleFontDefault": "Padrão",
+  "viewerSubtitleFontMono": "Monoespaçada",
+  "viewerSubtitleFontSerif": "Serifada",
+  "viewerSubtitleVertical": "Posição vertical",
   "viewerEqualizer": "Equalizador",
   "viewerVolumePercent": "Volume: {percent}%",
   "@viewerVolumePercent": {

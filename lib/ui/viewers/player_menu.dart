@@ -77,72 +77,150 @@ Future<void> showDelayDialog(
 
 const subtitleColors = [0xFFFFFFFF, 0xFFFFEB3B, 0xFF80DEEA, 0xFFA5D6A7, 0xFFFFAB91];
 
-/// Tamanho, cor e fundo das legendas; salvo nas configurações (vale para todos os vídeos).
+/// Estilo da legenda a partir das configurações; a prévia do painel e a legenda no vídeo usam o
+/// mesmo, para o que a pessoa vê no painel ser o que aparece no filme. [base] é o tamanho a 100%.
+TextStyle subtitleTextStyle(Settings s, double base) {
+  final size = base * s.subtitleScale;
+  final w = (size / 12).clamp(1.0, 3.0); // espessura do contorno acompanha a fonte
+  return TextStyle(
+    color: Color(s.subtitleColor),
+    fontSize: size,
+    fontWeight: s.subtitleBold ? FontWeight.w700 : null,
+    fontFamily: switch (s.subtitleFont) {
+      1 => 'serif',
+      2 => 'monospace',
+      _ => null,
+    },
+    fontFamilyFallback: s.subtitleFont == 1 ? const ['Georgia', 'Times New Roman'] : null,
+    shadows: s.subtitleOutline
+        ? [
+            for (final (dx, dy) in const [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)])
+              Shadow(color: Colors.black, offset: Offset(dx * w, dy * w)),
+          ]
+        : s.subtitleBox
+        ? null
+        : const [Shadow(blurRadius: 4), Shadow(blurRadius: 8)],
+  );
+}
+
+/// Tamanho, cor, fonte, contorno e posição das legendas; salvo nas configurações (vale para todos os vídeos).
 Future<void> showSubtitleStyleSheet(BuildContext context) => showModalBottomSheet<void>(
   context: context,
   showDragHandle: true,
+  // Rolável e com altura máxima: em paisagem a tela é baixa e a prévia cresce com o tamanho da
+  // fonte; sem rolar, as cores e o resto das opções eram empurrados para fora do painel.
+  isScrollControlled: true,
+  // No Windows a tela é larga: sem teto de largura o painel esticava de ponta a ponta.
+  constraints: const BoxConstraints(maxWidth: 560),
   builder: (ctx) => ListenableBuilder(
     listenable: AppState.instance,
     builder: (ctx, _) {
       final app = AppState.instance;
       final s = app.settings;
+      Widget toggle(String title, bool value, ValueChanged<bool> set) =>
+          SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(title), value: value, onChanged: set);
       return SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(ctx.l10n.viewerSubtitleStyle, style: Theme.of(ctx).textTheme.titleLarge),
-              const SizedBox(height: 12),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(16),
-                color: Colors.black,
-                child: Center(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    color: s.subtitleBox ? Colors.black54 : null,
-                    child: Text(
-                      ctx.l10n.viewerSubtitleSample,
-                      style: TextStyle(color: Color(s.subtitleColor), fontSize: 18 * s.subtitleScale),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * .85),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(ctx.l10n.viewerSubtitleStyle, style: Theme.of(ctx).textTheme.titleLarge),
+                const SizedBox(height: 12),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(16),
+                  color: Colors.black,
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      color: s.subtitleBox ? Colors.black54 : null,
+                      child: Text(
+                        ctx.l10n.viewerSubtitleSample,
+                        textAlign: TextAlign.center,
+                        style: subtitleTextStyle(s, 18),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              Text(ctx.l10n.viewerSizePercent((s.subtitleScale * 100).round())),
-              Slider(
-                value: s.subtitleScale,
-                min: .6,
-                max: 2.2,
-                divisions: 16,
-                onChanged: (v) => app.updateSettings(s.copyWith(subtitleScale: v)),
-              ),
-              Row(
-                children: [
-                  for (final c in subtitleColors)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 10),
-                      child: InkWell(
-                        customBorder: const CircleBorder(),
-                        onTap: () => app.updateSettings(s.copyWith(subtitleColor: c)),
-                        child: CircleAvatar(
-                          radius: 18,
-                          backgroundColor: Color(c),
-                          child: c == s.subtitleColor ? const LineIcon(Icons.check_rounded, color: Colors.black) : null,
+                const SizedBox(height: 8),
+                Text(ctx.l10n.viewerSizePercent((s.subtitleScale * 100).round())),
+                Slider(
+                  value: s.subtitleScale,
+                  min: .6,
+                  max: 2.2,
+                  divisions: 16,
+                  onChanged: (v) => app.updateSettings(s.copyWith(subtitleScale: v)),
+                ),
+                Row(
+                  children: [
+                    for (final c in subtitleColors)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 10),
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: () => app.updateSettings(s.copyWith(subtitleColor: c)),
+                          child: CircleAvatar(
+                            radius: 18,
+                            backgroundColor: Color(c),
+                            child: c == s.subtitleColor
+                                ? const LineIcon(Icons.check_rounded, color: Colors.black)
+                                : null,
+                          ),
                         ),
                       ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(ctx.l10n.viewerSubtitleFont),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    ChoiceChip(
+                      label: Text(ctx.l10n.viewerSubtitleFontDefault),
+                      selected: s.subtitleFont == 0,
+                      onSelected: (_) => app.updateSettings(s.copyWith(subtitleFont: 0)),
                     ),
-                ],
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(ctx.l10n.viewerSubtitleBox),
-                value: s.subtitleBox,
-                onChanged: (v) => app.updateSettings(s.copyWith(subtitleBox: v)),
-              ),
-            ],
+                    ChoiceChip(
+                      label: Text(ctx.l10n.viewerSubtitleFontSerif, style: const TextStyle(fontFamily: 'serif')),
+                      selected: s.subtitleFont == 1,
+                      onSelected: (_) => app.updateSettings(s.copyWith(subtitleFont: 1)),
+                    ),
+                    ChoiceChip(
+                      label: Text(ctx.l10n.viewerSubtitleFontMono, style: const TextStyle(fontFamily: 'monospace')),
+                      selected: s.subtitleFont == 2,
+                      onSelected: (_) => app.updateSettings(s.copyWith(subtitleFont: 2)),
+                    ),
+                  ],
+                ),
+                toggle(
+                  ctx.l10n.viewerSubtitleBold,
+                  s.subtitleBold,
+                  (v) => app.updateSettings(s.copyWith(subtitleBold: v)),
+                ),
+                toggle(
+                  ctx.l10n.viewerSubtitleOutline,
+                  s.subtitleOutline,
+                  (v) => app.updateSettings(s.copyWith(subtitleOutline: v)),
+                ),
+                toggle(
+                  ctx.l10n.viewerSubtitleBox,
+                  s.subtitleBox,
+                  (v) => app.updateSettings(s.copyWith(subtitleBox: v)),
+                ),
+                const SizedBox(height: 8),
+                Text(ctx.l10n.viewerSubtitleVertical),
+                Slider(
+                  value: s.subtitleVertical,
+                  divisions: 20,
+                  onChanged: (v) => app.updateSettings(s.copyWith(subtitleVertical: v)),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -338,6 +416,8 @@ Future<void> showMediaInfoSheet(BuildContext context, fvp.MediaInfo? info, Strin
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
+    // No Windows a tela é larga: sem teto de largura o painel esticava de ponta a ponta.
+    constraints: const BoxConstraints(maxWidth: 560),
     builder: (ctx) => SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(4, 0, 4, 16),

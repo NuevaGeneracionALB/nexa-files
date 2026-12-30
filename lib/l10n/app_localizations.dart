@@ -1997,6 +1997,48 @@ abstract class AppLocalizations {
   /// **'Fundo escuro atrás do texto'**
   String get viewerSubtitleBox;
 
+  /// No description provided for @viewerSubtitleBold.
+  ///
+  /// In pt, this message translates to:
+  /// **'Negrito'**
+  String get viewerSubtitleBold;
+
+  /// No description provided for @viewerSubtitleOutline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Contorno'**
+  String get viewerSubtitleOutline;
+
+  /// No description provided for @viewerSubtitleFont.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fonte'**
+  String get viewerSubtitleFont;
+
+  /// No description provided for @viewerSubtitleFontDefault.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão'**
+  String get viewerSubtitleFontDefault;
+
+  /// No description provided for @viewerSubtitleFontMono.
+  ///
+  /// In pt, this message translates to:
+  /// **'Monoespaçada'**
+  String get viewerSubtitleFontMono;
+
+  /// No description provided for @viewerSubtitleFontSerif.
+  ///
+  /// In pt, this message translates to:
+  /// **'Serifada'**
+  String get viewerSubtitleFontSerif;
+
+  /// No description provided for @viewerSubtitleVertical.
+  ///
+  /// In pt, this message translates to:
+  /// **'Posição vertical'**
+  String get viewerSubtitleVertical;
+
   /// No description provided for @viewerEqualizer.
   ///
   /// In pt, this message translates to:

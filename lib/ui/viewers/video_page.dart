@@ -643,7 +643,15 @@ class _VideoPageState extends State<VideoPage> {
             child: ClipRect(child: _video(v, c)),
           ),
           if (_captionText(v).isNotEmpty)
-            Positioned(left: 24, right: 24, bottom: _controls && !_pip ? 96 : 24, child: _caption(_captionText(v))),
+            Positioned(
+              left: 24,
+              right: 24,
+              // Posição vertical: 0 fica embaixo (acima dos controles), 1 vai pro topo.
+              bottom:
+                  (_controls && !_pip ? 96 : 24) +
+                  AppState.instance.settings.subtitleVertical * (MediaQuery.sizeOf(context).height - 160),
+              child: _caption(_captionText(v)),
+            ),
           if (_feedback != null && !_pip)
             Align(
               alignment: const Alignment(0, -.45), // acima do botão de play
@@ -758,11 +766,7 @@ class _VideoPageState extends State<VideoPage> {
 
   Widget _caption(String text) {
     final s = AppState.instance.settings;
-    final style = TextStyle(
-      color: Color(s.subtitleColor),
-      fontSize: (_pip ? 11 : 18) * s.subtitleScale,
-      shadows: s.subtitleBox ? null : const [Shadow(blurRadius: 4), Shadow(blurRadius: 8)],
-    );
+    final style = subtitleTextStyle(s, _pip ? 11 : 18);
     final label = Text(text, textAlign: TextAlign.center, style: style);
     if (!s.subtitleBox) return label;
     return Center(

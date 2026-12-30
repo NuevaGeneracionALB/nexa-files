@@ -1470,6 +1470,27 @@ class AppLocalizationsPt extends AppLocalizations {
   String get viewerSubtitleBox => 'Fundo escuro atrás do texto';
 
   @override
+  String get viewerSubtitleBold => 'Negrito';
+
+  @override
+  String get viewerSubtitleOutline => 'Contorno';
+
+  @override
+  String get viewerSubtitleFont => 'Fonte';
+
+  @override
+  String get viewerSubtitleFontDefault => 'Padrão';
+
+  @override
+  String get viewerSubtitleFontMono => 'Monoespaçada';
+
+  @override
+  String get viewerSubtitleFontSerif => 'Serifada';
+
+  @override
+  String get viewerSubtitleVertical => 'Posição vertical';
+
+  @override
   String get viewerEqualizer => 'Equalizador';
 
   @override

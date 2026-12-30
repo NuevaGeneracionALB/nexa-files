@@ -82,6 +82,10 @@ class Settings {
     this.subtitleScale = 1,
     this.subtitleColor = 0xFFFFFFFF,
     this.subtitleBox = false,
+    this.subtitleBold = false,
+    this.subtitleOutline = false,
+    this.subtitleFont = 0,
+    this.subtitleVertical = 0,
     this.appLock = false,
     this.thumbnails = true,
     this.folderAppIcons = true,
@@ -143,6 +147,10 @@ class Settings {
   final double subtitleScale;
   final int subtitleColor;
   final bool subtitleBox; // fundo escuro atrás do texto
+  final bool subtitleBold; // negrito
+  final bool subtitleOutline; // contorno preto ao redor das letras
+  final int subtitleFont; // 0 = padrão (Inter), 1 = serifada, 2 = monoespaçada
+  final double subtitleVertical; // 0 = embaixo (padrão), 1 = no topo; entre os dois, levanta a legenda
   final bool appLock; // pede digital/PIN para abrir o app
   final bool thumbnails; // miniaturas de fotos, vídeos e APKs nas listas
   final bool folderAppIcons; // ícone do app nas pastas criadas por apps
@@ -204,6 +212,10 @@ class Settings {
     double? subtitleScale,
     int? subtitleColor,
     bool? subtitleBox,
+    bool? subtitleBold,
+    bool? subtitleOutline,
+    int? subtitleFont,
+    double? subtitleVertical,
     bool? appLock,
     bool? thumbnails,
     bool? folderAppIcons,
@@ -263,6 +275,10 @@ class Settings {
     subtitleScale: subtitleScale ?? this.subtitleScale,
     subtitleColor: subtitleColor ?? this.subtitleColor,
     subtitleBox: subtitleBox ?? this.subtitleBox,
+    subtitleBold: subtitleBold ?? this.subtitleBold,
+    subtitleOutline: subtitleOutline ?? this.subtitleOutline,
+    subtitleFont: subtitleFont ?? this.subtitleFont,
+    subtitleVertical: subtitleVertical ?? this.subtitleVertical,
     appLock: appLock ?? this.appLock,
     thumbnails: thumbnails ?? this.thumbnails,
     folderAppIcons: folderAppIcons ?? this.folderAppIcons,
@@ -324,6 +340,10 @@ class Settings {
     'subtitleScale': subtitleScale,
     'subtitleColor': subtitleColor,
     'subtitleBox': subtitleBox,
+    'subtitleBold': subtitleBold,
+    'subtitleOutline': subtitleOutline,
+    'subtitleFont': subtitleFont,
+    'subtitleVertical': subtitleVertical,
     'appLock': appLock,
     'thumbnails': thumbnails,
     'folderAppIcons': folderAppIcons,
@@ -391,6 +411,10 @@ class Settings {
       subtitleScale: (j['subtitleScale'] as num?)?.toDouble() ?? d.subtitleScale,
       subtitleColor: (j['subtitleColor'] as num?)?.toInt() ?? d.subtitleColor,
       subtitleBox: j['subtitleBox'] as bool? ?? d.subtitleBox,
+      subtitleBold: j['subtitleBold'] as bool? ?? d.subtitleBold,
+      subtitleOutline: j['subtitleOutline'] as bool? ?? d.subtitleOutline,
+      subtitleFont: ((j['subtitleFont'] as num?)?.toInt() ?? 0).clamp(0, 2),
+      subtitleVertical: ((j['subtitleVertical'] as num?)?.toDouble() ?? d.subtitleVertical).clamp(0, 1),
       appLock: j['appLock'] as bool? ?? d.appLock,
       thumbnails: j['thumbnails'] as bool? ?? d.thumbnails,
       folderAppIcons: j['folderAppIcons'] as bool? ?? d.folderAppIcons,
