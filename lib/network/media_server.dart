@@ -12,7 +12,7 @@ import 'net_util.dart';
 class MediaServer {
   HttpServer? _server;
   String? _ip;
-  final _files = <String, String>{}; // token -> caminho
+  final _files = <String, ({String path, String? subtitle})>{}; // token -> vídeo (+ legenda externa)
 
   Future<void> _ensure() async {
     if (_server != null) return;
@@ -22,13 +22,35 @@ class MediaServer {
   }
 
   /// Publica [path] e devolve o endereço que a TV vai abrir.
-  Future<String> publish(String path, {String? host}) async {
+  Future<String> publish(String path, {String? host}) async => (await publishWithSubtitle(path, host: host)).$1;
+
+  /// Publica o vídeo e, se houver, a legenda externa dele sob o mesmo token.
+  /// A legenda sai com o mesmo nome do vídeo (filme.mp4 -> filme.srt): é assim que
+  /// várias TVs procuram a legenda ao lado do vídeo, além do endereço no DIDL.
+  /// Devolve (endereço do vídeo, endereço da legenda ou null).
+  Future<(String, String?)> publishWithSubtitle(String path, {String? host, String? subtitlePath}) async {
     await _ensure();
     final token = randomToken(16);
-    _files[token] = path;
-    final name = Uri.encodeComponent(baseName(path));
-    return 'http://${host ?? _ip ?? '127.0.0.1'}:${_server!.port}/$token/$name';
+    _files[token] = (path: path, subtitle: subtitlePath);
+    final base = 'http://${host ?? _ip ?? '127.0.0.1'}:${_server!.port}/$token';
+    final name = baseName(path);
+    String? subtitleUrl;
+    if (subtitlePath != null) {
+      final dot = name.lastIndexOf('.');
+      final stem = dot > 0 ? name.substring(0, dot) : name;
+      subtitleUrl = '$base/${Uri.encodeComponent('$stem.${_extOf(subtitlePath)}')}';
+    }
+    return ('$base/${Uri.encodeComponent(name)}', subtitleUrl);
   }
+
+  static String _extOf(String path) {
+    final name = path.split(RegExp(r'[\\/]')).last;
+    final dot = name.lastIndexOf('.');
+    return dot <= 0 ? '' : name.substring(dot + 1).toLowerCase();
+  }
+
+  /// Extensões de legenda que a TV pode pedir ao lado do vídeo.
+  static const subtitleExts = {'srt', 'vtt', 'ass', 'ssa', 'smi', 'sami'};
 
   Future<void> close() async {
     _files.clear();
@@ -36,7 +58,12 @@ class MediaServer {
     _server = null;
   }
 
-  static String mimeOf(String path) => lookupMimeType(path) ?? 'application/octet-stream';
+  static String mimeOf(String path) => switch (_extOf(path)) {
+    // TVs DLNA esperam estes tipos na legenda; o pacote mime devolve outro nome para .srt.
+    'srt' => 'text/srt',
+    'vtt' => 'text/vtt',
+    _ => lookupMimeType(path) ?? 'application/octet-stream',
+  };
 
   /// "bytes=500-" / "bytes=0-99" -> (início, fim inclusivo), ou null se inválido.
   static (int, int)? parseRange(String? header, int size) {
@@ -55,7 +82,21 @@ class MediaServer {
   }
 
   Future<void> _handle(HttpRequest req) async {
-    final path = _files[tokenOf(req)];
+    final entry = _files[tokenOf(req)];
+    // A TV pede a legenda pelo nome ao lado do vídeo (filme.srt); o token continua sendo a chave.
+    String asked;
+    try {
+      asked = req.uri.pathSegments.length > 1 ? req.uri.pathSegments[1] : '';
+    } on Object {
+      asked = ''; // endereço malformado ("/%FF"): trata como pedido do arquivo principal
+    }
+    final wantsSubtitle = subtitleExts.contains(_extOf(asked));
+    final path =
+        entry == null || (wantsSubtitle && entry.subtitle == null && !subtitleExts.contains(_extOf(entry.path)))
+        ? null
+        : wantsSubtitle && entry.subtitle != null
+        ? entry.subtitle
+        : entry.path;
     if (path == null) {
       req.response.statusCode = HttpStatus.notFound;
       return req.response.close().then<void>((_) {}, onError: (_) {});

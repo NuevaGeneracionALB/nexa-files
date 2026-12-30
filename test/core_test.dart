@@ -981,6 +981,24 @@ void main() {
     final bad = await (await client.getUrl(Uri.parse(url.replaceFirst(RegExp(r'/[0-9a-f]{16}/'), '/0000/')))).close();
     expect(bad.statusCode, 404);
 
+    // Legenda externa publicada junto: sai com o nome do vídeo (filme.srt) sob o mesmo token.
+    final srt = File(joinPath(dir.path, 'legenda importada.srt'))
+      ..writeAsStringSync('1\n00:00:01,000 --> 00:00:02,000\nOlá, TV!\n');
+    final (url2, subtitleUrl) = await media.publishWithSubtitle(f.path, host: '127.0.0.1', subtitlePath: srt.path);
+    expect(subtitleUrl, endsWith('/filme.srt'));
+    final subRes = await (await client.getUrl(Uri.parse(subtitleUrl!))).close();
+    expect(subRes.statusCode, 200);
+    expect(subRes.headers.contentType?.mimeType, 'text/srt');
+    expect(await utf8.decoder.bind(subRes).join(), contains('Olá, TV!'));
+    // Token sem legenda publicada: pedir filme.srt é 404, não o vídeo disfarçado.
+    final noSub = await (await client.getUrl(Uri.parse(url.replaceFirst('filme.mp4', 'filme.srt')))).close();
+    expect(noSub.statusCode, 404);
+    expect(url2, isNot(url));
+    final didl = didlFor(url2, 'filme', 'video/mp4', subtitleUrl: subtitleUrl);
+    expect(didl, contains('CaptionInfoEx'));
+    expect(didl, contains('subtitleFileUri'));
+    expect(didl, contains('text/srt'));
+
     const desc =
         '<root><device><friendlyName>TV Sala</friendlyName><serviceList>'
         '<service><serviceType>urn:schemas-upnp-org:service:RenderingControl:1</serviceType><controlURL>/rc</controlURL></service>'

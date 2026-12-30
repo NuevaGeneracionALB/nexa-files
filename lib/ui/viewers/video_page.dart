@@ -58,6 +58,7 @@ class _VideoPageState extends State<VideoPage> {
   // Legendas: arquivo .srt/.vtt ao lado ou faixa embutida (MKV/MP4); áudio: faixa escolhida.
   bool _hasExternalSubs = false;
   String? _externalSubName;
+  String? _externalSubPath; // caminho da legenda externa, para ir junto ao transmitir para a TV
   MediaTracks _tracks = const MediaTracks();
   int _audioTrack = 0, _subtitle = subtitleOff;
   String _embeddedText = '';
@@ -233,6 +234,7 @@ class _VideoPageState extends State<VideoPage> {
       final f = File('$stem.$ext');
       if (!f.existsSync()) continue;
       _externalSubName = baseName(f.path);
+      _externalSubPath = f.path;
       return _captionFile(f);
     }
     return null;
@@ -264,6 +266,7 @@ class _VideoPageState extends State<VideoPage> {
     if (!mounted) return;
     setState(() {
       _externalSubName = baseName(path);
+      _externalSubPath = path;
       _hasExternalSubs = true;
       _subtitle = subtitleExternal;
     });
@@ -291,6 +294,7 @@ class _VideoPageState extends State<VideoPage> {
       _index = i;
       _ctrl = c;
       _hasExternalSubs = subs != null;
+      if (subs == null) _externalSubPath = null;
       _tracks = const MediaTracks();
       _embeddedText = '';
       _ended = false;
@@ -972,7 +976,13 @@ class _VideoPageState extends State<VideoPage> {
         if (!mounted) return;
         await Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (_) => CastPage(path: _current, startAt: c.value.position),
+            builder: (_) => CastPage(
+              path: _current,
+              startAt: c.value.position,
+              // Só a legenda externa ativa vai junto; desligada no player, não vai para a TV.
+              subtitlePath: _subtitle == subtitleExternal ? _externalSubPath : null,
+              autoSubtitle: false,
+            ),
           ),
         );
       case 'info':

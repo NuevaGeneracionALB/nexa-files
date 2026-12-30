@@ -115,17 +115,30 @@ String _esc(String s) =>
     s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 /// Metadados DIDL-Lite: várias TVs só aceitam o endereço com eles (título e tipo do arquivo).
-String didlFor(String url, String title, String mime) {
+/// Com [subtitleUrl], a legenda externa vai junto nos formatos que as TVs entendem:
+/// segundo `<res>` (DLNA genérico/Kodi), sec:CaptionInfoEx (Samsung e LG) e pv:subtitleFileUri.
+String didlFor(String url, String title, String mime, {String? subtitleUrl}) {
   final cls = mime.startsWith('video')
       ? 'object.item.videoItem'
       : mime.startsWith('audio')
       ? 'object.item.audioItem.musicTrack'
       : 'object.item.imageItem.photo';
+  var subtitle = '';
+  if (subtitleUrl != null) {
+    final ext = subtitleUrl.split('.').last.toLowerCase();
+    final subMime = ext == 'vtt' ? 'text/vtt' : 'text/srt';
+    final sub = _esc(subtitleUrl);
+    subtitle =
+        '<res protocolInfo="http-get:*:$subMime:*">$sub</res>'
+        '<sec:CaptionInfoEx xmlns:sec="http://www.sec.co.kr/" sec:type="$ext">$sub</sec:CaptionInfoEx>'
+        '<sec:CaptionInfo xmlns:sec="http://www.sec.co.kr/" sec:type="$ext">$sub</sec:CaptionInfo>'
+        '<pv:subtitleFileUri xmlns:pv="http://www.pv.com/pvns/">$sub</pv:subtitleFileUri>';
+  }
   final didl =
       '<DIDL-Lite xmlns="urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/" xmlns:dc="http://purl.org/dc/elements/1.1/" '
       'xmlns:upnp="urn:schemas-upnp-org:metadata-1-0/upnp/"><item id="0" parentID="-1" restricted="1">'
       '<dc:title>${_esc(title)}</dc:title><upnp:class>$cls</upnp:class>'
-      '<res protocolInfo="http-get:*:$mime:*">${_esc(url)}</res></item></DIDL-Lite>';
+      '<res protocolInfo="http-get:*:$mime:*">${_esc(url)}</res>$subtitle</item></DIDL-Lite>';
   return _esc(didl); // vai dentro de outro XML (o envelope SOAP)
 }
 
@@ -167,9 +180,12 @@ class DlnaControl {
     return body;
   }
 
-  Future<void> load(String url, String title, String mime) async {
+  Future<void> load(String url, String title, String mime, {String? subtitleUrl}) async {
     await _call('Stop').catchError((_) => ''); // algumas TVs exigem parar antes de trocar
-    await _call('SetAVTransportURI', {'CurrentURI': _esc(url), 'CurrentURIMetaData': didlFor(url, title, mime)});
+    await _call('SetAVTransportURI', {
+      'CurrentURI': _esc(url),
+      'CurrentURIMetaData': didlFor(url, title, mime, subtitleUrl: subtitleUrl),
+    });
     await play();
   }
 

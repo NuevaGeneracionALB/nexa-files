@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -12,11 +13,25 @@ import '../home/hub_tools.dart';
 import '../widgets/error_text.dart';
 import '../widgets/line_icon.dart';
 
+/// Legenda com o mesmo nome do vídeo (filme.srt, .vtt…), quando a transmissão não vem do player.
+String? _siblingSubtitle(String path) {
+  final dot = path.lastIndexOf('.');
+  final stem = dot > 0 ? path.substring(0, dot) : path;
+  for (final ext in MediaServer.subtitleExts) {
+    for (final candidate in ['$stem.$ext', '$stem.${ext.toUpperCase()}']) {
+      if (File(candidate).existsSync()) return candidate;
+    }
+  }
+  return null;
+}
+
 /// Transmitir para TV (DLNA): escolhe a TV e vira um controle remoto (tocar, pausar, avançar, parar).
 class CastPage extends StatefulWidget {
-  const CastPage({super.key, required this.path, this.startAt});
+  const CastPage({super.key, required this.path, this.startAt, this.subtitlePath, this.autoSubtitle = true});
   final String path;
   final Duration? startAt; // vindo do player: continua de onde estava
+  final String? subtitlePath; // legenda externa ativa no player (importada ou ao lado do vídeo)
+  final bool autoSubtitle; // false vindo do player: a escolha de legenda dele já está em subtitlePath
 
   @override
   State<CastPage> createState() => _CastPageState();
@@ -64,8 +79,13 @@ class _CastPageState extends State<CastPage> {
     setState(() => _busy = true);
     final ctl = DlnaControl(r);
     try {
-      final url = await _server.publish(widget.path);
-      await ctl.load(url, baseName(widget.path), MediaServer.mimeOf(widget.path));
+      // Legenda só para vídeo, e só se o arquivo ainda existir na hora de transmitir.
+      var subtitle = widget.subtitlePath ?? (widget.autoSubtitle ? _siblingSubtitle(widget.path) : null);
+      if (!MediaServer.mimeOf(widget.path).startsWith('video/') || (subtitle != null && !File(subtitle).existsSync())) {
+        subtitle = null;
+      }
+      final (url, subtitleUrl) = await _server.publishWithSubtitle(widget.path, subtitlePath: subtitle);
+      await ctl.load(url, baseName(widget.path), MediaServer.mimeOf(widget.path), subtitleUrl: subtitleUrl);
       if (widget.startAt != null && widget.startAt! > const Duration(seconds: 5)) {
         await Future<void>.delayed(const Duration(seconds: 2)); // a TV precisa começar antes de aceitar o avanço
         await ctl.seek(widget.startAt!).catchError((_) {});
