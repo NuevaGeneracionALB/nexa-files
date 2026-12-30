@@ -53,6 +53,7 @@ class VideoPage extends StatefulWidget {
 class _VideoPageState extends State<VideoPage> {
   List<String> _queue = const [];
   int _index = 0;
+  int _loadSeq = 0; // abertura mais recente: a anterior, ainda esperando a legenda salva, desiste
   VideoPlayerController? _ctrl;
   (bool, int, int)? _sentMedia; // último estado mandado à MediaSession (só com segundo plano ligado)
   // Legendas: arquivo .srt/.vtt ao lado ou faixa embutida (MKV/MP4); áudio: faixa escolhida.
@@ -261,22 +262,47 @@ class _VideoPageState extends State<VideoPage> {
     final path = picked?.firstOrNull;
     if (path == null || !mounted || !identical(c, _ctrl)) return;
     await c.setClosedCaptionFile(_captionFile(File(path)));
-    if (!mounted) return;
+    if (!mounted || !identical(c, _ctrl)) return; // trocou de vídeo enquanto lia: não salva no vídeo errado
     setState(() {
       _externalSubName = baseName(path);
       _hasExternalSubs = true;
       _subtitle = subtitleExternal;
     });
+    // Fica salva para este vídeo: ao reabrir, a legenda importada volta sozinha.
+    // Do cofre não: o nome decifrado não pode ir para JSON sem cifra. De stream também não:
+    // o endereço pode trazer token da sessão (servidor local) e nunca seria restaurado.
+    if (!widget.isStream && !VaultOpen.contains(_current)) {
+      unawaited(ImportedSubtitleStore.save(_current, path));
+      unawaited(TrackStore.save(_current, _audioTrack, subtitleExternal));
+    }
     if (_tracks.subtitles.isNotEmpty) c.setSubtitleTracks(const []);
   }
 
   Future<void> _load(int i, {Duration? at}) async {
+    final seq = ++_loadSeq;
     _saveResume();
     final old = _ctrl;
     final path = _queue[i];
     // Do cofre: o nome decifrado não vai para video_seen.json, que não é cifrado.
     if (!widget.isStream && !VaultOpen.contains(path)) unawaited(VideoSeen.markSeen(path));
-    final subs = widget.isStream ? null : _subtitleFor(path);
+    // A legenda importada à mão neste vídeo volta sozinha e vale mais que a de mesmo nome ao lado:
+    // foi a escolha explícita da pessoa. Se ela sumiu do disco, esquece e segue com a do lado.
+    Future<ClosedCaptionFile>? subs;
+    if (!widget.isStream && !VaultOpen.contains(path)) {
+      final imported = await ImportedSubtitleStore.get(path);
+      if (imported != null) {
+        final f = File(imported);
+        if (f.existsSync()) {
+          _externalSubName = baseName(imported);
+          subs = _captionFile(f);
+        } else {
+          unawaited(ImportedSubtitleStore.forget(path)); // apagada/movida: abre sem travar
+        }
+      }
+    }
+    // A espera acima pode terminar com a tela fechada ou outro vídeo já pedido: não cria player órfão.
+    if (!mounted || seq != _loadSeq) return;
+    subs ??= widget.isStream ? null : _subtitleFor(path);
     final c = widget.isStream
         ? VideoPlayerController.networkUrl(
             Uri.parse(path),
@@ -287,8 +313,10 @@ class _VideoPageState extends State<VideoPage> {
             closedCaptionFile: subs,
             videoPlayerOptions: VideoPlayerOptions(allowBackgroundPlayback: _background),
           );
+    // A fila da pasta pode ter chegado durante a espera e mudado a posição deste vídeo nela.
+    final index = i < _queue.length && _queue[i] == path ? i : _queue.indexOf(path);
     setState(() {
-      _index = i;
+      _index = index >= 0 ? index : i;
       _ctrl = c;
       _hasExternalSubs = subs != null;
       _tracks = const MediaTracks();
@@ -395,7 +423,10 @@ class _VideoPageState extends State<VideoPage> {
     if (choice == null || !mounted || !identical(c, _ctrl)) return;
     if (choice.$2 == subtitleImport) return _importSubtitle(c);
     _applyTracks(c, choice.$1, choice.$2);
-    if (!VaultOpen.contains(_current)) unawaited(TrackStore.save(_current, choice.$1, choice.$2)); // idem
+    // Idem importar: cofre e stream (endereço com token) não vão para o JSON sem cifra.
+    if (!widget.isStream && !VaultOpen.contains(_current)) {
+      unawaited(TrackStore.save(_current, choice.$1, choice.$2));
+    }
   }
 
   String _captionText(VideoPlayerValue v) => switch (_subtitle) {
@@ -620,7 +651,11 @@ class _VideoPageState extends State<VideoPage> {
 
   @override
   Widget build(BuildContext context) {
-    final c = _ctrl!;
+    final c = _ctrl;
+    // Primeiro quadro: _load ainda espera a legenda importada salva antes de criar o player.
+    if (c == null) {
+      return const Scaffold(backgroundColor: Colors.black, body: Center(child: CircularProgressIndicator()));
+    }
     final v = c.value;
     return Scaffold(
       backgroundColor: Colors.black,

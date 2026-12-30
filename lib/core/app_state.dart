@@ -911,6 +911,7 @@ class AppState extends ChangeNotifier {
     unawaited(ResumeStore.moved(moves));
     unawaited(VideoSeen.moved(moves));
     unawaited(TrackStore.moved(moves));
+    unawaited(ImportedSubtitleStore.moved(moves));
     Tags.instance.moved(moves);
     _followPhotos(moves);
     unawaited(

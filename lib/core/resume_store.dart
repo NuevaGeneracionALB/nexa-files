@@ -186,3 +186,67 @@ class TrackStore {
     }
   }
 }
+
+/// Regra pura (testável): associa a legenda importada ao vídeo; a mais recente fica por último.
+Map<String, String> updateImportedSubtitles(Map<String, String> current, String video, String subtitle) {
+  final next = Map<String, String>.of(current)
+    ..remove(video)
+    ..[video] = subtitle;
+  while (next.length > _maxEntries) {
+    next.remove(next.keys.first);
+  }
+  return next;
+}
+
+/// Regra pura (testável): vídeo ou legenda renomeados/movidos, a associação vai junto; null se nada mudou.
+Map<String, String>? movedImportedSubtitles(Map<String, String> current, Map<String, String> moves) {
+  final next = {for (final e in current.entries) movedPath(e.key, moves): movedPath(e.value, moves)};
+  final changed = next.entries.any((e) => current[e.key] != e.value) || next.length != current.length;
+  return changed ? next : null;
+}
+
+/// Legenda importada à mão em cada vídeo (caminho do .srt/.vtt/...), para reabrir já com ela.
+/// Sem isso a importação vivia só na sessão do player e tinha que importar de novo a cada abertura.
+/// O estilo da legenda (tamanho, cor, fundo) já é global e salvo nas configurações.
+class ImportedSubtitleStore {
+  static Map<String, String>? _cache;
+
+  static Future<File> _file() async =>
+      File(joinPath((await getApplicationSupportDirectory()).path, 'video_subtitles.json'));
+
+  static Future<Map<String, String>> _load() async {
+    if (_cache != null) return _cache!;
+    try {
+      final j = jsonDecode(await (await _file()).readAsString()) as Map<String, dynamic>;
+      _cache = j.map((k, v) => MapEntry(k, v as String));
+    } on Object {
+      _cache = {}; // primeiro uso ou arquivo danificado
+    }
+    return _cache!;
+  }
+
+  static Future<String?> get(String video) async => (await _load())[video];
+
+  static Future<void> save(String video, String subtitle) async =>
+      _write(updateImportedSubtitles(await _load(), video, subtitle));
+
+  /// A legenda sumiu do disco: esquece a associação em vez de tentar de novo a cada abertura.
+  static Future<void> forget(String video) async {
+    final current = await _load();
+    if (!current.containsKey(video)) return;
+    await _write(Map.of(current)..remove(video));
+  }
+
+  static Future<void> moved(Map<String, String> moves) async {
+    if (movedImportedSubtitles(await _load(), moves) case final next?) await _write(next);
+  }
+
+  static Future<void> _write(Map<String, String> next) async {
+    _cache = next;
+    try {
+      await (await _file()).writeAsString(jsonEncode(next));
+    } on FileSystemException {
+      // Sem onde salvar: só não lembra a legenda importada.
+    }
+  }
+}
