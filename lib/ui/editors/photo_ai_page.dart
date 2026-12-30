@@ -22,6 +22,27 @@ enum _Back { none, white, black, blur, photo }
 Uint8List _jpg((Uint8List, int, int) a) =>
     img.encodeJpg(img.Image.fromBytes(width: a.$2, height: a.$3, bytes: a.$1.buffer, numChannels: 4), quality: 95);
 
+/// Baixa [model] na primeira vez, com a pessoa sabendo o tamanho. False = não vai usar.
+Future<bool> preparePhotoModel(
+  BuildContext context,
+  PhotoModel model, {
+  required bool Function() cancelled,
+  required VoidCallback onDownload,
+  required void Function(double) onProgress,
+}) async {
+  final size = await model.missing();
+  if (size == 0) return true;
+  if (!context.mounted) return false;
+  final l = context.l10n;
+  if (!await confirm(context, l.photoAiModelTitle, l.photoAiModelBody(formatBytes(size)), ok: l.photoAiModelGet)) {
+    return false;
+  }
+  if (!context.mounted) return false;
+  onDownload();
+  await model.download(cancelled: cancelled, onProgress: onProgress);
+  return context.mounted;
+}
+
 /// Tirar o fundo e apagar objetos, tudo no aparelho.
 class PhotoAiPage extends StatefulWidget {
   const PhotoAiPage({super.key, required this.path});
@@ -69,25 +90,17 @@ class _PhotoAiPageState extends State<PhotoAiPage> {
     super.dispose();
   }
 
-  /// Baixa o modelo na primeira vez, com a pessoa sabendo o tamanho. False = não vai usar.
-  Future<bool> _prepare(PhotoModel model) async {
-    final size = await model.missing();
-    if (size == 0) return true;
-    if (!mounted) return false;
-    final l = context.l10n;
-    if (!await confirm(context, l.photoAiModelTitle, l.photoAiModelBody(formatBytes(size)), ok: l.photoAiModelGet)) {
-      return false;
-    }
-    if (!mounted) return false;
+  Future<bool> _prepare(PhotoModel model) {
     _cancelled = false;
-    setState(() => _busy = l.photoAiDownloading);
-    await model.download(
+    return preparePhotoModel(
+      context,
+      model,
       cancelled: () => _cancelled,
+      onDownload: () => setState(() => _busy = context.l10n.photoAiDownloading),
       onProgress: (p) {
         if (mounted) setState(() => _progress = p);
       },
     );
-    return mounted;
   }
 
   Future<void> _run(PhotoModel model, Future<void> Function() work) async {

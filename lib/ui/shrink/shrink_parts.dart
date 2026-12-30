@@ -213,8 +213,16 @@ class ShrinkLevels extends StatelessWidget {
 
 /// Compartilhar e Salvar, no pé da tela.
 class ShrinkButtons extends StatelessWidget {
-  const ShrinkButtons({super.key, this.onShare, this.onSave});
+  const ShrinkButtons({
+    super.key,
+    this.onShare,
+    this.onSave,
+    this.saveIcon = Icons.check_rounded,
+    this.saveLabel, // null: "Salvar"
+  });
   final VoidCallback? onShare, onSave;
+  final IconData saveIcon;
+  final String? saveLabel;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -237,8 +245,8 @@ class ShrinkButtons extends StatelessWidget {
           child: FilledButton.icon(
             style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
             onPressed: onSave,
-            icon: const LineIcon(Icons.check_rounded, size: 20),
-            label: Text(context.l10n.save, maxLines: 1, overflow: TextOverflow.ellipsis),
+            icon: LineIcon(saveIcon, size: 20),
+            label: Text(saveLabel ?? context.l10n.save, maxLines: 1, overflow: TextOverflow.ellipsis),
           ),
         ),
       ],

@@ -35,6 +35,18 @@ Future<Uint8List?> mediaThumb(String path, int px) {
   return f;
 }
 
+final _lengths = <String, Future<Duration?>>{};
+
+/// Duração do vídeo, para as grades. Só no Android; null se não der para ler.
+Future<Duration?> videoLength(String path) {
+  if (!Platform.isAndroid) return Future.value();
+  if (_lengths.length > _maxEntries) _lengths.remove(_lengths.keys.first);
+  return _lengths[path] ??= _channel
+      .invokeMethod<int>('videoLength', {'path': path})
+      .then((ms) => ms == null ? null : Duration(milliseconds: ms))
+      .catchError((Object _) => null);
+}
+
 /// Quadro do vídeo perto de [at], para a prévia ao arrastar a barra. Só no Android; null se falhar.
 Future<Uint8List?> videoFrameAt(String path, Duration at, {int px = 240}) async {
   if (!Platform.isAndroid) return null; // shortcut: Windows/Linux sem prévia; daria com um 2º player do fvp

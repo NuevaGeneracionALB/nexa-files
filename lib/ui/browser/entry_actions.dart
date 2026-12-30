@@ -38,6 +38,7 @@ import '../viewers/video_page.dart';
 import '../viewers/document_viewer_page.dart';
 import '../viewers/zip_viewer.dart';
 import '../widgets/common.dart';
+import '../speech/speech_page.dart';
 import '../widgets/line_icon.dart';
 import '../widgets/run_each.dart';
 import '../network/cast_page.dart';
@@ -761,6 +762,15 @@ Future<void> showEntryMenu(BuildContext context, FsEntry e) async {
                 },
               ),
             if (!e.isDir && FileKind.of(e.path) == FileKind.audio) ...[
+              if (speechSupported)
+                ListTile(
+                  leading: const LineIcon(Icons.subtitles_rounded),
+                  title: Text(context.l10n.speechAction),
+                  onTap: () {
+                    close();
+                    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SpeechPage(path: e.path)));
+                  },
+                ),
               ListTile(
                 leading: const LineIcon(Icons.playlist_add_rounded),
                 title: Text(context.l10n.browserAddToPlaylist),

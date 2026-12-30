@@ -79,6 +79,16 @@ Toque em cada seção para abrir.
 </details>
 
 <details>
+<summary><b>💬 WhatsApp e conversas (Android)</b></summary>
+
+- Status que você já viu: ver, compartilhar e guardar na galeria, vários de uma vez, também do Business
+- Faxina: vídeos, fotos, áudios e figurinhas por tamanho, com os repetidos e os antigos à parte
+- Criar figurinhas a partir de fotos, sem fundo, com texto, desenho e emoji, e mandar o pacote ao WhatsApp
+- Áudio em texto no próprio aparelho, com o tempo de cada frase (leitor opcional, baixado uma vez)
+
+</details>
+
+<details>
 <summary><b>📊 Análise e limpeza</b></summary>
 
 - Mapa de espaço com blocos proporcionais ao tamanho, coloridos por tipo

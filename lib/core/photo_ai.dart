@@ -1,5 +1,6 @@
 import 'dart:ffi' show Abi;
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -9,6 +10,7 @@ import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'fs.dart';
+import 'speech.dart' show SpeechEngine, SpeechWords;
 import 'photo_text.dart' show TextEngine, stripHeight;
 import 'update_check.dart' show downloadChecked;
 
@@ -73,6 +75,8 @@ const _engines = {
   ),
 };
 
+const _whisper = 'https://huggingface.co/onnx-community/whisper-base/resolve/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c';
+
 bool _engineLoaded = false;
 
 /// Quanto o recurso ocupa agora no aparelho.
@@ -125,6 +129,28 @@ enum PhotoModel {
       'https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec_onnx/resolve/89d3a50e2c27e2e7cceeab0e944c25c807d5db4f/inference.onnx',
       '7888113072263cb471b93f66dd5e2ad70548dc526fa1ace760d0d973dd121498',
       8042023,
+    ),
+  ]),
+
+  /// Whisper base (Apache-2.0), da OpenAI, em ONNX de 8 bits: ouve, escreve, e a lista de palavras.
+  speech([
+    _Part(
+      'speech-hear.onnx',
+      '$_whisper/onnx/encoder_model_int8.onnx',
+      'ca6177401f86a2c6b4dc5f7fc02fbca680678906bd0c22f6d89f0b80f124253f',
+      23201297,
+    ),
+    _Part(
+      'speech-write.onnx',
+      '$_whisper/onnx/decoder_model_merged_int8.onnx',
+      'fa3ef9902734ce5ae6f9ef2bdb2ba9a6c4b5785b09f4f420ce036573dc9d090b',
+      53693315,
+    ),
+    _Part(
+      'speech-words.json',
+      '$_whisper/tokenizer.json',
+      '27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566',
+      2480466,
     ),
   ]);
 
@@ -219,6 +245,56 @@ class _OrtText implements TextEngine {
   Future<void> close() async {
     await _find.close();
     await _read.close();
+  }
+}
+
+/// Abre o leitor de fala, já baixado. Quem abre fecha.
+Future<(SpeechEngine, SpeechWords)> openSpeechEngine() async {
+  final [hear, write, list] = PhotoModel.speech._models;
+  final json = (await list.file).path;
+  final words = await Isolate.run(() => SpeechWords.parse(File(json).readAsStringSync()));
+  final options = OrtSessionOptions(intraOpNumThreads: min(4, max(2, Platform.numberOfProcessors ~/ 2)));
+  final ear = await PhotoModel.speech._open(hear, options: options);
+  try {
+    return (_OrtSpeech(ear, await PhotoModel.speech._open(write, options: options)), words);
+  } on Object {
+    await ear.close();
+    rethrow;
+  }
+}
+
+class _OrtSpeech implements SpeechEngine {
+  _OrtSpeech(this._ear, this._hand);
+  final OrtSession _ear, _hand;
+
+  @override
+  Future<(int, List<int>)> read(Float32List mel, int language) async {
+    final input = await OrtValue.fromList(mel, [1, 80, mel.length ~/ 80]);
+    final Map<String, OrtValue> heard;
+    try {
+      heard = await _ear.run({_ear.inputNames.first: input});
+    } finally {
+      await input.dispose();
+    }
+    try {
+      // Palavra a palavra no lado nativo: pelo canal seriam milhares de idas e voltas.
+      final out = (await const MethodChannel('flutter_onnxruntime').invokeListMethod<int>('whisperDecode', {
+        'sessionId': _hand.id,
+        'heard': heard[_ear.outputNames.first]!.id,
+        'language': language,
+      }))!;
+      return (out.first, out.sublist(1));
+    } finally {
+      for (final v in heard.values) {
+        await v.dispose();
+      }
+    }
+  }
+
+  @override
+  Future<void> close() async {
+    await _ear.close();
+    await _hand.close();
   }
 }
 

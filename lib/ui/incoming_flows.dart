@@ -21,6 +21,7 @@ import 'viewers/text_editor.dart';
 import 'viewers/zip_viewer.dart';
 import 'widgets/common.dart';
 import 'widgets/folder_picker_page.dart';
+import 'speech/speech_page.dart';
 import 'widgets/line_icon.dart';
 
 const incomingChannel = MethodChannel('nexa/intent'); // ver IncomingBridge.kt
@@ -103,7 +104,7 @@ Future<void> openReceived(BuildContext context, String path, {required bool from
   await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page!));
 }
 
-enum _ShareAction { save, nearby, open, saveText, download }
+enum _ShareAction { save, nearby, open, speech, saveText, download }
 
 /// Folha do "Salvar no Nexa": o que fazer com o que outro app compartilhou.
 Future<void> showShareSheet(BuildContext context, List<IncomingItem> items, String? text, String? subject) async {
@@ -152,6 +153,8 @@ Future<void> showShareSheet(BuildContext context, List<IncomingItem> items, Stri
                 ),
               const Divider(),
               if (items.isNotEmpty) ...[
+                if (speechSupported && items.length == 1 && FileKind.of(items.first.name) == FileKind.audio)
+                  tile(Icons.subtitles_rounded, context.l10n.speechAction, _ShareAction.speech),
                 tile(
                   Icons.save_alt_rounded,
                   context.l10n.uiSaveToNexa,
@@ -189,6 +192,11 @@ Future<void> showShareSheet(BuildContext context, List<IncomingItem> items, Stri
       final paths = await fetchIncoming(context, items);
       if (paths != null && paths.isNotEmpty && context.mounted) {
         await openReceived(context, paths.first, fromCache: true);
+      }
+    case _ShareAction.speech:
+      final paths = await fetchIncoming(context, items);
+      if (paths != null && paths.isNotEmpty && context.mounted) {
+        await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SpeechPage(path: paths.first)));
       }
     case _ShareAction.saveText:
       await saveToFolderFlow(context, () async {

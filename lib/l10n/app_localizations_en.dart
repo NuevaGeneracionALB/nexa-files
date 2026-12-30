@@ -8179,4 +8179,291 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationCleaned => 'Data removed.';
+
+  @override
+  String get statusTitle => 'Status';
+
+  @override
+  String get statusTool => 'Status';
+
+  @override
+  String get statusFolderName => 'WhatsApp Status';
+
+  @override
+  String get statusAll => 'All';
+
+  @override
+  String get statusPhotos => 'Photos';
+
+  @override
+  String get statusVideos => 'Videos';
+
+  @override
+  String get statusPhoto => 'Photo';
+
+  @override
+  String get statusVideo => 'Video';
+
+  @override
+  String get statusPlay => 'Play';
+
+  @override
+  String get statusSavedTag => 'Saved';
+
+  @override
+  String statusHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n statuses', one: '1 status');
+    return '$_temp0. To see more, open them in WhatsApp first.';
+  }
+
+  @override
+  String statusPicked(int n) {
+    return '$n selected';
+  }
+
+  @override
+  String get statusPickAll => 'Select all';
+
+  @override
+  String statusSaveN(int n) {
+    return 'Save $n';
+  }
+
+  @override
+  String statusSaved(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n statuses saved to the gallery.',
+      one: 'Status saved to the gallery.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusAlreadySaved => 'Already saved.';
+
+  @override
+  String get statusOpenFolder => 'View';
+
+  @override
+  String get statusSavedFolder => 'View saved';
+
+  @override
+  String statusSaveFailed(String error) {
+    return 'Couldn\'t save. $error';
+  }
+
+  @override
+  String get statusOpenWhatsApp => 'Open WhatsApp';
+
+  @override
+  String get statusNoWhatsApp => 'WhatsApp isn\'t installed.';
+
+  @override
+  String get statusEmptyTitle => 'No statuses here';
+
+  @override
+  String get statusEmptyBody =>
+      'View statuses in WhatsApp and come back: they show up here, ready to keep. They disappear in about 24 hours; what you save stays.';
+
+  @override
+  String get statusRetry => 'Look again';
+
+  @override
+  String get statusGone => 'This status is no longer on the device.';
+
+  @override
+  String get waCleanTitle => 'WhatsApp cleanup';
+
+  @override
+  String get waReading => 'Adding up the files…';
+
+  @override
+  String get waNothing => 'WhatsApp hasn\'t stored any files on this device yet.';
+
+  @override
+  String waOfStorage(String total) {
+    return 'of $total on the phone';
+  }
+
+  @override
+  String get waVideos => 'Videos';
+
+  @override
+  String get waPhotos => 'Photos';
+
+  @override
+  String get waAudios => 'Audio';
+
+  @override
+  String get waStickers => 'Stickers and GIFs';
+
+  @override
+  String get waDocuments => 'Documents';
+
+  @override
+  String get waOthers => 'Other';
+
+  @override
+  String waVoice(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n audio files', one: '1 audio file');
+    return '$_temp0';
+  }
+
+  @override
+  String waSent(int n) {
+    return '$n sent by you';
+  }
+
+  @override
+  String get waStart => 'A good start';
+
+  @override
+  String get waCopies => 'Duplicates';
+
+  @override
+  String get waCopiesHint => 'The same file received more than once';
+
+  @override
+  String get waOld => 'Over 1 year old';
+
+  @override
+  String get waOldHint => 'You review before deleting';
+
+  @override
+  String get stickerTitle => 'New sticker';
+
+  @override
+  String get stickerTool => 'Create sticker';
+
+  @override
+  String get stickerPick => 'Choose the photo for the sticker';
+
+  @override
+  String get stickerCut => 'Cutout';
+
+  @override
+  String get stickerText => 'Text';
+
+  @override
+  String get stickerDraw => 'Draw';
+
+  @override
+  String get stickerOutline => 'No background, with outline';
+
+  @override
+  String get stickerOutlineHint => 'The white border stands out in any chat';
+
+  @override
+  String get stickerPlain => 'No background';
+
+  @override
+  String get stickerPlainHint => 'Just the cutout';
+
+  @override
+  String get stickerWhole => 'Whole photo';
+
+  @override
+  String get stickerWholeHint => 'With the background and rounded corners';
+
+  @override
+  String get stickerCutNote => 'Changing the cutout starts the sticker over. You can undo it.';
+
+  @override
+  String get stickerPackName => 'My pack';
+
+  @override
+  String stickerPackNameN(int n) {
+    return 'My pack $n';
+  }
+
+  @override
+  String stickerCount(int n, int total) {
+    return '$n of $total';
+  }
+
+  @override
+  String get stickerNew => 'New sticker';
+
+  @override
+  String get stickerSaving => 'Saving…';
+
+  @override
+  String stickerMissing(int n) {
+    return 'Added to the pack. WhatsApp needs 3: $n to go.';
+  }
+
+  @override
+  String get stickerAdded => 'Pack added to WhatsApp.';
+
+  @override
+  String stickerFailed(String error) {
+    return 'That didn\'t work. $error';
+  }
+
+  @override
+  String get stickerRemoveTitle => 'Remove from the pack?';
+
+  @override
+  String get stickerRemoveBody => 'The sticker is deleted from here. Those you already sent stay in the chats.';
+
+  @override
+  String get stickerLeaveTitle => 'Leave without saving?';
+
+  @override
+  String get stickerLeaveBody => 'Your changes to this sticker will be lost.';
+
+  @override
+  String get speechTitle => 'Audio to text';
+
+  @override
+  String get speechAction => 'Turn into text';
+
+  @override
+  String get speechPick => 'Choose the audio';
+
+  @override
+  String get speechPreparing => 'Opening the audio…';
+
+  @override
+  String get speechReading => 'Writing…';
+
+  @override
+  String get speechStop => 'Stop';
+
+  @override
+  String get speechStart => 'Turn into text';
+
+  @override
+  String get speechStopped => 'This audio\'s text shows up here.';
+
+  @override
+  String get speechNothing => 'No speech found in this audio.';
+
+  @override
+  String speechFailed(String error) {
+    return 'Couldn\'t read this audio. $error';
+  }
+
+  @override
+  String get speechRetry => 'Try again';
+
+  @override
+  String get speechAgain => 'Read again';
+
+  @override
+  String get speechNote => 'May contain mistakes. Tap a sentence to hear it. Nothing leaves the device.';
+
+  @override
+  String get speechCopy => 'Copy text';
+
+  @override
+  String get speechCopied => 'Text copied.';
+
+  @override
+  String get speechPause => 'Pause';
+
+  @override
+  String get speechBadFile => 'The file may be damaged or have no sound.';
 }

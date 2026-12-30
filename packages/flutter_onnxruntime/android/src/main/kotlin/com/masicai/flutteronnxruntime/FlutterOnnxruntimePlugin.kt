@@ -193,6 +193,15 @@ class FlutterOnnxruntimePlugin : FlutterPlugin, MethodCallHandler {
                     } catch (e: UnsatisfiedLinkError) {
                         result.error("LOAD_ERROR", e.message, null)
                     }
+                // Nexa: áudio em texto, um trecho de 30 s por chamada.
+                "whisperDecode" ->
+                    try {
+                        val decoder = requireNotNull(sessions[call.argument<String>("sessionId")]) { "sessão fechada" }
+                        val heard = ortValues[call.argument<String>("heard")] as OnnxTensor
+                        result.success(WhisperDecoder(ortEnvironment, decoder, heard).read(call.argument<Int>("language") ?: 0))
+                    } catch (e: Exception) {
+                        result.error("INFERENCE_ERROR", e.message, null)
+                    }
                 "getPlatformVersion" -> {
                     result.success("Android ${android.os.Build.VERSION.RELEASE}")
                 }
