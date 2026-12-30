@@ -13492,6 +13492,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Pausar'**
   String get speechPause;
+
+  /// No description provided for @speechBadFile.
+  ///
+  /// In pt, this message translates to:
+  /// **'O arquivo pode estar danificado ou não ter som.'**
+  String get speechBadFile;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

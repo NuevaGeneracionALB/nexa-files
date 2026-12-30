@@ -182,7 +182,10 @@ class _SpeechPageState extends State<SpeechPage> {
                 Expanded(
                   child: _error != null
                       ? _Message(
-                          text: l.speechFailed(describeError(_error!)),
+                          text: l.speechFailed(switch (_error) {
+                            PlatformException(code: 'audio') => l.speechBadFile,
+                            final e => describeError(e!),
+                          }),
                           action: l.speechRetry,
                           onTap: () => _read(again: true),
                         )
@@ -256,7 +259,11 @@ class _SpokenTextState extends State<_SpokenText> {
         children: [
           for (final (i, p) in pieces.indexed) ...[
             // Uma pausa grande separa os parágrafos.
-            if (i > 0) TextSpan(text: p.start - pieces[i - 1].end > 1.5 ? '\n\n' : ' '),
+            if (i > 0)
+              TextSpan(
+                text: p.start - pieces[i - 1].end > 1.5 ? '\n\n' : ' ',
+                style: i < said ? TextStyle(backgroundColor: mark) : null,
+              ),
             TextSpan(
               text: p.text,
               recognizer: _tap(i),

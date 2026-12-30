@@ -8480,4 +8480,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get speechPause => 'Pausar';
+
+  @override
+  String get speechBadFile => 'O arquivo pode estar danificado ou não ter som.';
 }

@@ -8463,4 +8463,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speechPause => 'Pause';
+
+  @override
+  String get speechBadFile => 'The file may be damaged or have no sound.';
 }

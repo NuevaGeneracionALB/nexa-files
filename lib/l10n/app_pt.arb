@@ -4784,5 +4784,6 @@
   "speechNote": "Pode conter erros. Toque em uma frase para ouvi-la. Nada sai do aparelho.",
   "speechCopy": "Copiar texto",
   "speechCopied": "Texto copiado.",
-  "speechPause": "Pausar"
+  "speechPause": "Pausar",
+  "speechBadFile": "O arquivo pode estar danificado ou não ter som."
 }

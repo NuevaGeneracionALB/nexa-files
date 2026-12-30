@@ -2344,5 +2344,6 @@
   "speechNote": "May contain mistakes. Tap a sentence to hear it. Nothing leaves the device.",
   "speechCopy": "Copy text",
   "speechCopied": "Text copied.",
-  "speechPause": "Pause"
+  "speechPause": "Pause",
+  "speechBadFile": "The file may be damaged or have no sound."
 }
